@@ -78,7 +78,10 @@ cp .env.example .env
 ```bash
 # Run offline test suite & linter (0 API spend!)
 python -m pytest -v
-python -m ruff check src tests main.py
+python -m ruff check src tests main.py dashboard/server.py
+
+# Launch the interactive local dashboard (zero extra dependencies, auto-opens browser!)
+python dashboard/server.py
 
 # Validate the included submission puzzles with unmodified official checker
 python crossword-assignment/check_puzzle.py submission/final-1.json submission/final-2.json submission/final-3.json submission/supplementary_day_before_2026-12-30.json
@@ -95,6 +98,24 @@ python main.py evaluate --run-id official-v2 --train-dates 2026-12-17 2026-12-18
 # Regenerate 1-page PDF from existing JSON outputs (0 API spend)
 python main.py report --run-id official-v2
 ```
+
+---
+
+## Interactive Local Dashboard
+
+Run `python dashboard/server.py` to explore every saved experiment at `$0` API cost, step through all three personas' guesses, inspect Creator `v0 → v5` parameter updates, play any generated crossword yourself, or run an isolated live test under `experiments/dashboard_runs/` (never modifying `submission/`).
+
+| Performance Dashboard (`V0` vs `V5`, Learning Curve, Official Checker) | Creator Agent Inspector (`9×9` Grid, Clues, Guardian Sources) |
+| :---: | :---: |
+| ![Performance Dashboard](docs/screenshots/01_overview.png) | ![Creator Agent](docs/screenshots/02_creator.png) |
+
+| Player Agent Step-by-Step Replay (Streak Dots & `GAVE UP`) | Self-Improvement Loop (Round 4 Downward Reversal) |
+| :---: | :---: |
+| ![Player Replay](docs/screenshots/03_player_replay.png) | ![Self-Improvement Loop](docs/screenshots/04_learning_loop.png) |
+
+| Interactive Crossword (Play It Yourself) | Live Testing (Start / Pause / Resume / Stop) |
+| :---: | :---: |
+| ![Play Crossword](docs/screenshots/05_play_crossword.png) | ![Live Testing](docs/screenshots/06_live_testing.png) |
 
 ---
 

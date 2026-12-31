@@ -17,9 +17,11 @@ dist/
 build/
 *.egg-info/
 
-# Local runtime logs & scratch mock runs
+# Local runtime logs & scratch mock/dashboard runs
 logs/
 experiments/mock_verification/
+experiments/dashboard_runs/
+state/dashboard_runs/
 *.log
 
 # OS
