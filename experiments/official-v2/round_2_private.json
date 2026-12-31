@@ -1,0 +1,218 @@
+{
+  "puzzle_id": "train-2",
+  "news_date": "2026-12-18",
+  "grid": {
+    "rows": [
+      "#BAKER##N",
+      "#U####P#A",
+      "#R#MCCAIN",
+      "#N####L#D",
+      "#H##S#M#A",
+      "MARTINEZ#",
+      "#M##T#R##",
+      "####A####",
+      "##MARQUEZ"
+    ],
+    "crossings_count": 7,
+    "connected": true
+  },
+  "words": [
+    {
+      "id": "1A",
+      "direction": "across",
+      "row": 1,
+      "col": 2,
+      "answer": "BAKER",
+      "clue": "Destructive bowler Sonny who starred for England against South Africa",
+      "topic": "sports",
+      "source": {
+        "title": "South Africa admit they were ‘well and truly outplayed’ by Baker and England",
+        "url": "https://www.theguardian.com/sport/2026/dec/18/cricket-first-test-day-two-south-africa-admit-they-were-well-and-truly-outplayed-by-baker-and-england",
+        "published_date": "2026-12-18"
+      }
+    },
+    {
+      "id": "1D",
+      "direction": "down",
+      "row": 1,
+      "col": 2,
+      "answer": "BURNHAM",
+      "clue": "Politician Andy who proposed replacing the House of Lords",
+      "topic": "current_affairs",
+      "source": {
+        "title": "UK politics: ‘I sent 10-year plan to the king in advance,’ says Burnham – as it happened",
+        "url": "https://www.theguardian.com/politics/live/2026/dec/18/andy-burnham-house-of-lords-reform-king-charles-buckingham-palace-10-year-plan-latest-news-updates",
+        "published_date": "2026-12-18"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 1,
+      "col": 9,
+      "answer": "NANDA",
+      "clue": "Ex-Google DeepMind researcher Neel who warned of AI risks",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Leading Google AI researcher resigns, warning of ‘AI Chernobyl’ and calling for slowdown",
+        "url": "https://www.theguardian.com/technology/2026/dec/18/google-ai-researcher-resigns-slowdown",
+        "published_date": "2026-12-18"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 2,
+      "col": 7,
+      "answer": "PALMER",
+      "clue": "Former quarterback Jesse who called the Georgia Tech game on TV",
+      "topic": "sports",
+      "source": {
+        "title": "You went to a game with your partner. Now your relationship is a reality TV show",
+        "url": "https://www.theguardian.com/sport/2026/dec/18/sports-tv-viral-couples-kiss-cam-fan-privacy",
+        "published_date": "2026-12-18"
+      }
+    },
+    {
+      "id": "4A",
+      "direction": "across",
+      "row": 3,
+      "col": 4,
+      "answer": "MCCAIN",
+      "clue": "University curator Christy who identified a new American shrew species",
+      "topic": "other",
+      "source": {
+        "title": "Scientists discover first new land mammal in the US for 88 years",
+        "url": "https://www.theguardian.com/environment/2026/dec/18/new-shrew-species-discovered",
+        "published_date": "2026-12-18"
+      }
+    },
+    {
+      "id": "5D",
+      "direction": "down",
+      "row": 5,
+      "col": 5,
+      "answer": "SITAR",
+      "clue": "Classical Indian stringed instrument mastered by the late Baluji Shrivastav",
+      "topic": "entertainment",
+      "source": {
+        "title": "Baluji Shrivastav obituary",
+        "url": "https://www.theguardian.com/music/2026/dec/18/baluji-shrivastav-obituary",
+        "published_date": "2026-12-18"
+      }
+    },
+    {
+      "id": "6A",
+      "direction": "across",
+      "row": 6,
+      "col": 1,
+      "answer": "MARTINEZ",
+      "clue": "Former Belgium manager Roberto linked to the USMNT coaching job",
+      "topic": "sports",
+      "source": {
+        "title": "Roberto Martínez is polite, pleasant and an uninspiring choice to lead the USMNT",
+        "url": "https://www.theguardian.com/football/2026/dec/18/roberto-martinez-usmnt-coaching-job",
+        "published_date": "2026-12-18"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 9,
+      "col": 3,
+      "answer": "MARQUEZ",
+      "clue": "Composer Arturo whose Danzón No 2 was played by Yuja Wang",
+      "topic": "entertainment",
+      "source": {
+        "title": "LSO/Gimeno/Wang review – Yuja Wang’s virtuosity seems plugged into the mains",
+        "url": "https://www.theguardian.com/music/2026/dec/18/yuja-wang-gustavo-gimeno-lso-barbican-review",
+        "published_date": "2026-12-18"
+      }
+    }
+  ],
+  "evidences": [
+    {
+      "article_id": "art-006",
+      "title": "South Africa admit they were ‘well and truly outplayed’ by Baker and England",
+      "url": "https://www.theguardian.com/sport/2026/dec/18/cricket-first-test-day-two-south-africa-admit-they-were-well-and-truly-outplayed-by-baker-and-england",
+      "published_date": "2026-12-18",
+      "evidence_quote": "with Sonny Baker the most destructive bowler.",
+      "headline_contains_answer": true
+    },
+    {
+      "article_id": "art-019",
+      "title": "UK politics: ‘I sent 10-year plan to the king in advance,’ says Burnham – as it happened",
+      "url": "https://www.theguardian.com/politics/live/2026/dec/18/andy-burnham-house-of-lords-reform-king-charles-buckingham-palace-10-year-plan-latest-news-updates",
+      "published_date": "2026-12-18",
+      "evidence_quote": "PM Andy Burnham has defended his proposal to replace the House of Lords",
+      "headline_contains_answer": true
+    },
+    {
+      "article_id": "art-017",
+      "title": "Leading Google AI researcher resigns, warning of ‘AI Chernobyl’ and calling for slowdown",
+      "url": "https://www.theguardian.com/technology/2026/dec/18/google-ai-researcher-resigns-slowdown",
+      "published_date": "2026-12-18",
+      "evidence_quote": "Neel Nanda said he believed the artificial intelligence industry was advancing too fast",
+      "headline_contains_answer": false
+    },
+    {
+      "article_id": "art-005",
+      "title": "You went to a game with your partner. Now your relationship is a reality TV show",
+      "url": "https://www.theguardian.com/sport/2026/dec/18/sports-tv-viral-couples-kiss-cam-fan-privacy",
+      "published_date": "2026-12-18",
+      "evidence_quote": "announcer Joe Tessitore ceded the floor to Jesse Palmer – the standout former college quarterback turned analyst",
+      "headline_contains_answer": false
+    },
+    {
+      "article_id": "art-025",
+      "title": "Scientists discover first new land mammal in the US for 88 years",
+      "url": "https://www.theguardian.com/environment/2026/dec/18/new-shrew-species-discovered",
+      "published_date": "2026-12-18",
+      "evidence_quote": "The new shrew was discovered by Christy McCain, curator of vertebrates at the University of Colorado Boulder",
+      "headline_contains_answer": false
+    },
+    {
+      "article_id": "art-011",
+      "title": "Baluji Shrivastav obituary",
+      "url": "https://www.theguardian.com/music/2026/dec/18/baluji-shrivastav-obituary",
+      "published_date": "2026-12-18",
+      "evidence_quote": "adept at playing several classical instruments, including the sitar and its relations",
+      "headline_contains_answer": false
+    },
+    {
+      "article_id": "art-002",
+      "title": "Roberto Martínez is polite, pleasant and an uninspiring choice to lead the USMNT",
+      "url": "https://www.theguardian.com/football/2026/dec/18/roberto-martinez-usmnt-coaching-job",
+      "published_date": "2026-12-18",
+      "evidence_quote": "Roberto Martínez the soccer coach, meanwhile, certainly has a résumé with jobs on it.",
+      "headline_contains_answer": false
+    },
+    {
+      "article_id": "art-016",
+      "title": "LSO/Gimeno/Wang review – Yuja Wang’s virtuosity seems plugged into the mains",
+      "url": "https://www.theguardian.com/music/2026/dec/18/yuja-wang-gustavo-gimeno-lso-barbican-review",
+      "published_date": "2026-12-18",
+      "evidence_quote": "stylish take on Arturo Márquez’s irrepressible Danzón No 2.",
+      "headline_contains_answer": false
+    }
+  ],
+  "creator_version": 1,
+  "craft_metrics": {
+    "avg_clue_words": 10.0,
+    "min_clue_words": 9,
+    "max_clue_words": 11,
+    "crossings_count": 7,
+    "topic_counts": {
+      "sports": 3,
+      "current_affairs": 2,
+      "other": 1,
+      "entertainment": 2
+    },
+    "unique_sources": 8,
+    "headline_visible_count": 2,
+    "answer_length_avg": 6.12,
+    "news_specificity_avg": 0.869,
+    "generic_clue_warnings": [],
+    "generic_answer_warnings": []
+  }
+}

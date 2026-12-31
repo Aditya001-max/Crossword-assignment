@@ -1,0 +1,248 @@
+{
+  "puzzle_id": "final-3",
+  "news_date": "2026-12-16",
+  "grid": [
+    "HARVARD##",
+    "A####U#K#",
+    "I####S#A#",
+    "GATISS#L#",
+    "H##R#O#L#",
+    "###A###A#",
+    "##ROGERS#",
+    "###L#####",
+    "##TAMIFLU"
+  ],
+  "words": [
+    {
+      "id": "1A",
+      "direction": "across",
+      "row": 1,
+      "col": 1,
+      "answer": "HARVARD",
+      "clue": "Ivy League school behind a study on post-wildfire chemical residue",
+      "topic": "other",
+      "source": {
+        "title": "High levels of ‘forever chemicals’ found in wake of 2025 Los Angeles wildfires",
+        "url": "https://www.theguardian.com/environment/2026/dec/16/pfas-los-angeles-wildfires-harvard-study",
+        "published_date": "2026-12-16"
+      }
+    },
+    {
+      "id": "1D",
+      "direction": "down",
+      "row": 1,
+      "col": 1,
+      "answer": "HAIGH",
+      "clue": "Cabinet minister who filled in during Prime Minister's Questions",
+      "topic": "current_affairs",
+      "source": {
+        "title": "What to expect in Andy Burnham’s 10-year plan",
+        "url": "https://www.theguardian.com/politics/2026/dec/16/what-to-expect-in-andy-burnhams-10-year-plan",
+        "published_date": "2026-12-16"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 1,
+      "col": 6,
+      "answer": "RUSSO",
+      "clue": "Arsenal forward delighted to return to action on Italian turf",
+      "topic": "sports",
+      "source": {
+        "title": "Chelsea seal top-four spot, City and Arsenal in playoffs, Bayern stun Barça: WCL league phase finale – as it happened",
+        "url": "https://www.theguardian.com/football/live/2026/dec/16/inter-v-arsenal-leuven-v-chelsea-and-more-womens-champions-league-live",
+        "published_date": "2026-12-16"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 2,
+      "col": 8,
+      "answer": "KALLAS",
+      "clue": "Top EU diplomatic official visiting Tel Aviv for high-level talks",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Israel approves new settlement expansion in occupied West Bank",
+        "url": "https://www.theguardian.com/world/2026/dec/16/israel-settlement-expansion-west-bank-eisenkot-government",
+        "published_date": "2026-12-16"
+      }
+    },
+    {
+      "id": "4A",
+      "direction": "across",
+      "row": 4,
+      "col": 1,
+      "answer": "GATISS",
+      "clue": "Co-creator of Sherlock who penned a festive 1940-set mystery",
+      "topic": "entertainment",
+      "source": {
+        "title": "Bookish: The Crown of Destiny review – silly crime-solving fun with crypts, codes … and a fatal crossword feud",
+        "url": "https://www.theguardian.com/tv-and-radio/2026/dec/16/bookish-the-crown-of-destiny-review-mark-gatiss",
+        "published_date": "2026-12-16"
+      }
+    },
+    {
+      "id": "5D",
+      "direction": "down",
+      "row": 4,
+      "col": 4,
+      "answer": "IRAOLA",
+      "clue": "Bournemouth boss whose squad faltered in a six-goal cup clash",
+      "topic": "sports",
+      "source": {
+        "title": "Muñoz at the double as Liverpool sweep aside Bournemouth to reach Carabao Cup semis",
+        "url": "https://www.theguardian.com/football/2026/dec/16/liverpool-bournemouth-carabao-cup-quarter-final-match-report",
+        "published_date": "2026-12-16"
+      }
+    },
+    {
+      "id": "6A",
+      "direction": "across",
+      "row": 7,
+      "col": 3,
+      "answer": "ROGERS",
+      "clue": "Canadian intelligence chief sounding the alarm on state-sponsored threats",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Canada spy chief says Iran probably behind attacks on synagogues and US consulate",
+        "url": "https://www.theguardian.com/world/2026/dec/16/canada-spy-chief-iran-russia-china",
+        "published_date": "2026-12-16"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 9,
+      "col": 3,
+      "answer": "TAMIFLU",
+      "clue": "Common influenza remedy shown to fall short in intensive care",
+      "topic": "other",
+      "source": {
+        "title": "Popular anti-flu drug does not improve survival of critically ill patients, study finds",
+        "url": "https://www.theguardian.com/science/2026/dec/16/tamiflu-influenza-flu-critically-ill-patients-study",
+        "published_date": "2026-12-16"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "2D",
+          "guess": "RUSSO"
+        },
+        {
+          "word": "5D",
+          "guess": "IRAOLA"
+        },
+        {
+          "word": "4A",
+          "guess": "GATISS"
+        },
+        {
+          "word": "1D",
+          "guess": "HAIGH"
+        },
+        {
+          "word": "1A",
+          "guess": "HARVARD"
+        },
+        {
+          "word": "6A",
+          "guess": "DROUIN"
+        },
+        {
+          "word": "7A",
+          "guess": "TAMIFLU"
+        },
+        {
+          "word": "3D",
+          "guess": ""
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 6
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "4A",
+          "guess": "GATISS"
+        },
+        {
+          "word": "1D",
+          "guess": "HAIGH"
+        },
+        {
+          "word": "2D",
+          "guess": "PARIS"
+        },
+        {
+          "word": "5D",
+          "guess": "IRAOLA"
+        },
+        {
+          "word": "6A",
+          "guess": "ROUBLE"
+        },
+        {
+          "word": "1A",
+          "guess": "HARVARD"
+        },
+        {
+          "word": "7A",
+          "guess": "TAMIFLU"
+        },
+        {
+          "word": "3D",
+          "guess": ""
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 5
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "1D",
+          "guess": "HAIGH"
+        },
+        {
+          "word": "3D",
+          "guess": "KALLAS"
+        },
+        {
+          "word": "6A",
+          "guess": "ROGERS"
+        },
+        {
+          "word": "4A",
+          "guess": "GATISS"
+        },
+        {
+          "word": "5D",
+          "guess": "IRAOLA"
+        },
+        {
+          "word": "2D",
+          "guess": "JESUS"
+        },
+        {
+          "word": "1A",
+          "guess": "HARVARD"
+        },
+        {
+          "word": "7A",
+          "guess": "TAMIFLU"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 7
+    }
+  ]
+}

@@ -1,0 +1,217 @@
+{
+  "puzzle_id": "train-4",
+  "news_date": "2026-12-20",
+  "grid": {
+    "rows": [
+      "MAITLAND#",
+      "I######R#",
+      "N#CORUNA#",
+      "O###U##Y#",
+      "G###DARTS",
+      "U###O##O#",
+      "E#BOLEYN#",
+      "####P####",
+      "#FULHAM##"
+    ],
+    "crossings_count": 9,
+    "connected": true
+  },
+  "words": [
+    {
+      "id": "1A",
+      "direction": "across",
+      "row": 1,
+      "col": 1,
+      "answer": "MAITLAND",
+      "clue": "Aristocratic journalist once recalled in an intimate anecdote from university days",
+      "topic": "other",
+      "source": {
+        "title": "Dining across the divide: ‘I like my views to be challenged – that’s the only way we learn’",
+        "url": "https://www.theguardian.com/lifeandstyle/2026/dec/20/dining-across-the-divide-chanaka-iona",
+        "published_date": "2026-12-20"
+      }
+    },
+    {
+      "id": "1D",
+      "direction": "down",
+      "row": 1,
+      "col": 1,
+      "answer": "MINOGUE",
+      "clue": "Pop icon managing expectations regarding another festive chart-topping track",
+      "topic": "entertainment",
+      "source": {
+        "title": "Kylie Minogue: festive No 1 with new version of last year’s hit would be ‘Christmas miracle’",
+        "url": "https://www.theguardian.com/music/2026/dec/20/kylie-minogue-christmas-no-1-new-version-xmas-miracle",
+        "published_date": "2026-12-20"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 1,
+      "col": 8,
+      "answer": "DRAYTON",
+      "clue": "Promising contender competing for the coveted Sid Waddell Trophy",
+      "topic": "sports",
+      "source": {
+        "title": "Beau Greaves produces electric comeback to steal Luke Littler’s thunder",
+        "url": "https://www.theguardian.com/sport/2026/dec/20/beau-greaves-gabriel-clemens-luke-littler-pdc-world-championship-darts",
+        "published_date": "2026-12-20"
+      }
+    },
+    {
+      "id": "3A",
+      "direction": "across",
+      "row": 3,
+      "col": 3,
+      "answer": "CORUNA",
+      "clue": "Galician city where Deportivo suffered a three-goal loss to Real Madrid",
+      "topic": "sports",
+      "source": {
+        "title": "European football: Mbappé scores twice in Real Madrid win, Napoli draw piles pressure on Allegri",
+        "url": "https://www.theguardian.com/football/2026/dec/20/european-football-kylian-mbappe-scores-twice-loanee-scores-penalty-at-parent-club",
+        "published_date": "2026-12-20"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 3,
+      "col": 5,
+      "answer": "RUDOLPH",
+      "clue": "Pittsburgh signal-caller given the starting nod in a crucial late-season game",
+      "topic": "sports",
+      "source": {
+        "title": "NFL week 15: Panthers clinch NFC South with Bengals demolition, Jaguars take AFC South, and more – as it happened",
+        "url": "https://www.theguardian.com/sport/live/2026/dec/20/nfl-week-15-bengals-v-panthers-browns-v-giants-ravens-v-steelers-and-more-live",
+        "published_date": "2026-12-20"
+      }
+    },
+    {
+      "id": "5A",
+      "direction": "across",
+      "row": 5,
+      "col": 5,
+      "answer": "DARTS",
+      "clue": "Sport where top contenders compete annually for the Sid Waddell Trophy",
+      "topic": "sports",
+      "source": {
+        "title": "Beau Greaves produces electric comeback to steal Luke Littler’s thunder",
+        "url": "https://www.theguardian.com/sport/2026/dec/20/beau-greaves-gabriel-clemens-luke-littler-pdc-world-championship-darts",
+        "published_date": "2026-12-20"
+      }
+    },
+    {
+      "id": "6A",
+      "direction": "across",
+      "row": 7,
+      "col": 3,
+      "answer": "BOLEYN",
+      "clue": "Tudor queen portrayed opposite Richard Burton in a classic 1969 film",
+      "topic": "entertainment",
+      "source": {
+        "title": "Geneviève Bujold obituary",
+        "url": "https://www.theguardian.com/film/2026/dec/20/genevieve-bujold-obituary",
+        "published_date": "2026-12-20"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 9,
+      "col": 2,
+      "answer": "FULHAM",
+      "clue": "London club involved in the late October match before a winger's absence",
+      "topic": "sports",
+      "source": {
+        "title": "Xabi Alonso will not offer Alejandro Garnacho a way back from Aston Villa",
+        "url": "https://www.theguardian.com/football/2026/dec/20/xabi-alonso-will-not-offer-alejandro-garnacho-a-way-back-from-aston-villa",
+        "published_date": "2026-12-20"
+      }
+    }
+  ],
+  "evidences": [
+    {
+      "article_id": "art-029",
+      "title": "Dining across the divide: ‘I like my views to be challenged – that’s the only way we learn’",
+      "url": "https://www.theguardian.com/lifeandstyle/2026/dec/20/dining-across-the-divide-chanaka-iona",
+      "published_date": "2026-12-20",
+      "evidence_quote": "She once spent the night with journalist Lady Olga Maitland",
+      "headline_contains_answer": false
+    },
+    {
+      "article_id": "art-011",
+      "title": "Kylie Minogue: festive No 1 with new version of last year’s hit would be ‘Christmas miracle’",
+      "url": "https://www.theguardian.com/music/2026/dec/20/kylie-minogue-christmas-no-1-new-version-xmas-miracle",
+      "published_date": "2026-12-20",
+      "evidence_quote": "Kylie Minogue has said she is not expecting another Christmas No 1 hit",
+      "headline_contains_answer": true
+    },
+    {
+      "article_id": "art-002",
+      "title": "Beau Greaves produces electric comeback to steal Luke Littler’s thunder",
+      "url": "https://www.theguardian.com/sport/2026/dec/20/beau-greaves-gabriel-clemens-luke-littler-pdc-world-championship-darts",
+      "published_date": "2026-12-20",
+      "evidence_quote": "emergence of the 20‑year‑old Jack Drayton, who will join the PDC’s professional circuit",
+      "headline_contains_answer": false
+    },
+    {
+      "article_id": "art-001",
+      "title": "European football: Mbappé scores twice in Real Madrid win, Napoli draw piles pressure on Allegri",
+      "url": "https://www.theguardian.com/football/2026/dec/20/european-football-kylian-mbappe-scores-twice-loanee-scores-penalty-at-parent-club",
+      "published_date": "2026-12-20",
+      "evidence_quote": "scored twice in a 3-0 win at Deportivo A Coruña on Sunday evening",
+      "headline_contains_answer": false
+    },
+    {
+      "article_id": "art-006",
+      "title": "NFL week 15: Panthers clinch NFC South with Bengals demolition, Jaguars take AFC South, and more – as it happened",
+      "url": "https://www.theguardian.com/sport/live/2026/dec/20/nfl-week-15-bengals-v-panthers-browns-v-giants-ravens-v-steelers-and-more-live",
+      "published_date": "2026-12-20",
+      "evidence_quote": "they do have the inert Mason Rudolph starting at quarterback",
+      "headline_contains_answer": false
+    },
+    {
+      "article_id": "art-002",
+      "title": "Beau Greaves produces electric comeback to steal Luke Littler’s thunder",
+      "url": "https://www.theguardian.com/sport/2026/dec/20/beau-greaves-gabriel-clemens-luke-littler-pdc-world-championship-darts",
+      "published_date": "2026-12-20",
+      "evidence_quote": "other big fish of the darts world as they swim towards the Sid Waddell Trophy",
+      "headline_contains_answer": false
+    },
+    {
+      "article_id": "art-012",
+      "title": "Geneviève Bujold obituary",
+      "url": "https://www.theguardian.com/film/2026/dec/20/genevieve-bujold-obituary",
+      "published_date": "2026-12-20",
+      "evidence_quote": "gave a spirited performance as Anne Boleyn opposite Richard Burton",
+      "headline_contains_answer": false
+    },
+    {
+      "article_id": "art-003",
+      "title": "Xabi Alonso will not offer Alejandro Garnacho a way back from Aston Villa",
+      "url": "https://www.theguardian.com/football/2026/dec/20/xabi-alonso-will-not-offer-alejandro-garnacho-a-way-back-from-aston-villa",
+      "published_date": "2026-12-20",
+      "evidence_quote": "he has not featured since the Fulham game on 31 October",
+      "headline_contains_answer": false
+    }
+  ],
+  "creator_version": 3,
+  "craft_metrics": {
+    "avg_clue_words": 10.62,
+    "min_clue_words": 9,
+    "max_clue_words": 12,
+    "crossings_count": 9,
+    "topic_counts": {
+      "other": 1,
+      "entertainment": 2,
+      "sports": 5
+    },
+    "unique_sources": 7,
+    "headline_visible_count": 1,
+    "answer_length_avg": 6.5,
+    "news_specificity_avg": 0.844,
+    "generic_clue_warnings": [],
+    "generic_answer_warnings": []
+  }
+}

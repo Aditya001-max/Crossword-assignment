@@ -1,0 +1,248 @@
+{
+  "puzzle_id": "train-1",
+  "news_date": "2026-12-17",
+  "grid": [
+    "EILISH###",
+    "#####E##M",
+    "SENATE##A",
+    "#V###L##I",
+    "#E####N#T",
+    "TRIBE#U#L",
+    "#T####S#I",
+    "COOLSTAYS",
+    "#N#######"
+  ],
+  "words": [
+    {
+      "id": "1A",
+      "direction": "across",
+      "row": 1,
+      "col": 1,
+      "answer": "EILISH",
+      "clue": "Singer Billie who won song of the year at the 2026 Grammys",
+      "topic": "entertainment",
+      "source": {
+        "title": "Neutrality is a cop-out: why 2026 was the year for politically aware pop music",
+        "url": "https://www.theguardian.com/music/2026/dec/17/2026-politics-pop-music",
+        "published_date": "2026-12-17"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 1,
+      "col": 6,
+      "answer": "HEEL",
+      "clue": "Marie-France van ___, wife of Andy Burnham",
+      "topic": "current_affairs",
+      "source": {
+        "title": "With his blueprint for Britain, Burnham is turning left as Europe veers right",
+        "url": "https://www.theguardian.com/politics/2026/dec/17/blueprint-for-britain-burnham-turning-left-europe-veers-right-10-year-plan",
+        "published_date": "2026-12-17"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 2,
+      "col": 9,
+      "answer": "MAITLIS",
+      "clue": "Journalist Emily presenting Channel 4's documentary on the Epstein files",
+      "topic": "entertainment",
+      "source": {
+        "title": "Epstein: Secrets, Power and Lies With Emily Maitlis review – she took on Andrew … now she’s digging into the files",
+        "url": "https://www.theguardian.com/tv-and-radio/2026/dec/17/jeffrey-epstein-secrets-power-and-lies-with-emily-maitlis-review-channel-4",
+        "published_date": "2026-12-17"
+      }
+    },
+    {
+      "id": "4A",
+      "direction": "across",
+      "row": 3,
+      "col": 1,
+      "answer": "SENATE",
+      "clue": "Elected second chamber proposed to replace the House of Lords",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Charles warned by campaigners to ‘keep out’ of Lords debate, after Burnham says it will be scrapped – as it happened",
+        "url": "https://www.theguardian.com/politics/live/2026/dec/17/andy-burnham-10-year-plan-for-britain-trains-bus-house-building-water-ownership-latest-news-updates",
+        "published_date": "2026-12-17"
+      }
+    },
+    {
+      "id": "5D",
+      "direction": "down",
+      "row": 3,
+      "col": 2,
+      "answer": "EVERTON",
+      "clue": "Club set to face Man City in the Carabao Cup semi-finals",
+      "topic": "sports",
+      "source": {
+        "title": "Everton to play Man City in semi-finals after ending Fleetwood’s Carabao Cup dream – as it happened",
+        "url": "https://www.theguardian.com/football/live/2026/dec/17/fleetwood-town-v-everton-carabao-cup-quarter-final-live",
+        "published_date": "2026-12-17"
+      }
+    },
+    {
+      "id": "6D",
+      "direction": "down",
+      "row": 5,
+      "col": 7,
+      "answer": "NUSA",
+      "clue": "RB Leipzig winger Antonio sought by Arsenal",
+      "topic": "sports",
+      "source": {
+        "title": "RB Leipzig ready to block January move by Arsenal for Antonio Nusa",
+        "url": "https://www.theguardian.com/football/2026/dec/17/rb-leipzig-ready-block-january-move-arsenal-antonio-nusa",
+        "published_date": "2026-12-17"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 6,
+      "col": 1,
+      "answer": "TRIBE",
+      "clue": "Asa, the England cricket debutant facing South Africa",
+      "topic": "sports",
+      "source": {
+        "title": "Asa Tribe ‘enjoying every minute’ of remarkable England debut in South Africa",
+        "url": "https://www.theguardian.com/sport/2026/dec/17/tribe-enjoying-every-minute-of-remarkable-england-debut-against-south-africa",
+        "published_date": "2026-12-17"
+      }
+    },
+    {
+      "id": "8A",
+      "direction": "across",
+      "row": 8,
+      "col": 1,
+      "answer": "COOLSTAYS",
+      "clue": "Travel booking platform offering a £200 voucher prize",
+      "topic": "other",
+      "source": {
+        "title": "Share a tip on a trip to north Africa",
+        "url": "https://www.theguardian.com/travel/2026/dec/17/share-travel-tip-north-africa-morocco-tunisia-algeria",
+        "published_date": "2026-12-17"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "6D",
+          "guess": "NUSA"
+        },
+        {
+          "word": "7A",
+          "guess": "TRIBE"
+        },
+        {
+          "word": "5D",
+          "guess": "EVERTON"
+        },
+        {
+          "word": "8A",
+          "guess": "LGTRAVELS"
+        },
+        {
+          "word": "4A",
+          "guess": "SENATE"
+        },
+        {
+          "word": "2D",
+          "guess": "RIEU"
+        },
+        {
+          "word": "1A",
+          "guess": "EILISH"
+        },
+        {
+          "word": "3D",
+          "guess": "MAITLIS"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 6
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "1A",
+          "guess": "EILISH"
+        },
+        {
+          "word": "3D",
+          "guess": "MAITLIS"
+        },
+        {
+          "word": "2D",
+          "guess": "HAUT"
+        },
+        {
+          "word": "8A",
+          "guess": "EXPEDIAUK"
+        },
+        {
+          "word": "6D",
+          "guess": "NUSA"
+        },
+        {
+          "word": "7A",
+          "guess": "TRIBE"
+        },
+        {
+          "word": "5D",
+          "guess": "EVERTON"
+        },
+        {
+          "word": "4A",
+          "guess": "SENATE"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 6
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "2D",
+          "guess": "HEEL"
+        },
+        {
+          "word": "4A",
+          "guess": "SENATE"
+        },
+        {
+          "word": "1A",
+          "guess": "EILISH"
+        },
+        {
+          "word": "5D",
+          "guess": "EVERTON"
+        },
+        {
+          "word": "7A",
+          "guess": "TRIBE"
+        },
+        {
+          "word": "8A",
+          "guess": ""
+        },
+        {
+          "word": "6D",
+          "guess": "NUSA"
+        },
+        {
+          "word": "3D",
+          "guess": "MAITLIS"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 7
+    }
+  ]
+}

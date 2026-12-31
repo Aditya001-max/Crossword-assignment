@@ -1,0 +1,248 @@
+{
+  "puzzle_id": "train-2",
+  "news_date": "2026-12-24",
+  "grid": [
+    "#STOMACH#",
+    "#U####H#D",
+    "#M##P#A#E",
+    "#MEMOIR#F",
+    "#E##L#G#E",
+    "#R#CINEMA",
+    "####C#S#T",
+    "TRUCE###S",
+    "#########"
+  ],
+  "words": [
+    {
+      "id": "1A",
+      "direction": "across",
+      "row": 1,
+      "col": 2,
+      "answer": "STOMACH",
+      "clue": "Organ that pays the price after a multi-course festive dessert indulgence",
+      "topic": "other",
+      "source": {
+        "title": "Overstuffed? How to reduce that bloated feeling when you’re too full at Christmas",
+        "url": "https://www.theguardian.com/lifeandstyle/2026/dec/25/overstuffed-how-to-reduce-that-bloating-feeling-when-youre-too-full-at-christmas",
+        "published_date": "2026-12-24"
+      }
+    },
+    {
+      "id": "1D",
+      "direction": "down",
+      "row": 1,
+      "col": 2,
+      "answer": "SUMMER",
+      "clue": "Warm season when Nottingham Forest parted ways with manager Vítor Pereira",
+      "topic": "sports",
+      "source": {
+        "title": "Manchester United can look to rivals Forest for a sane recruitment strategy",
+        "url": "https://www.theguardian.com/football/2026/dec/24/manchester-united-nottingham-forest-premier-league-recruitment-strategy",
+        "published_date": "2026-12-24"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 1,
+      "col": 7,
+      "answer": "CHARGES",
+      "clue": "Legal claims threatened if Hart's show becomes a full series",
+      "topic": "entertainment",
+      "source": {
+        "title": "Celebrity Parlour Games review – Miranda Hart is back … with half an hour of absolute nonsense",
+        "url": "https://www.theguardian.com/tv-and-radio/2026/dec/24/celebrity-parlour-games-review-miranda-hart-bbc",
+        "published_date": "2026-12-24"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 2,
+      "col": 9,
+      "answer": "DEFEATS",
+      "clue": "Four of these losses plagued Everton in a six-game winless stretch",
+      "topic": "sports",
+      "source": {
+        "title": "David Moyes grapples with dysfunctional club as dark clouds gather at Everton",
+        "url": "https://www.theguardian.com/football/2026/dec/24/david-moyes-everton-premier-league-the-friedkin-group",
+        "published_date": "2026-12-24"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 3,
+      "col": 5,
+      "answer": "POLICE",
+      "clue": "UK law enforcement notified after Index on Censorship received online threats",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Index on Censorship blocked by countries named on its ‘tyrant of the year’ list",
+        "url": "https://www.theguardian.com/world/2026/dec/24/index-on-censorship-blocked-turkey-vietnam-tyrant-of-the-year-list",
+        "published_date": "2026-12-24"
+      }
+    },
+    {
+      "id": "5A",
+      "direction": "across",
+      "row": 4,
+      "col": 2,
+      "answer": "MEMOIR",
+      "clue": "Personal genre combined with travelogue in Katherine May's Wintering",
+      "topic": "other",
+      "source": {
+        "title": "Wintering by Katherine May audiobook review – finding joy in the season",
+        "url": "https://www.theguardian.com/books/2026/dec/24/wintering-by-katherine-may-audiobook-review-finding-joy-in-the-season",
+        "published_date": "2026-12-24"
+      }
+    },
+    {
+      "id": "6A",
+      "direction": "across",
+      "row": 6,
+      "col": 4,
+      "answer": "CINEMA",
+      "clue": "Medium shaped since its dawn by director Márta Mészáros's female gaze",
+      "topic": "entertainment",
+      "source": {
+        "title": "Márta Mészáros obituary",
+        "url": "https://www.theguardian.com/film/2026/dec/24/marta-meszaros-obituary",
+        "published_date": "2026-12-24"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 8,
+      "col": 1,
+      "answer": "TRUCE",
+      "clue": "Temporary halt to fighting that Russia claimed it strictly observed",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Russia has violated Christmas ceasefire but most parts are ‘calm’, says Zelenskyy – as it happened",
+        "url": "https://www.theguardian.com/world/live/2026/dec/24/europe-ukraine-russia-christmas-ceasefire-zelenskyy-putin-latest-news-updates",
+        "published_date": "2026-12-24"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "1D",
+          "guess": "SUMMER"
+        },
+        {
+          "word": "3D",
+          "guess": "DEFEATS"
+        },
+        {
+          "word": "5A",
+          "guess": "MEMOIR"
+        },
+        {
+          "word": "4D",
+          "guess": "POLICE"
+        },
+        {
+          "word": "6A",
+          "guess": "CINEMA"
+        },
+        {
+          "word": "2D",
+          "guess": ""
+        },
+        {
+          "word": "7A",
+          "guess": "TRUCE"
+        },
+        {
+          "word": "1A",
+          "guess": "STOMACH"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 7
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "6A",
+          "guess": "CINEMA"
+        },
+        {
+          "word": "2D",
+          "guess": "CHARGES"
+        },
+        {
+          "word": "4D",
+          "guess": "POLICE"
+        },
+        {
+          "word": "5A",
+          "guess": "MEMOIR"
+        },
+        {
+          "word": "7A",
+          "guess": "TRUCE"
+        },
+        {
+          "word": "1D",
+          "guess": "SUMMER"
+        },
+        {
+          "word": "1A",
+          "guess": "STOMACH"
+        },
+        {
+          "word": "3D",
+          "guess": "DEFEATS"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 8
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "7A",
+          "guess": "TRUCE"
+        },
+        {
+          "word": "4D",
+          "guess": "POLICE"
+        },
+        {
+          "word": "5A",
+          "guess": "MEMOIR"
+        },
+        {
+          "word": "1D",
+          "guess": "SUMMER"
+        },
+        {
+          "word": "6A",
+          "guess": "CINEMA"
+        },
+        {
+          "word": "2D",
+          "guess": "PARLOUR"
+        },
+        {
+          "word": "1A",
+          "guess": "STOMACH"
+        },
+        {
+          "word": "3D",
+          "guess": "DEFEATS"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 7
+    }
+  ]
+}

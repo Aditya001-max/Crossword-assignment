@@ -1,0 +1,216 @@
+{
+  "puzzle_id": "final-3",
+  "news_date": "2026-12-30",
+  "grid": {
+    "rows": [
+      "####CRAB#",
+      "###I##T##",
+      "#CASINO#L",
+      "#H#A##M#E",
+      "#U#KERING",
+      "#R####C##",
+      "#NINO####",
+      "#########",
+      "#########"
+    ],
+    "crossings_count": 8,
+    "connected": true
+  },
+  "words": [
+    {
+      "id": "1A",
+      "direction": "across",
+      "row": 1,
+      "col": 5,
+      "answer": "CRAB",
+      "clue": "Sideways walker that inspired a moniker for a well-connected island bodyguard",
+      "topic": "current_affairs",
+      "source": {
+        "title": "‘The focus on the family is intentional’: the Castros who could be key to how Cuba crisis plays out",
+        "url": "https://www.theguardian.com/world/2026/dec/30/the-focus-on-the-family-is-intentional-the-castros-who-could-be-key-to-how-cuba-crisis-plays-out",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 1,
+      "col": 7,
+      "answer": "ATOMIC",
+      "clue": "Describing timekeepers guided by light-trapped ions rather than pendulum swings",
+      "topic": "other",
+      "source": {
+        "title": "Everything everywhere not all at once: why scientists are working to redefine the second",
+        "url": "https://www.theguardian.com/science/2026/dec/31/everything-everywhere-not-all-at-once-why-scientists-are-working-to-redefine-the-second",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 2,
+      "col": 4,
+      "answer": "ISAK",
+      "clue": "Nine-figure forward who swapped Tyneside for Merseyside",
+      "topic": "sports",
+      "source": {
+        "title": "Aston Villa 2-5 Liverpool: Premier League – as it happened",
+        "url": "https://www.theguardian.com/football/live/2026/dec/30/aston-villa-v-liverpool-premier-league-live-score-updates",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "4A",
+      "direction": "across",
+      "row": 3,
+      "col": 2,
+      "answer": "CASINO",
+      "clue": "Lancashire venue where Northern Soul fanatics danced until dawn",
+      "topic": "entertainment",
+      "source": {
+        "title": "‘It’s a way of life’: after the death of DJ Russ Winstanley, readers remember the northern soul scene",
+        "url": "https://www.theguardian.com/music/2026/dec/30/readers-wigan-northern-soul-scene",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 3,
+      "col": 2,
+      "answer": "CHURN",
+      "clue": "Endless cycle of derivative spin-offs flooding modern broadcasting",
+      "topic": "entertainment",
+      "source": {
+        "title": "The Secret Genius of The Traitors review – so pointless even Hannah Fry asks ‘how has this ended up being my job?’",
+        "url": "https://www.theguardian.com/tv-and-radio/2026/dec/30/the-secret-genius-of-the-traitors-review-so-pointless-even-hannah-fry-asks-how-has-this-ended-up-being-my-job",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "5D",
+      "direction": "down",
+      "row": 3,
+      "col": 9,
+      "answer": "LEG",
+      "clue": "Segment of a tungsten-throwing showdown at Alexandra Palace",
+      "topic": "sports",
+      "source": {
+        "title": "Gary Anderson’s vintage display sets up blockbuster clash with Ross Smith",
+        "url": "https://www.theguardian.com/sport/2026/dec/30/darts-world-championship-anderson-gurney-gilding-schindler-smith-bunting-humphries-wattimena",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "6A",
+      "direction": "across",
+      "row": 5,
+      "col": 4,
+      "answer": "KERING",
+      "clue": "Parisian powerhouse pulling the strings behind premier haute couture houses",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Can Gucci boss stay on after ‘self-damaging’ comments about customers?",
+        "url": "https://www.theguardian.com/business/2026/dec/30/how-bad-business-will-gucci-boss-comments-be",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 7,
+      "col": 2,
+      "answer": "NINO",
+      "clue": "Childish half of a tropical Pacific temperature pendulum",
+      "topic": "other",
+      "source": {
+        "title": "Global temperatures rise again as record-breaking El Niño wreaks havoc",
+        "url": "https://www.theguardian.com/environment/2026/dec/30/temperatures-rise-again-el-nino-wreaks-havoc-pacific",
+        "published_date": "2026-12-30"
+      }
+    }
+  ],
+  "evidences": [
+    {
+      "article_id": "art-019",
+      "title": "‘The focus on the family is intentional’: the Castros who could be key to how Cuba crisis plays out",
+      "url": "https://www.theguardian.com/world/2026/dec/30/the-focus-on-the-family-is-intentional-the-castros-who-could-be-key-to-how-cuba-crisis-plays-out",
+      "published_date": "2026-12-30",
+      "evidence_quote": "better known in Cuba by his family nickname of El Cangrejo – the Crab.",
+      "headline_contains_answer": false
+    },
+    {
+      "article_id": "art-028",
+      "title": "Everything everywhere not all at once: why scientists are working to redefine the second",
+      "url": "https://www.theguardian.com/science/2026/dec/31/everything-everywhere-not-all-at-once-why-scientists-are-working-to-redefine-the-second",
+      "published_date": "2026-12-30",
+      "evidence_quote": "likely using optical atomic clocks.",
+      "headline_contains_answer": false
+    },
+    {
+      "article_id": "art-003",
+      "title": "Aston Villa 2-5 Liverpool: Premier League – as it happened",
+      "url": "https://www.theguardian.com/football/live/2026/dec/30/aston-villa-v-liverpool-premier-league-live-score-updates",
+      "published_date": "2026-12-30",
+      "evidence_quote": "realise that Newcastle sold Liverpool an absolute pup in Alexander Isak? £125m",
+      "headline_contains_answer": false
+    },
+    {
+      "article_id": "art-010",
+      "title": "‘It’s a way of life’: after the death of DJ Russ Winstanley, readers remember the northern soul scene",
+      "url": "https://www.theguardian.com/music/2026/dec/30/readers-wigan-northern-soul-scene",
+      "published_date": "2026-12-30",
+      "evidence_quote": "He founded the renowned Wigan Casino all-nighters in his home town in 1973",
+      "headline_contains_answer": false
+    },
+    {
+      "article_id": "art-009",
+      "title": "The Secret Genius of The Traitors review – so pointless even Hannah Fry asks ‘how has this ended up being my job?’",
+      "url": "https://www.theguardian.com/tv-and-radio/2026/dec/30/the-secret-genius-of-the-traitors-review-so-pointless-even-hannah-fry-asks-how-has-this-ended-up-being-my-job",
+      "published_date": "2026-12-30",
+      "evidence_quote": "Not content with that constant traitorous churn, the BBC even acquired multiple international versions",
+      "headline_contains_answer": false
+    },
+    {
+      "article_id": "art-001",
+      "title": "Gary Anderson’s vintage display sets up blockbuster clash with Ross Smith",
+      "url": "https://www.theguardian.com/sport/2026/dec/30/darts-world-championship-anderson-gurney-gilding-schindler-smith-bunting-humphries-wattimena",
+      "published_date": "2026-12-30",
+      "evidence_quote": "lost only three legs in another dominant display at Alexandra Palace",
+      "headline_contains_answer": false
+    },
+    {
+      "article_id": "art-022",
+      "title": "Can Gucci boss stay on after ‘self-damaging’ comments about customers?",
+      "url": "https://www.theguardian.com/business/2026/dec/30/how-bad-business-will-gucci-boss-comments-be",
+      "published_date": "2026-12-30",
+      "evidence_quote": "was selected to run Kering, the listed company which owns Gucci",
+      "headline_contains_answer": false
+    },
+    {
+      "article_id": "art-025",
+      "title": "Global temperatures rise again as record-breaking El Niño wreaks havoc",
+      "url": "https://www.theguardian.com/environment/2026/dec/30/temperatures-rise-again-el-nino-wreaks-havoc-pacific",
+      "published_date": "2026-12-30",
+      "evidence_quote": "as the latest, record-breaking El Niño shows no sign of fading.",
+      "headline_contains_answer": false
+    }
+  ],
+  "creator_version": 5,
+  "craft_metrics": {
+    "avg_clue_words": 8.88,
+    "min_clue_words": 7,
+    "max_clue_words": 11,
+    "crossings_count": 8,
+    "topic_counts": {
+      "current_affairs": 2,
+      "other": 2,
+      "sports": 2,
+      "entertainment": 2
+    },
+    "unique_sources": 8,
+    "headline_visible_count": 0,
+    "answer_length_avg": 4.75,
+    "generic_clue_warnings": []
+  }
+}

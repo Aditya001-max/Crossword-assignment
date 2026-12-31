@@ -1,0 +1,19 @@
+[project]
+name = "news-crossword-agents"
+version = "0.1.0"
+description = "Autonomous self-improving news crossword engine (dubdub AI Engineer assignment)"
+requires-python = ">=3.11"
+authors = [{ name = "Aditya Raj Kaushik" }]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"

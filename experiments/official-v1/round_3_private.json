@@ -1,0 +1,216 @@
+{
+  "puzzle_id": "train-3",
+  "news_date": "2026-12-25",
+  "grid": {
+    "rows": [
+      "###DEBT##",
+      "##S###R##",
+      "##I#C#U##",
+      "##N#A#C##",
+      "##G#PEERS",
+      "##L#S###T",
+      "PREQUEL#O",
+      "####L###R",
+      "MARKET##M"
+    ],
+    "crossings_count": 7,
+    "connected": true
+  },
+  "words": [
+    {
+      "id": "1A",
+      "direction": "across",
+      "row": 1,
+      "col": 4,
+      "answer": "DEBT",
+      "clue": "Financial obligations left unpaid after balancing balance sheets",
+      "topic": "current_affairs",
+      "source": {
+        "title": "HMRC was owed £27bn in overdue tax this autumn amid economic squeeze",
+        "url": "https://www.theguardian.com/politics/2026/dec/25/hmrc-overdue-tax-vat-paye",
+        "published_date": "2026-12-25"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 1,
+      "col": 7,
+      "answer": "TRUCE",
+      "clue": "Brief cessation of hostilities agreed upon by combatants",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Russia and Ukraine ceasefire ends with accusations of breaches but no major strikes",
+        "url": "https://www.theguardian.com/world/2026/dec/25/russian-attacks-ukraine-christmas-truce-violations",
+        "published_date": "2026-12-25"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 2,
+      "col": 3,
+      "answer": "SINGLE",
+      "clue": "Standalone music track aiming for the top spot",
+      "topic": "entertainment",
+      "source": {
+        "title": "Wham!’s Last Christmas becomes UK Christmas No 1 for third time",
+        "url": "https://www.theguardian.com/music/2026/dec/25/wham-last-christmas-uk-christmas-no-1",
+        "published_date": "2026-12-25"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 3,
+      "col": 5,
+      "answer": "CAPSULE",
+      "clue": "Vessel module engineered to carry astronauts beyond Earth",
+      "topic": "other",
+      "source": {
+        "title": "Problematic capsules to next-gen moon landers: Nasa looks to bigger horizons in 2027",
+        "url": "https://www.theguardian.com/science/2026/dec/25/nasa-2027-plans",
+        "published_date": "2026-12-25"
+      }
+    },
+    {
+      "id": "5A",
+      "direction": "across",
+      "row": 5,
+      "col": 5,
+      "answer": "PEERS",
+      "clue": "Members of the upper house possessing ample deliberation time",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Replacing the House of Lords has to be done the right way",
+        "url": "https://www.theguardian.com/politics/2026/dec/25/replacing-the-house-of-lords-has-to-be-done-the-right-way",
+        "published_date": "2026-12-25"
+      }
+    },
+    {
+      "id": "6D",
+      "direction": "down",
+      "row": 5,
+      "col": 9,
+      "answer": "STORM",
+      "clue": "Severe tempest bringing high winds to offshore waters",
+      "topic": "sports",
+      "source": {
+        "title": "Vomiting and elation: the dangerous, pulse-racing thrill of Great Lakes sailing",
+        "url": "https://www.theguardian.com/sport/2026/dec/25/dangerous-great-lakes-sailing",
+        "published_date": "2026-12-25"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 7,
+      "col": 1,
+      "answer": "PREQUEL",
+      "clue": "Story installment that travels backward to an earlier era",
+      "topic": "entertainment",
+      "source": {
+        "title": "Call the Midwife: Sisters in Arms review – the TV equivalent of swapping turkey for trout",
+        "url": "https://www.theguardian.com/tv-and-radio/2026/dec/25/call-the-midwife-sisters-in-arms-review-bbc",
+        "published_date": "2026-12-25"
+      }
+    },
+    {
+      "id": "8A",
+      "direction": "across",
+      "row": 9,
+      "col": 1,
+      "answer": "MARKET",
+      "clue": "Midseason trading window where clubs negotiate player transfers",
+      "topic": "sports",
+      "source": {
+        "title": "De Zerbi says Tottenham must spend in January to keep up with competition",
+        "url": "https://www.theguardian.com/football/2026/dec/25/de-zerbi-says-tottenham-must-spend-in-january-to-keep-up-with-competition",
+        "published_date": "2026-12-25"
+      }
+    }
+  ],
+  "evidences": [
+    {
+      "article_id": "art-024",
+      "title": "HMRC was owed £27bn in overdue tax this autumn amid economic squeeze",
+      "url": "https://www.theguardian.com/politics/2026/dec/25/hmrc-overdue-tax-vat-paye",
+      "published_date": "2026-12-25",
+      "evidence_quote": "The £27.3bn in remaining debt represents 2.9%",
+      "headline_contains_answer": false
+    },
+    {
+      "article_id": "art-018",
+      "title": "Russia and Ukraine ceasefire ends with accusations of breaches but no major strikes",
+      "url": "https://www.theguardian.com/world/2026/dec/25/russian-attacks-ukraine-christmas-truce-violations",
+      "published_date": "2026-12-25",
+      "evidence_quote": "A truce between Russia and Ukraine ended on Friday",
+      "headline_contains_answer": false
+    },
+    {
+      "article_id": "art-014",
+      "title": "Wham!’s Last Christmas becomes UK Christmas No 1 for third time",
+      "url": "https://www.theguardian.com/music/2026/dec/25/wham-last-christmas-uk-christmas-no-1",
+      "published_date": "2026-12-25",
+      "evidence_quote": "same recording, according to the Official Charts Company",
+      "headline_contains_answer": false
+    },
+    {
+      "article_id": "art-029",
+      "title": "Problematic capsules to next-gen moon landers: Nasa looks to bigger horizons in 2027",
+      "url": "https://www.theguardian.com/science/2026/dec/25/nasa-2027-plans",
+      "published_date": "2026-12-25",
+      "evidence_quote": "Boeing’s Starliner capsule, which underwent a near-total overhaul",
+      "headline_contains_answer": false
+    },
+    {
+      "article_id": "art-019",
+      "title": "Replacing the House of Lords has to be done the right way",
+      "url": "https://www.theguardian.com/politics/2026/dec/25/replacing-the-house-of-lords-has-to-be-done-the-right-way",
+      "published_date": "2026-12-25",
+      "evidence_quote": "What peers have, which MPs do not, is time",
+      "headline_contains_answer": false
+    },
+    {
+      "article_id": "art-005",
+      "title": "Vomiting and elation: the dangerous, pulse-racing thrill of Great Lakes sailing",
+      "url": "https://www.theguardian.com/sport/2026/dec/25/dangerous-great-lakes-sailing",
+      "published_date": "2026-12-25",
+      "evidence_quote": "instead of passing storms, high winds persisted",
+      "headline_contains_answer": false
+    },
+    {
+      "article_id": "art-010",
+      "title": "Call the Midwife: Sisters in Arms review – the TV equivalent of swapping turkey for trout",
+      "url": "https://www.theguardian.com/tv-and-radio/2026/dec/25/call-the-midwife-sisters-in-arms-review-bbc",
+      "published_date": "2026-12-25",
+      "evidence_quote": "We’ve gone back in time, to 1939, for a prequel: Sisters in Arms",
+      "headline_contains_answer": false
+    },
+    {
+      "article_id": "art-001",
+      "title": "De Zerbi says Tottenham must spend in January to keep up with competition",
+      "url": "https://www.theguardian.com/football/2026/dec/25/de-zerbi-says-tottenham-must-spend-in-january-to-keep-up-with-competition",
+      "published_date": "2026-12-25",
+      "evidence_quote": "spend in the January transfer market to keep their project on track",
+      "headline_contains_answer": false
+    }
+  ],
+  "creator_version": 2,
+  "craft_metrics": {
+    "avg_clue_words": 8.25,
+    "min_clue_words": 8,
+    "max_clue_words": 9,
+    "crossings_count": 7,
+    "topic_counts": {
+      "current_affairs": 3,
+      "entertainment": 2,
+      "other": 1,
+      "sports": 2
+    },
+    "unique_sources": 8,
+    "headline_visible_count": 0,
+    "answer_length_avg": 5.62,
+    "generic_clue_warnings": []
+  }
+}

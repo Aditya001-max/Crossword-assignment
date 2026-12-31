@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "parent_version": 0,
+  "topic_quotas": {
+    "sports": 2,
+    "entertainment": 2,
+    "current_affairs": 2,
+    "other": 2
+  },
+  "clue_difficulty_target": 0.62,
+  "headline_solvable_ratio": 0.4,
+  "familiarity_bias": 0.55,
+  "preferred_len_range": [
+    4,
+    7
+  ],
+  "min_crossings": 1,
+  "persona_difficulty_bias": {
+    "sports_fan": 0.04,
+    "entertainment_fan": 0.08,
+    "current_affairs_fan": 0.04
+  },
+  "clue_style_rules": [
+    "Keep every clue concise (5 to 14 words) and anchored directly to a fact from that day's article.",
+    "Never include the answer or any substring of the answer inside the clue (even across word boundaries).",
+    "Avoid obscure acronyms or minor proper nouns unless clearly named in the headline.",
+    "Frame clues using slightly less direct definitions or more wordplay elements to increase difficulty."
+  ],
+  "avoid_patterns": [],
+  "learning_history_summary": [
+    "v0->v1 (loss=4; sports_fan=7, entertainment_fan=8, current_affairs_fan=7): All three personas found the puzzle too easy (sports_fan: 7, entertainment_fan: 8, current_affairs_fan: 7). Headline-visible words had a 100"
+  ]
+}

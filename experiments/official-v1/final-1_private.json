@@ -1,0 +1,216 @@
+{
+  "puzzle_id": "final-1",
+  "news_date": "2026-12-28",
+  "grid": {
+    "rows": [
+      "JANSEN###",
+      "###I#####",
+      "#OCEAN#E#",
+      "#Z#S###R#",
+      "LESTAT#U#",
+      "#M#A###P#",
+      "#P##VANCE",
+      "#I#####J#",
+      "#CORBERAN"
+    ],
+    "crossings_count": 8,
+    "connected": true
+  },
+  "words": [
+    {
+      "id": "1A",
+      "direction": "across",
+      "row": 1,
+      "col": 1,
+      "answer": "JANSEN",
+      "clue": "Tail-end slugger whose rapid fifty brought the home crowd to its feet",
+      "topic": "sports",
+      "source": {
+        "title": "South Africa build 385-run lead over England on day three of second men’s cricket Test – as it happened",
+        "url": "https://www.theguardian.com/sport/live/2026/dec/28/south-africa-v-england-second-mens-cricket-test-day-three-live",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 1,
+      "col": 4,
+      "answer": "SIESTA",
+      "clue": "Post-prandial pause favored by tired afternoon dreamers",
+      "topic": "other",
+      "source": {
+        "title": "Tiny joys: As a working parent, an afternoon nap is not simply catching up on sleep – it’s an act of self-care",
+        "url": "https://www.theguardian.com/lifeandstyle/2026/dec/29/tiny-joys-working-parent-afternoon-nap-sleep-self-care",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "3A",
+      "direction": "across",
+      "row": 3,
+      "col": 2,
+      "answer": "OCEAN",
+      "clue": "Vast expanse of blue, or a secretive R&B icon making a rare return",
+      "topic": "entertainment",
+      "source": {
+        "title": "Frank Ocean’s first song in six years stunningly evokes Christmas heartache – and new year’s resolve",
+        "url": "https://www.theguardian.com/music/2026/dec/28/frank-ocean-first-song-in-six-years-untitled-review",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 3,
+      "col": 2,
+      "answer": "OZEMPIC",
+      "clue": "Popular weight-loss injectable studied for potential longevity effects",
+      "topic": "other",
+      "source": {
+        "title": "Weight-loss drugs could slow ageing process, say scientists",
+        "url": "https://www.theguardian.com/science/2026/dec/28/weight-loss-drugs-could-slow-ageing-process-say-scientists",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 3,
+      "col": 8,
+      "answer": "ERUPCJA",
+      "clue": "Peter Ohs's micro-budget Polish romantic drama titled after a burst of lava",
+      "topic": "entertainment",
+      "source": {
+        "title": "The best films of 2026 … you might not have seen",
+        "url": "https://www.theguardian.com/culture/2026/dec/28/best-films-2026-you-might-not-have-seen",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "5A",
+      "direction": "across",
+      "row": 5,
+      "col": 1,
+      "answer": "LESTAT",
+      "clue": "Anne Rice's iconic nocturnal antihero turned glam-rock star on screen",
+      "topic": "entertainment",
+      "source": {
+        "title": "‘I carry with me an immortal erection!’ The best TV you never watched in 2026",
+        "url": "https://www.theguardian.com/tv-and-radio/2026/dec/28/the-best-tv-you-never-watched-in-2026",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "6A",
+      "direction": "across",
+      "row": 7,
+      "col": 5,
+      "answer": "VANCE",
+      "clue": "Second-in-command whose correspondence hinted at direct diplomatic talks",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Iran dismisses leaked US talks proposal as spin before ‘another attack’",
+        "url": "https://www.theguardian.com/world/2026/dec/28/iran-dismisses-us-proposal-of-direct-talks",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 9,
+      "col": 2,
+      "answer": "CORBERAN",
+      "clue": "Tactician tapped by Ipswich to spearhead a top-flight rescue mission",
+      "topic": "sports",
+      "source": {
+        "title": "Ipswich in advanced talks with Carlos Corberán over becoming head coach",
+        "url": "https://www.theguardian.com/football/2026/dec/28/ipswich-carlos-corberan-advanced-talks-head-coach",
+        "published_date": "2026-12-28"
+      }
+    }
+  ],
+  "evidences": [
+    {
+      "article_id": "art-007",
+      "title": "South Africa build 385-run lead over England on day three of second men’s cricket Test – as it happened",
+      "url": "https://www.theguardian.com/sport/live/2026/dec/28/south-africa-v-england-second-mens-cricket-test-day-three-live",
+      "published_date": "2026-12-28",
+      "evidence_quote": "It ended with a free-scoring Marco Jansen, a feared late-innings batter, reaching his half-century",
+      "headline_contains_answer": false
+    },
+    {
+      "article_id": "art-026",
+      "title": "Tiny joys: As a working parent, an afternoon nap is not simply catching up on sleep – it’s an act of self-care",
+      "url": "https://www.theguardian.com/lifeandstyle/2026/dec/29/tiny-joys-working-parent-afternoon-nap-sleep-self-care",
+      "published_date": "2026-12-28",
+      "evidence_quote": "I truly believe there is no better way to spend an afternoon than at siesta.",
+      "headline_contains_answer": false
+    },
+    {
+      "article_id": "art-011",
+      "title": "Frank Ocean’s first song in six years stunningly evokes Christmas heartache – and new year’s resolve",
+      "url": "https://www.theguardian.com/music/2026/dec/28/frank-ocean-first-song-in-six-years-untitled-review",
+      "published_date": "2026-12-28",
+      "evidence_quote": "On the basis of his new song, you sense that Frank Ocean is a member of the latter group.",
+      "headline_contains_answer": true
+    },
+    {
+      "article_id": "art-032",
+      "title": "Weight-loss drugs could slow ageing process, say scientists",
+      "url": "https://www.theguardian.com/science/2026/dec/28/weight-loss-drugs-could-slow-ageing-process-say-scientists",
+      "published_date": "2026-12-28",
+      "evidence_quote": "Medications that mimic GLP-1 and other gut hormones in the body, including Mounjaro, Wegovy and Ozempic",
+      "headline_contains_answer": false
+    },
+    {
+      "article_id": "art-013",
+      "title": "The best films of 2026 … you might not have seen",
+      "url": "https://www.theguardian.com/culture/2026/dec/28/best-films-2026-you-might-not-have-seen",
+      "published_date": "2026-12-28",
+      "evidence_quote": "Erupcja, Peter Ohs’s swoon-worthy French New Wave throwback, somehow slipped under the radar",
+      "headline_contains_answer": false
+    },
+    {
+      "article_id": "art-016",
+      "title": "‘I carry with me an immortal erection!’ The best TV you never watched in 2026",
+      "url": "https://www.theguardian.com/tv-and-radio/2026/dec/28/the-best-tv-you-never-watched-in-2026",
+      "published_date": "2026-12-28",
+      "evidence_quote": "The Vampire Lestat Jaws dropped when this adaptation of Anne Rice’s classic vampire novel returned for a third season",
+      "headline_contains_answer": false
+    },
+    {
+      "article_id": "art-023",
+      "title": "Iran dismisses leaked US talks proposal as spin before ‘another attack’",
+      "url": "https://www.theguardian.com/world/2026/dec/28/iran-dismisses-us-proposal-of-direct-talks",
+      "published_date": "2026-12-28",
+      "evidence_quote": "three-week-old letter from the US vice-president, JD Vance",
+      "headline_contains_answer": false
+    },
+    {
+      "article_id": "art-006",
+      "title": "Ipswich in advanced talks with Carlos Corberán over becoming head coach",
+      "url": "https://www.theguardian.com/football/2026/dec/28/ipswich-carlos-corberan-advanced-talks-head-coach",
+      "published_date": "2026-12-28",
+      "evidence_quote": "Ipswich are in advanced talks with Carlos Corberán as they look for a head coach to spearhead their push for Premier League survival.",
+      "headline_contains_answer": false
+    }
+  ],
+  "creator_version": 5,
+  "craft_metrics": {
+    "avg_clue_words": 10.0,
+    "min_clue_words": 7,
+    "max_clue_words": 13,
+    "crossings_count": 8,
+    "topic_counts": {
+      "sports": 2,
+      "other": 2,
+      "entertainment": 3,
+      "current_affairs": 1
+    },
+    "unique_sources": 8,
+    "headline_visible_count": 1,
+    "answer_length_avg": 6.25,
+    "generic_clue_warnings": []
+  }
+}

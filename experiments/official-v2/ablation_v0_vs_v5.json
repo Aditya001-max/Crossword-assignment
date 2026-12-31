@@ -1,0 +1,166 @@
+{
+  "run_id": "official-v2",
+  "mode": "live",
+  "baseline_version": 0,
+  "learned_version": 5,
+  "dates": [
+    "2026-12-14",
+    "2026-12-15",
+    "2026-12-16"
+  ],
+  "repeats": 2,
+  "paired": [
+    {
+      "news_date": "2026-12-14",
+      "puzzle_id": "final-1",
+      "repeats": 2,
+      "v0_scores": {
+        "sports_fan": 5,
+        "entertainment_fan": 5,
+        "current_affairs_fan": 7
+      },
+      "v0_total_loss": 1,
+      "v0_in_band": 2,
+      "v0_losses_all": [
+        1,
+        1
+      ],
+      "v0_mean_loss": 1.0,
+      "v0_std_loss": 0.0,
+      "v0_in_band_all": [
+        2,
+        2
+      ],
+      "v0_generic_warnings": 0,
+      "v0_specificity_avg": 0.863,
+      "v5_scores": {
+        "sports_fan": 6,
+        "entertainment_fan": 7,
+        "current_affairs_fan": 6
+      },
+      "v5_total_loss": 1,
+      "v5_in_band": 2,
+      "v5_losses_all": [
+        1,
+        1
+      ],
+      "v5_mean_loss": 1.0,
+      "v5_std_loss": 0.0,
+      "v5_in_band_all": [
+        2,
+        2
+      ],
+      "v5_generic_warnings": 0,
+      "v5_specificity_avg": 0.931
+    },
+    {
+      "news_date": "2026-12-15",
+      "puzzle_id": "final-2",
+      "repeats": 2,
+      "v0_scores": {
+        "sports_fan": 7,
+        "entertainment_fan": 7,
+        "current_affairs_fan": 7
+      },
+      "v0_total_loss": 3,
+      "v0_in_band": 0,
+      "v0_losses_all": [
+        3,
+        3
+      ],
+      "v0_mean_loss": 3.0,
+      "v0_std_loss": 0.0,
+      "v0_in_band_all": [
+        0,
+        0
+      ],
+      "v0_generic_warnings": 0,
+      "v0_specificity_avg": 0.844,
+      "v5_scores": {
+        "sports_fan": 4,
+        "entertainment_fan": 4,
+        "current_affairs_fan": 6
+      },
+      "v5_total_loss": 2,
+      "v5_in_band": 1,
+      "v5_losses_all": [
+        2,
+        2
+      ],
+      "v5_mean_loss": 2.0,
+      "v5_std_loss": 0.0,
+      "v5_in_band_all": [
+        1,
+        1
+      ],
+      "v5_generic_warnings": 0,
+      "v5_specificity_avg": 0.862
+    },
+    {
+      "news_date": "2026-12-16",
+      "puzzle_id": "final-3",
+      "repeats": 2,
+      "v0_scores": {
+        "sports_fan": 8,
+        "entertainment_fan": 8,
+        "current_affairs_fan": 8
+      },
+      "v0_total_loss": 6,
+      "v0_in_band": 0,
+      "v0_losses_all": [
+        6,
+        6
+      ],
+      "v0_mean_loss": 6.0,
+      "v0_std_loss": 0.0,
+      "v0_in_band_all": [
+        0,
+        0
+      ],
+      "v0_generic_warnings": 0,
+      "v0_specificity_avg": 0.85,
+      "v5_scores": {
+        "sports_fan": 6,
+        "entertainment_fan": 5,
+        "current_affairs_fan": 7
+      },
+      "v5_total_loss": 1,
+      "v5_in_band": 2,
+      "v5_losses_all": [
+        1,
+        4
+      ],
+      "v5_mean_loss": 2.5,
+      "v5_std_loss": 1.5,
+      "v5_in_band_all": [
+        2,
+        1
+      ],
+      "v5_generic_warnings": 0,
+      "v5_specificity_avg": 0.875
+    }
+  ],
+  "mean_loss_v0": 3.3333,
+  "mean_loss_v5": 1.8333,
+  "std_loss_v0": 2.0548,
+  "std_loss_v5": 1.0672,
+  "in_band_v0": 4,
+  "in_band_v5": 9,
+  "total_persona_slots": 18,
+  "v0_generic_warnings_total": 0,
+  "v5_generic_warnings_total": 0,
+  "v0_specificity_avg": 0.852,
+  "v5_specificity_avg": 0.889,
+  "win_tie_loss_days": "2W-1T-0L",
+  "absolute_loss_improvement": 1.5,
+  "pct_loss_improvement": 45.0,
+  "player_prompt_sha256": "661c4e0ebbf54fb9efc03c7ae841d1d5bd688d0b7e4ca791020f2a99533c2df9",
+  "llm_usage": {
+    "calls": 297,
+    "input_tokens": 1460003,
+    "output_tokens": 25612,
+    "est_cost_usd": 0.0,
+    "latency_s": 695.1231,
+    "retries": 2
+  }
+}

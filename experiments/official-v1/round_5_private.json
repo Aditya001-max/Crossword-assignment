@@ -1,0 +1,216 @@
+{
+  "puzzle_id": "train-5",
+  "news_date": "2026-12-27",
+  "grid": {
+    "rows": [
+      "DISASI###",
+      "####I####",
+      "#DUNNE#M#",
+      "#U##A##I#",
+      "ARTETA#N#",
+      "#G##R##O#",
+      "#A#FARAGE",
+      "#######U#",
+      "#YAOUNDE#"
+    ],
+    "crossings_count": 8,
+    "connected": true
+  },
+  "words": [
+    {
+      "id": "1A",
+      "direction": "across",
+      "row": 1,
+      "col": 1,
+      "answer": "DISASI",
+      "clue": "Premier League defender whose late aerial strike denied the Gunners a clean sheet.",
+      "topic": "sports",
+      "source": {
+        "title": "Mikel Arteta says Arsenal ‘need to look in the mirror’ after Crystal Palace draw",
+        "url": "https://www.theguardian.com/football/2026/dec/27/mikel-arteta-thomas-frank-crystal-palace-arsenal-premier-league",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 1,
+      "col": 5,
+      "answer": "SINATRA",
+      "clue": "Swooner behind \"Songs for Swingin' Lovers!\", the UK's first chart-topping album.",
+      "topic": "entertainment",
+      "source": {
+        "title": "Vinyl revival: UK record sales on track to have risen by up to 10% this year",
+        "url": "https://www.theguardian.com/music/2026/dec/27/vinyl-revival-uk-record-sales-cds-music-format",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "3A",
+      "direction": "across",
+      "row": 3,
+      "col": 2,
+      "answer": "DUNNE",
+      "clue": "Philippa of comedy fame who crafts screen roles from teenage memories.",
+      "topic": "other",
+      "source": {
+        "title": "Philippa Dunne looks back: ‘Anne in Motherland is me at 13, trying to fit in’",
+        "url": "https://www.theguardian.com/lifeandstyle/2026/dec/27/philippa-dunne-actor-writer-looks-back-anne-motherland-amandaland",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 3,
+      "col": 2,
+      "answer": "DURGA",
+      "clue": "Hindu goddess whose depiction in an action film fight scene sparked protests.",
+      "topic": "entertainment",
+      "source": {
+        "title": "Scene cut from Bollywood blockbuster after protests from Hindu nationalists",
+        "url": "https://www.theguardian.com/film/2026/dec/27/scene-cut-bollywood-shah-rukh-khan-king-protests-hindu-nationalists",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 3,
+      "col": 8,
+      "answer": "MINOGUE",
+      "clue": "Pop star whose lucky debut single sparked early vinyl obsessions for young fans.",
+      "topic": "entertainment",
+      "source": {
+        "title": "‘There’s nothing wrong with jazz – I’m just not clever enough to understand it’: Jodie Whittaker’s honest playlist",
+        "url": "https://www.theguardian.com/music/2026/dec/27/jodie-whittaker-honest-playlist-kylie-minogue-alanis-morissette-rihanna",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "5A",
+      "direction": "across",
+      "row": 5,
+      "col": 1,
+      "answer": "ARTETA",
+      "clue": "Mikel who spent weeks canvassing advice to boost his North London squad.",
+      "topic": "sports",
+      "source": {
+        "title": "Dowman may solve Arteta’s problems but Carragher’s canteen warning rings true",
+        "url": "https://www.theguardian.com/football/2026/dec/27/max-dowman-arsenal-crystal-palace-premier-league",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "6A",
+      "direction": "across",
+      "row": 7,
+      "col": 4,
+      "answer": "FARAGE",
+      "clue": "Nigel who targeted Albania with a promised ban on British visa applications.",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Citing migrant crime is no way to justify banning Albanians from UK visas",
+        "url": "https://www.theguardian.com/world/2026/dec/27/citing-migrant-is-no-way-to-justify-banning-albanians-from-uk-visas",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 9,
+      "col": 2,
+      "answer": "YAOUNDE",
+      "clue": "Cameroonian capital city where a military stadium hosted a tragic concert crush.",
+      "topic": "current_affairs",
+      "source": {
+        "title": "At least 21 die in Cameroon stadium crush before show by French rapper Tiakola",
+        "url": "https://www.theguardian.com/world/2026/dec/27/stadium-crush-tiakola-french-rapper-cameroon",
+        "published_date": "2026-12-27"
+      }
+    }
+  ],
+  "evidences": [
+    {
+      "article_id": "art-004",
+      "title": "Mikel Arteta says Arsenal ‘need to look in the mirror’ after Crystal Palace draw",
+      "url": "https://www.theguardian.com/football/2026/dec/27/mikel-arteta-thomas-frank-crystal-palace-arsenal-premier-league",
+      "published_date": "2026-12-27",
+      "evidence_quote": "Axel Disasi headed home from a free-kick as Arsenal made it seven consecutive Premier League games without a clean sheet",
+      "headline_contains_answer": false
+    },
+    {
+      "article_id": "art-016",
+      "title": "Vinyl revival: UK record sales on track to have risen by up to 10% this year",
+      "url": "https://www.theguardian.com/music/2026/dec/27/vinyl-revival-uk-record-sales-cds-music-format",
+      "published_date": "2026-12-27",
+      "evidence_quote": "Frank Sinatra’s Songs for Swingin’ Lovers was the first number one album in the UK",
+      "headline_contains_answer": false
+    },
+    {
+      "article_id": "art-030",
+      "title": "Philippa Dunne looks back: ‘Anne in Motherland is me at 13, trying to fit in’",
+      "url": "https://www.theguardian.com/lifeandstyle/2026/dec/27/philippa-dunne-actor-writer-looks-back-anne-motherland-amandaland",
+      "published_date": "2026-12-27",
+      "evidence_quote": "Philippa Dunne is an actor and writer.",
+      "headline_contains_answer": true
+    },
+    {
+      "article_id": "art-010",
+      "title": "Scene cut from Bollywood blockbuster after protests from Hindu nationalists",
+      "url": "https://www.theguardian.com/film/2026/dec/27/scene-cut-bollywood-shah-rukh-khan-king-protests-hindu-nationalists",
+      "published_date": "2026-12-27",
+      "evidence_quote": "The makers of the much-anticipated action film King decided to remove a fight scene showing women dressed as the Hindu goddess Durga after protests",
+      "headline_contains_answer": false
+    },
+    {
+      "article_id": "art-013",
+      "title": "‘There’s nothing wrong with jazz – I’m just not clever enough to understand it’: Jodie Whittaker’s honest playlist",
+      "url": "https://www.theguardian.com/music/2026/dec/27/jodie-whittaker-honest-playlist-kylie-minogue-alanis-morissette-rihanna",
+      "published_date": "2026-12-27",
+      "evidence_quote": "The first single I bought I Should Be So Lucky by Kylie Minogue",
+      "headline_contains_answer": false
+    },
+    {
+      "article_id": "art-003",
+      "title": "Dowman may solve Arteta’s problems but Carragher’s canteen warning rings true",
+      "url": "https://www.theguardian.com/football/2026/dec/27/max-dowman-arsenal-crystal-palace-premier-league",
+      "published_date": "2026-12-27",
+      "evidence_quote": "Mikel Arteta has spent the last couple of weeks canvassing opinions",
+      "headline_contains_answer": true
+    },
+    {
+      "article_id": "art-023",
+      "title": "Citing migrant crime is no way to justify banning Albanians from UK visas",
+      "url": "https://www.theguardian.com/world/2026/dec/27/citing-migrant-is-no-way-to-justify-banning-albanians-from-uk-visas",
+      "published_date": "2026-12-27",
+      "evidence_quote": "Nigel Farage’s Christmas present to Albania is a promise to ban its citizens from applying for British visas.",
+      "headline_contains_answer": false
+    },
+    {
+      "article_id": "art-020",
+      "title": "At least 21 die in Cameroon stadium crush before show by French rapper Tiakola",
+      "url": "https://www.theguardian.com/world/2026/dec/27/stadium-crush-tiakola-french-rapper-cameroon",
+      "published_date": "2026-12-27",
+      "evidence_quote": "at the concert venue, a military stadium in the capital, Yaoundé",
+      "headline_contains_answer": false
+    }
+  ],
+  "creator_version": 4,
+  "craft_metrics": {
+    "avg_clue_words": 12.0,
+    "min_clue_words": 11,
+    "max_clue_words": 13,
+    "crossings_count": 8,
+    "topic_counts": {
+      "sports": 2,
+      "entertainment": 3,
+      "other": 1,
+      "current_affairs": 2
+    },
+    "unique_sources": 8,
+    "headline_visible_count": 2,
+    "answer_length_avg": 6.12,
+    "generic_clue_warnings": []
+  }
+}

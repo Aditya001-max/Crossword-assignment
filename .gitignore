@@ -1,0 +1,27 @@
+# Secrets & local environment
+.env
+.env.*
+!.env.example
+
+# Copyrighted fetched news article caches (regenerate locally via `python main.py fetch-news`)
+data/news/
+
+# Python / tool caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+dist/
+build/
+*.egg-info/
+
+# Local runtime logs & scratch mock runs
+logs/
+experiments/mock_verification/
+*.log
+
+# OS
+.DS_Store
+Thumbs.db

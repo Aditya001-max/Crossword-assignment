@@ -1,0 +1,218 @@
+{
+  "puzzle_id": "final-1",
+  "news_date": "2026-12-14",
+  "grid": {
+    "rows": [
+      "DORNAN###",
+      "O#####K##",
+      "R#B#SMITH",
+      "AZURE#N##",
+      "L#R#T#S##",
+      "##N#N#K##",
+      "##H#A#Y##",
+      "##A######",
+      "TAMBERG##"
+    ],
+    "crossings_count": 7,
+    "connected": true
+  },
+  "words": [
+    {
+      "id": "1A",
+      "direction": "across",
+      "row": 1,
+      "col": 1,
+      "answer": "DORNAN",
+      "clue": "Actor stepping into Viggo Mortensen's iconic Middle-earth role",
+      "topic": "entertainment",
+      "source": {
+        "title": "The Lord of the Rings: The Hunt for Gollum first trailer takes us back to Middle-earth",
+        "url": "https://www.theguardian.com/film/2026/dec/14/lord-of-the-rings-the-hunt-for-gollum-first-movie-trailer",
+        "published_date": "2026-12-14"
+      }
+    },
+    {
+      "id": "1D",
+      "direction": "down",
+      "row": 1,
+      "col": 1,
+      "answer": "DORAL",
+      "clue": "Florida golf resort hosting world leaders for summit talks",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Trump faces criticism over ‘absurd’ decision to host G20 summit at his own resorts",
+        "url": "https://www.theguardian.com/world/2026/dec/14/trump-host-g20-at-his-own-resort",
+        "published_date": "2026-12-14"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 2,
+      "col": 7,
+      "answer": "KINSKY",
+      "clue": "Tottenham goalkeeper whose jumpy penalty posture led to a crucial goal",
+      "topic": "sports",
+      "source": {
+        "title": "Hull City 2-0 Tottenham: Premier League – as it happened",
+        "url": "https://www.theguardian.com/football/live/2026/dec/14/hull-city-v-tottenham-premier-league-live-score-updates",
+        "published_date": "2026-12-14"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 3,
+      "col": 3,
+      "answer": "BURNHAM",
+      "clue": "Greater Manchester mayor launching a summit charm offensive",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Burnham ramps up warnings on threat of ‘catastrophic’ AI event as he sets out case for G20 deal",
+        "url": "https://www.theguardian.com/world/2026/dec/14/andy-burnham-g20-summit-miami-global-agreement-ai-safety",
+        "published_date": "2026-12-14"
+      }
+    },
+    {
+      "id": "4A",
+      "direction": "across",
+      "row": 3,
+      "col": 5,
+      "answer": "SMITH",
+      "clue": "Former world champion who opened his Ally Pally campaign with maximums",
+      "topic": "sports",
+      "source": {
+        "title": "Michael Smith delivers vintage darts display to set up PDC worlds clash with Anderson",
+        "url": "https://www.theguardian.com/sport/2026/dec/14/pdc-world-darts-michael-smith-rob-cross-muramatsu",
+        "published_date": "2026-12-14"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 3,
+      "col": 5,
+      "answer": "SETNA",
+      "clue": "Pioneering Rada-trained Asian actor who passed away at 97",
+      "topic": "entertainment",
+      "source": {
+        "title": "Renu Setna obituary",
+        "url": "https://www.theguardian.com/tv-and-radio/2026/dec/14/renu-setna-obituary",
+        "published_date": "2026-12-14"
+      }
+    },
+    {
+      "id": "5A",
+      "direction": "across",
+      "row": 4,
+      "col": 1,
+      "answer": "AZURE",
+      "clue": "Cloud platform whose tech outage grounded hundreds of Indian flights",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Microsoft outages cancel flights in India and disrupt range of services in Europe",
+        "url": "https://www.theguardian.com/technology/2026/dec/14/microsoft-outages-cancel-india-flights-disrupt-europe-services",
+        "published_date": "2026-12-14"
+      }
+    },
+    {
+      "id": "6A",
+      "direction": "across",
+      "row": 9,
+      "col": 1,
+      "answer": "TAMBERG",
+      "clue": "Lausanne researcher analysing growth limits and economic wellbeing",
+      "topic": "other",
+      "source": {
+        "title": "What really makes people happy? After analysing 1m data points, these researchers think they know",
+        "url": "https://www.theguardian.com/environment/2026/dec/14/what-makes-people-happy-research",
+        "published_date": "2026-12-14"
+      }
+    }
+  ],
+  "evidences": [
+    {
+      "article_id": "art-009",
+      "title": "The Lord of the Rings: The Hunt for Gollum first trailer takes us back to Middle-earth",
+      "url": "https://www.theguardian.com/film/2026/dec/14/lord-of-the-rings-the-hunt-for-gollum-first-movie-trailer",
+      "published_date": "2026-12-14",
+      "evidence_quote": "Aragorn – now played by Jamie Dornan, taking over for Viggo Mortensen",
+      "headline_contains_answer": false
+    },
+    {
+      "article_id": "art-018",
+      "title": "Trump faces criticism over ‘absurd’ decision to host G20 summit at his own resorts",
+      "url": "https://www.theguardian.com/world/2026/dec/14/trump-host-g20-at-his-own-resort",
+      "published_date": "2026-12-14",
+      "evidence_quote": "staying at the Trump National Doral Resort, where the summit is taking place",
+      "headline_contains_answer": false
+    },
+    {
+      "article_id": "art-002",
+      "title": "Hull City 2-0 Tottenham: Premier League – as it happened",
+      "url": "https://www.theguardian.com/football/live/2026/dec/14/hull-city-v-tottenham-premier-league-live-score-updates",
+      "published_date": "2026-12-14",
+      "evidence_quote": "he noticed Kinsky was a bit jumpy, and because he’d just made a mistake",
+      "headline_contains_answer": false
+    },
+    {
+      "article_id": "art-017",
+      "title": "Burnham ramps up warnings on threat of ‘catastrophic’ AI event as he sets out case for G20 deal",
+      "url": "https://www.theguardian.com/world/2026/dec/14/andy-burnham-g20-summit-miami-global-agreement-ai-safety",
+      "published_date": "2026-12-14",
+      "evidence_quote": "Andy Burnham has begun a charm offensive at the G20 to try to convince world leaders",
+      "headline_contains_answer": true
+    },
+    {
+      "article_id": "art-001",
+      "title": "Michael Smith delivers vintage darts display to set up PDC worlds clash with Anderson",
+      "url": "https://www.theguardian.com/sport/2026/dec/14/pdc-world-darts-michael-smith-rob-cross-muramatsu",
+      "published_date": "2026-12-14",
+      "evidence_quote": "Michael Smith rolled back the years at Alexandra Palace on Monday night",
+      "headline_contains_answer": true
+    },
+    {
+      "article_id": "art-013",
+      "title": "Renu Setna obituary",
+      "url": "https://www.theguardian.com/tv-and-radio/2026/dec/14/renu-setna-obituary",
+      "published_date": "2026-12-14",
+      "evidence_quote": "Renu Setna, who has died aged 97 of a heart attack",
+      "headline_contains_answer": true
+    },
+    {
+      "article_id": "art-024",
+      "title": "Microsoft outages cancel flights in India and disrupt range of services in Europe",
+      "url": "https://www.theguardian.com/technology/2026/dec/14/microsoft-outages-cancel-india-flights-disrupt-europe-services",
+      "published_date": "2026-12-14",
+      "evidence_quote": "tech giant’s Azure cloud computing service suffered outages",
+      "headline_contains_answer": false
+    },
+    {
+      "article_id": "art-025",
+      "title": "What really makes people happy? After analysing 1m data points, these researchers think they know",
+      "url": "https://www.theguardian.com/environment/2026/dec/14/what-makes-people-happy-research",
+      "published_date": "2026-12-14",
+      "evidence_quote": "Lea Tamberg was 19 when she read The Limits to Growth",
+      "headline_contains_answer": false
+    }
+  ],
+  "creator_version": 5,
+  "craft_metrics": {
+    "avg_clue_words": 9.25,
+    "min_clue_words": 8,
+    "max_clue_words": 11,
+    "crossings_count": 7,
+    "topic_counts": {
+      "entertainment": 2,
+      "current_affairs": 3,
+      "sports": 2,
+      "other": 1
+    },
+    "unique_sources": 8,
+    "headline_visible_count": 3,
+    "answer_length_avg": 5.75,
+    "news_specificity_avg": 0.931,
+    "generic_clue_warnings": [],
+    "generic_answer_warnings": []
+  }
+}

@@ -1,0 +1,248 @@
+{
+  "puzzle_id": "train-5",
+  "news_date": "2026-12-21",
+  "grid": [
+    "####CORBY",
+    "V######R#",
+    "A#ALYSSON",
+    "L#A####N#",
+    "LURPAK#C#",
+    "I#D####E#",
+    "##MURRES#",
+    "##A######",
+    "SANTIAGO#"
+  ],
+  "words": [
+    {
+      "id": "1A",
+      "direction": "across",
+      "row": 1,
+      "col": 5,
+      "answer": "CORBY",
+      "clue": "Northamptonshire steel town setting for a post-industrial novel",
+      "topic": "other",
+      "source": {
+        "title": "Andrew Cowan obituary",
+        "url": "https://www.theguardian.com/books/2026/dec/21/andrew-cowan-obituary",
+        "published_date": "2026-12-21"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 1,
+      "col": 8,
+      "answer": "BRONCES",
+      "clue": "Chilean copper mine forced to suspend operations after pollution complaints",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Anglo American shares fall amid Chilean copper mine pollution crisis; Imperial Brands rejects fourth takeover approach – business live",
+        "url": "https://www.theguardian.com/business/live/2026/dec/21/stock-markets-us-clampdown-chip-exports-china-nvidia-latest-news-updates",
+        "published_date": "2026-12-21"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 2,
+      "col": 1,
+      "answer": "VALLI",
+      "clue": "Four Seasons frontman famed for his soaring falsetto",
+      "topic": "entertainment",
+      "source": {
+        "title": "Frankie Valli obituary",
+        "url": "https://www.theguardian.com/music/2026/dec/21/frankie-valli-obituary",
+        "published_date": "2026-12-21"
+      }
+    },
+    {
+      "id": "4A",
+      "direction": "across",
+      "row": 3,
+      "col": 3,
+      "answer": "ALYSSON",
+      "clue": "Forward whose decisive brace lifted a ten-man side to victory",
+      "topic": "sports",
+      "source": {
+        "title": "‘A soft situation’: Alonso unhappy with Chelsea defending after loss to 10-man Aston Villa",
+        "url": "https://www.theguardian.com/football/2026/dec/21/chelsea-aston-villa-xabi-alonso-unai-emery-reaction",
+        "published_date": "2026-12-21"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 3,
+      "col": 3,
+      "answer": "AARDMAN",
+      "clue": "British animation studio famed for classic stop-motion characters and commercials",
+      "topic": "entertainment",
+      "source": {
+        "title": "Cracking Job Gromit: Aardman at 50 review – this magical journey into stop-motion will make you weep",
+        "url": "https://www.theguardian.com/tv-and-radio/2026/dec/21/cracking-job-gromit-aardman-at-50-review-bbc-documentary",
+        "published_date": "2026-12-21"
+      }
+    },
+    {
+      "id": "5A",
+      "direction": "across",
+      "row": 5,
+      "col": 1,
+      "answer": "LURPAK",
+      "clue": "Popular butter brand associated with classic stop-motion TV commercials",
+      "topic": "entertainment",
+      "source": {
+        "title": "Cracking Job Gromit: Aardman at 50 review – this magical journey into stop-motion will make you weep",
+        "url": "https://www.theguardian.com/tv-and-radio/2026/dec/21/cracking-job-gromit-aardman-at-50-review-bbc-documentary",
+        "published_date": "2026-12-21"
+      }
+    },
+    {
+      "id": "6A",
+      "direction": "across",
+      "row": 7,
+      "col": 3,
+      "answer": "MURRES",
+      "clue": "Common seabirds rescued by wildlife teams following a coastal oil leak",
+      "topic": "other",
+      "source": {
+        "title": "Oil dislodged from 1953 shipwreck prompts big rescue effort of seabirds",
+        "url": "https://www.theguardian.com/environment/2026/dec/21/storms-northern-california-shipwreck-oil-seabirds",
+        "published_date": "2026-12-21"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 9,
+      "col": 1,
+      "answer": "SANTIAGO",
+      "clue": "South American capital city through which the Mapocho River flows",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Anglo American mine’s toxic spill into Chilean river creates environmental crisis",
+        "url": "https://www.theguardian.com/world/2026/dec/21/anglo-american-copper-mine-mapocho-river-chile",
+        "published_date": "2026-12-21"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "4A",
+          "guess": "ALYSSON"
+        },
+        {
+          "word": "2D",
+          "guess": "LOSBRON"
+        },
+        {
+          "word": "4D",
+          "guess": "AARDMAN"
+        },
+        {
+          "word": "5A",
+          "guess": "LURPAK"
+        },
+        {
+          "word": "3D",
+          "guess": "VALLI"
+        },
+        {
+          "word": "6A",
+          "guess": "MURRES"
+        },
+        {
+          "word": "7A",
+          "guess": "SANTIAGO"
+        },
+        {
+          "word": "1A",
+          "guess": "CORBY"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 7
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "3D",
+          "guess": "VALLI"
+        },
+        {
+          "word": "5A",
+          "guess": "LURPAK"
+        },
+        {
+          "word": "4D",
+          "guess": "AARDMAN"
+        },
+        {
+          "word": "6A",
+          "guess": "MURRES"
+        },
+        {
+          "word": "2D",
+          "guess": "BRONCES"
+        },
+        {
+          "word": "4A",
+          "guess": "ALYSSON"
+        },
+        {
+          "word": "1A",
+          "guess": "CORBY"
+        },
+        {
+          "word": "7A",
+          "guess": "SANTIAGO"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 8
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "2D",
+          "guess": "BRONCES"
+        },
+        {
+          "word": "7A",
+          "guess": "SANTIAGO"
+        },
+        {
+          "word": "1A",
+          "guess": "CORBY"
+        },
+        {
+          "word": "6A",
+          "guess": ""
+        },
+        {
+          "word": "4A",
+          "guess": "ALYSSON"
+        },
+        {
+          "word": "4D",
+          "guess": "AARDMAN"
+        },
+        {
+          "word": "5A",
+          "guess": ""
+        },
+        {
+          "word": "3D",
+          "guess": "VALLI"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 6
+    }
+  ]
+}

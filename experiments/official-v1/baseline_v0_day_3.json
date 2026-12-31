@@ -1,0 +1,248 @@
+{
+  "puzzle_id": "baseline-3",
+  "news_date": "2026-12-30",
+  "grid": [
+    "E####F###",
+    "C#K#RUBIO",
+    "U#E##R###",
+    "A#R#MINGS",
+    "D#I##O#U#",
+    "O#N##U#R#",
+    "ROGERS#N#",
+    "#######E#",
+    "PARAGUAY#"
+  ],
+  "words": [
+    {
+      "id": "1D",
+      "direction": "down",
+      "row": 1,
+      "col": 1,
+      "answer": "ECUADOR",
+      "clue": "South American nation facing severe rain damage alongside neighboring countries",
+      "topic": "other",
+      "source": {
+        "title": "Global temperatures rise again as record-breaking El Niño wreaks havoc",
+        "url": "https://www.theguardian.com/environment/2026/dec/30/temperatures-rise-again-el-nino-wreaks-havoc-pacific",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 1,
+      "col": 6,
+      "answer": "FURIOUS",
+      "clue": "Elizabeth Meriwether's eight-episode series named the year's top show",
+      "topic": "entertainment",
+      "source": {
+        "title": "The best of the best: 2026’s most unmissable books, shows, films, music and games",
+        "url": "https://www.theguardian.com/culture/ng-interactive/2026/dec/31/the-best-of-the-best-2026s-most-unmissable-books-shows-films-music-and-games",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 2,
+      "col": 3,
+      "answer": "KERING",
+      "clue": "Luxury fashion group and Gucci owner that selected a new chief executive",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Can Gucci boss stay on after ‘self-damaging’ comments about customers?",
+        "url": "https://www.theguardian.com/business/2026/dec/30/how-bad-business-will-gucci-boss-comments-be",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "4A",
+      "direction": "across",
+      "row": 2,
+      "col": 5,
+      "answer": "RUBIO",
+      "clue": "US Secretary of State Marco who phoned a key Cuban figure",
+      "topic": "current_affairs",
+      "source": {
+        "title": "‘The focus on the family is intentional’: the Castros who could be key to how Cuba crisis plays out",
+        "url": "https://www.theguardian.com/world/2026/dec/30/the-focus-on-the-family-is-intentional-the-castros-who-could-be-key-to-how-cuba-crisis-plays-out",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "5A",
+      "direction": "across",
+      "row": 4,
+      "col": 5,
+      "answer": "MINGS",
+      "clue": "Aston Villa defender Tyrone who faced Liverpool in Premier League action",
+      "topic": "sports",
+      "source": {
+        "title": "Ipswich 0-4 Chelsea, Man Utd 2-0 Sunderland, Fulham 1-2 Arsenal: Premier League – as it happened",
+        "url": "https://www.theguardian.com/football/live/2026/dec/30/manchester-united-v-sunderland-fulham-v-arsenal-and-more-premier-league-live",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "6D",
+      "direction": "down",
+      "row": 4,
+      "col": 8,
+      "answer": "GURNEY",
+      "clue": "Darts player Daryl who stunned second seed Gian van Veen",
+      "topic": "sports",
+      "source": {
+        "title": "Gary Anderson’s vintage display sets up blockbuster clash with Ross Smith",
+        "url": "https://www.theguardian.com/sport/2026/dec/30/darts-world-championship-anderson-gurney-gilding-schindler-smith-bunting-humphries-wattimena",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 7,
+      "col": 1,
+      "answer": "ROGERS",
+      "clue": "Aston Villa player Morgan who curled a stunning goal into the top corner",
+      "topic": "sports",
+      "source": {
+        "title": "Ipswich 0-4 Chelsea, Man Utd 2-0 Sunderland, Fulham 1-2 Arsenal: Premier League – as it happened",
+        "url": "https://www.theguardian.com/football/live/2026/dec/30/manchester-united-v-sunderland-fulham-v-arsenal-and-more-premier-league-live",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "8A",
+      "direction": "across",
+      "row": 9,
+      "col": 1,
+      "answer": "PARAGUAY",
+      "clue": "South American nation whose leader Pedro Alliana declared a climate catastrophe",
+      "topic": "other",
+      "source": {
+        "title": "Global temperatures rise again as record-breaking El Niño wreaks havoc",
+        "url": "https://www.theguardian.com/environment/2026/dec/30/temperatures-rise-again-el-nino-wreaks-havoc-pacific",
+        "published_date": "2026-12-30"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "5A",
+          "guess": "MINGS"
+        },
+        {
+          "word": "6D",
+          "guess": "GURNEY"
+        },
+        {
+          "word": "7A",
+          "guess": "ROGERS"
+        },
+        {
+          "word": "2D",
+          "guess": "DROPOUT"
+        },
+        {
+          "word": "3D",
+          "guess": "KERING"
+        },
+        {
+          "word": "1D",
+          "guess": "ECUADOR"
+        },
+        {
+          "word": "8A",
+          "guess": "PARAGUAY"
+        },
+        {
+          "word": "4A",
+          "guess": "RUBIO"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 7
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "2D",
+          "guess": "FURIOUS"
+        },
+        {
+          "word": "4A",
+          "guess": "RUBIO"
+        },
+        {
+          "word": "5A",
+          "guess": "MINGS"
+        },
+        {
+          "word": "6D",
+          "guess": "GURNEY"
+        },
+        {
+          "word": "7A",
+          "guess": "ROGERS"
+        },
+        {
+          "word": "3D",
+          "guess": "KERING"
+        },
+        {
+          "word": "1D",
+          "guess": "ECUADOR"
+        },
+        {
+          "word": "8A",
+          "guess": "PARAGUAY"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 8
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "4A",
+          "guess": "RUBIO"
+        },
+        {
+          "word": "3D",
+          "guess": "KERING"
+        },
+        {
+          "word": "7A",
+          "guess": "ROGERS"
+        },
+        {
+          "word": "2D",
+          "guess": "DROPOUT"
+        },
+        {
+          "word": "1D",
+          "guess": "ECUADOR"
+        },
+        {
+          "word": "5A",
+          "guess": "MINGS"
+        },
+        {
+          "word": "6D",
+          "guess": "GURNEY"
+        },
+        {
+          "word": "8A",
+          "guess": "PARAGUAY"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 7
+    }
+  ]
+}

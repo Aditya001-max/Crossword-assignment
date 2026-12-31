@@ -1,0 +1,216 @@
+{
+  "puzzle_id": "train-4",
+  "news_date": "2026-12-26",
+  "grid": {
+    "rows": [
+      "##GUSTO##",
+      "T####I#F#",
+      "R##P#D#A#",
+      "U##U#E#T#",
+      "CHORES#I#",
+      "E##I###G#",
+      "###S###U#",
+      "###TRITE#",
+      "MOSS#####"
+    ],
+    "crossings_count": 7,
+    "connected": true
+  },
+  "words": [
+    {
+      "id": "1A",
+      "direction": "across",
+      "row": 1,
+      "col": 3,
+      "answer": "GUSTO",
+      "clue": "Relish displayed when tackling a dramatic or comedic role",
+      "topic": "entertainment",
+      "source": {
+        "title": "The ultimate slobbing-out guide: 40 old and new films and TV shows to binge on",
+        "url": "https://www.theguardian.com/film/2026/dec/26/films-tv-for-christmas-holiday-best-2026-family-favourites-classics",
+        "published_date": "2026-12-26"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 1,
+      "col": 6,
+      "answer": "TIDES",
+      "clue": "Periodic oceanic rises that occasionally join storm surges to batter coasts",
+      "topic": "other",
+      "source": {
+        "title": "Effects of ‘Godzilla’ El Niño could revive US interest in climate crisis, experts say",
+        "url": "https://www.theguardian.com/environment/2026/dec/26/el-nino-climate-crisis",
+        "published_date": "2026-12-26"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 2,
+      "col": 1,
+      "answer": "TRUCE",
+      "clue": "Temporary cessation of combat negotiated over a holiday period",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Kyiv hit with missiles shortly after Christmas ceasefire ends, mayor says",
+        "url": "https://www.theguardian.com/world/2026/dec/26/kyiv-hit-missiles-after-christmas-ceasefire-ends-russia",
+        "published_date": "2026-12-26"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 2,
+      "col": 8,
+      "answer": "FATIGUE",
+      "clue": "Exhaustion brought on by an overcrowded premier league calendar",
+      "topic": "sports",
+      "source": {
+        "title": "Premier League is tighter than ever but Guardiola’s perpetual revolution is missed",
+        "url": "https://www.theguardian.com/football/2026/dec/26/premier-league-tighter-than-ever-pep-guardiola-football",
+        "published_date": "2026-12-26"
+      }
+    },
+    {
+      "id": "5D",
+      "direction": "down",
+      "row": 3,
+      "col": 4,
+      "answer": "PURISTS",
+      "clue": "Traditionalists who appreciate a gritty, defensive athletic clash",
+      "topic": "sports",
+      "source": {
+        "title": "Spurs 1-0 Bournemouth, Everton 0-2 Sunderland, Fulham 0-4 Brighton: Boxing Day football – as it happened",
+        "url": "https://www.theguardian.com/football/live/2026/dec/26/tottenham-bournemouth-everton-sunderland-fulham-brighton-ipswich-brentford-boxing-day-football-live",
+        "published_date": "2026-12-26"
+      }
+    },
+    {
+      "id": "6A",
+      "direction": "across",
+      "row": 5,
+      "col": 1,
+      "answer": "CHORES",
+      "clue": "Routine domestic duties a considerate houseguest pitches in to handle",
+      "topic": "other",
+      "source": {
+        "title": "From sugar swaps to patient parenting: 13 wellness hacks that changed our lives in 2026",
+        "url": "https://www.theguardian.com/lifeandstyle/2026/dec/26/what-guardian-journalists-learned-in-2026",
+        "published_date": "2026-12-26"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 8,
+      "col": 4,
+      "answer": "TRITE",
+      "clue": "Lacking originality, like a hackneyed phrase coupled with sweetness",
+      "topic": "entertainment",
+      "source": {
+        "title": "The Trust review – longtime friends Idris Elba and King Charles have brilliant chemistry",
+        "url": "https://www.theguardian.com/tv-and-radio/2026/dec/26/the-trust-review-netflix-idris-elba-king-charles-brilliant-chemistry",
+        "published_date": "2026-12-26"
+      }
+    },
+    {
+      "id": "8A",
+      "direction": "across",
+      "row": 9,
+      "col": 1,
+      "answer": "MOSS",
+      "clue": "Velvety green growth draping historic southern live oaks",
+      "topic": "other",
+      "source": {
+        "title": "‘It was 1am in Savannah, Georgia – it was almost as if the rose was greeting me’: Ava Wick’s best phone picture",
+        "url": "https://www.theguardian.com/lifeandstyle/2026/dec/26/ava-wick-best-phone-picture-savannah-georgia",
+        "published_date": "2026-12-26"
+      }
+    }
+  ],
+  "evidences": [
+    {
+      "article_id": "art-014",
+      "title": "The ultimate slobbing-out guide: 40 old and new films and TV shows to binge on",
+      "url": "https://www.theguardian.com/film/2026/dec/26/films-tv-for-christmas-holiday-best-2026-family-favourites-classics",
+      "published_date": "2026-12-26",
+      "evidence_quote": "played with gusto by Penélope Cruz and Edward Norton.",
+      "headline_contains_answer": false
+    },
+    {
+      "article_id": "art-030",
+      "title": "Effects of ‘Godzilla’ El Niño could revive US interest in climate crisis, experts say",
+      "url": "https://www.theguardian.com/environment/2026/dec/26/el-nino-climate-crisis",
+      "published_date": "2026-12-26",
+      "evidence_quote": "A confluence of El Niño, king tides and kelvin waves have helped spur monstrous, 30ft waves",
+      "headline_contains_answer": false
+    },
+    {
+      "article_id": "art-020",
+      "title": "Kyiv hit with missiles shortly after Christmas ceasefire ends, mayor says",
+      "url": "https://www.theguardian.com/world/2026/dec/26/kyiv-hit-missiles-after-christmas-ceasefire-ends-russia",
+      "published_date": "2026-12-26",
+      "evidence_quote": "ignoring calls to extend a Christmas truce that had led to a lull in fighting.",
+      "headline_contains_answer": false
+    },
+    {
+      "article_id": "art-005",
+      "title": "Premier League is tighter than ever but Guardiola’s perpetual revolution is missed",
+      "url": "https://www.theguardian.com/football/2026/dec/26/premier-league-tighter-than-ever-pep-guardiola-football",
+      "published_date": "2026-12-26",
+      "evidence_quote": "there has been a sense of fatigue about the Premier League",
+      "headline_contains_answer": false
+    },
+    {
+      "article_id": "art-008",
+      "title": "Spurs 1-0 Bournemouth, Everton 0-2 Sunderland, Fulham 0-4 Brighton: Boxing Day football – as it happened",
+      "url": "https://www.theguardian.com/football/live/2026/dec/26/tottenham-bournemouth-everton-sunderland-fulham-brighton-ipswich-brentford-boxing-day-football-live",
+      "published_date": "2026-12-26",
+      "evidence_quote": "one for the purists maybe, but here’s the write-up on Ipswich’s gritty stalemate",
+      "headline_contains_answer": false
+    },
+    {
+      "article_id": "art-029",
+      "title": "From sugar swaps to patient parenting: 13 wellness hacks that changed our lives in 2026",
+      "url": "https://www.theguardian.com/lifeandstyle/2026/dec/26/what-guardian-journalists-learned-in-2026",
+      "published_date": "2026-12-26",
+      "evidence_quote": "offering to help with the chores rather than waiting to be asked",
+      "headline_contains_answer": false
+    },
+    {
+      "article_id": "art-015",
+      "title": "The Trust review – longtime friends Idris Elba and King Charles have brilliant chemistry",
+      "url": "https://www.theguardian.com/tv-and-radio/2026/dec/26/the-trust-review-netflix-idris-elba-king-charles-brilliant-chemistry",
+      "published_date": "2026-12-26",
+      "evidence_quote": "this sounds trite and twee, but it is true so on we go",
+      "headline_contains_answer": false
+    },
+    {
+      "article_id": "art-031",
+      "title": "‘It was 1am in Savannah, Georgia – it was almost as if the rose was greeting me’: Ava Wick’s best phone picture",
+      "url": "https://www.theguardian.com/lifeandstyle/2026/dec/26/ava-wick-best-phone-picture-savannah-georgia",
+      "published_date": "2026-12-26",
+      "evidence_quote": "architectural museum draped in Spanish moss.",
+      "headline_contains_answer": false
+    }
+  ],
+  "creator_version": 3,
+  "craft_metrics": {
+    "avg_clue_words": 9.12,
+    "min_clue_words": 8,
+    "max_clue_words": 11,
+    "crossings_count": 7,
+    "topic_counts": {
+      "entertainment": 2,
+      "other": 3,
+      "current_affairs": 1,
+      "sports": 2
+    },
+    "unique_sources": 8,
+    "headline_visible_count": 0,
+    "answer_length_avg": 5.5,
+    "generic_clue_warnings": []
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "version": 4,
+  "parent_version": 3,
+  "topic_quotas": {
+    "sports": 1,
+    "entertainment": 2,
+    "current_affairs": 3,
+    "other": 2
+  },
+  "clue_difficulty_target": 0.608,
+  "headline_solvable_ratio": 0.412,
+  "familiarity_bias": 0.57,
+  "preferred_len_range": [
+    4,
+    7
+  ],
+  "min_crossings": 1,
+  "persona_difficulty_bias": {
+    "sports_fan": 0.068,
+    "entertainment_fan": 0.093,
+    "current_affairs_fan": 0.173
+  },
+  "clue_style_rules": [
+    "Prioritize concrete news-specific entities, people, teams, films, policies, and events — never generic abstract filler nouns.",
+    "Keep every clue concise (5 to 14 words) and anchored directly to a specific fact from that day's article.",
+    "Never include the answer or any substring of the answer inside the clue (even across word boundaries).",
+    "Omit specific first names or explicit identity anchors in the clue text to prevent trivial direct matching."
+  ],
+  "avoid_patterns": [
+    "Avoid giving direct full-name or highly unique identifier giveaways in the clue when an indirect factual description can be used.",
+    "Avoid naming primary figures directly in clues when an indirect role or situational description suffices.",
+    "Avoid obscure biographical anecdotes without well-known cultural or headline anchors."
+  ],
+  "learning_history_summary": [
+    "v0->v1 (loss=1; sports_fan=6, entertainment_fan=6, current_affairs_fan=7): Both sports_fan and entertainment_fan hit the target range (6 solves each). However, current_affairs_fan solved 7 words, making the puzzle s",
+    "v1->v2 (loss=5; sports_fan=7, entertainment_fan=8, current_affairs_fan=8): All three personas found the puzzle too easy, resulting in total loss 5 (sports_fan: 7 solves, entertainment_fan: 8 solves, current_affairs_",
+    "v2->v3 (loss=4; sports_fan=7, entertainment_fan=7, current_affairs_fan=8): All three personas solved too many words (sports_fan: 7, entertainment_fan: 7, current_affairs_fan: 8), leading to a total loss of 4. Perfec",
+    "v3->v4 (loss=2; sports_fan=6, entertainment_fan=4, current_affairs_fan=4): sports_fan hit the target with 6 solves (loss 0), while entertainment_fan and current_affairs_fan were slightly under at 4 solves (loss 1 ea"
+  ]
+}

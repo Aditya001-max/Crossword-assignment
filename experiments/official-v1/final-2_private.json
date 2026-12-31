@@ -1,0 +1,216 @@
+{
+  "puzzle_id": "final-2",
+  "news_date": "2026-12-29",
+  "grid": {
+    "rows": [
+      "#SCRUTINY",
+      "#W####D##",
+      "#E#RODENT",
+      "MACE##A##",
+      "#T#S##L##",
+      "###PROSE#",
+      "###I#####",
+      "###T#####",
+      "##GENRES#"
+    ],
+    "crossings_count": 9,
+    "connected": true
+  },
+  "words": [
+    {
+      "id": "1A",
+      "direction": "across",
+      "row": 1,
+      "col": 2,
+      "answer": "SCRUTINY",
+      "clue": "Intense examination that puts one's conduct under a harsh spotlight",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Anthropic turns off cybersecurity test after AI scanned users’ desktops",
+        "url": "https://www.theguardian.com/technology/2026/dec/29/anthropic-fraud-prevention-test-ai-users-data-scan",
+        "published_date": "2026-12-29"
+      }
+    },
+    {
+      "id": "1D",
+      "direction": "down",
+      "row": 1,
+      "col": 2,
+      "answer": "SWEAT",
+      "clue": "Exertion's fluid evidence—or a state of nervous tension",
+      "topic": "sports",
+      "source": {
+        "title": "Leeds march up to fourth with crushing win to end Hull’s unbeaten home run",
+        "url": "https://www.theguardian.com/football/2026/dec/29/hull-leeds-premier-league-match-report",
+        "published_date": "2026-12-29"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 1,
+      "col": 7,
+      "answer": "IDEALS",
+      "clue": "Guiding principles that elevate vision far above pragmatic reality",
+      "topic": "entertainment",
+      "source": {
+        "title": "Aaron Sorkin’s The Newsroom was deeply romantic about journalism – and would be ‘impossible to do now’",
+        "url": "https://www.theguardian.com/culture/2026/dec/30/aaron-sorkin-the-newsroom-hbo-journalism-series-review",
+        "published_date": "2026-12-29"
+      }
+    },
+    {
+      "id": "3A",
+      "direction": "across",
+      "row": 3,
+      "col": 4,
+      "answer": "RODENT",
+      "clue": "Critter known for gnawing down obstacles with ever-growing front teeth",
+      "topic": "other",
+      "source": {
+        "title": "A ‘plop’ and tiny footprints: water vole scheme brings Ratty back to the Wey",
+        "url": "https://www.theguardian.com/environment/2026/dec/29/water-vole-scheme-brings-ratty-back-river-wey",
+        "published_date": "2026-12-29"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 3,
+      "col": 4,
+      "answer": "RESPITE",
+      "clue": "Welcome pause in the action that offers brief salvation from relentless pressure",
+      "topic": "sports",
+      "source": {
+        "title": "Manchester City drop Donnarumma then two points at improved Everton",
+        "url": "https://www.theguardian.com/football/2026/dec/29/everton-manchester-city-premire-league-match-report",
+        "published_date": "2026-12-29"
+      }
+    },
+    {
+      "id": "4A",
+      "direction": "across",
+      "row": 4,
+      "col": 1,
+      "answer": "MACE",
+      "clue": "Heavy staff carried to project official authority, or a pungent spice",
+      "topic": "entertainment",
+      "source": {
+        "title": "A book bound in human skin and a dog that convicted a killer: tell us about Australia’s strangest museum exhibits",
+        "url": "https://www.theguardian.com/culture/2026/dec/30/a-book-bound-in-human-skin-and-a-dog-that-convicted-a-killer-tell-us-about-australias-strangest-museum-exhibits",
+        "published_date": "2026-12-29"
+      }
+    },
+    {
+      "id": "5A",
+      "direction": "across",
+      "row": 6,
+      "col": 4,
+      "answer": "PROSE",
+      "clue": "Straightforward sentences unbound by poetic rhythm or rhyme",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Australian writer who won multiple literary prizes in his debut year accused of wholesale use of generative AI",
+        "url": "https://www.theguardian.com/technology/2026/dec/30/australian-writer-who-won-multiple-literary-prizes-in-his-debut-year-accused-of-wholesale-use-of-generative-ai",
+        "published_date": "2026-12-29"
+      }
+    },
+    {
+      "id": "6A",
+      "direction": "across",
+      "row": 9,
+      "col": 3,
+      "answer": "GENRES",
+      "clue": "Taxonomic buckets into which books or movies are sorted by style",
+      "topic": "other",
+      "source": {
+        "title": "Whodunnit? Who cares: study finds crime fiction fans read for the people, not the puzzle",
+        "url": "https://www.theguardian.com/books/2026/dec/29/crime-fiction-fans-read-for-the-people-not-the-puzzle",
+        "published_date": "2026-12-29"
+      }
+    }
+  ],
+  "evidences": [
+    {
+      "article_id": "art-019",
+      "title": "Anthropic turns off cybersecurity test after AI scanned users’ desktops",
+      "url": "https://www.theguardian.com/technology/2026/dec/29/anthropic-fraud-prevention-test-ai-users-data-scan",
+      "published_date": "2026-12-29",
+      "evidence_quote": "AI companies have come under scrutiny for a lack of",
+      "headline_contains_answer": false
+    },
+    {
+      "article_id": "art-008",
+      "title": "Leeds march up to fourth with crushing win to end Hull’s unbeaten home run",
+      "url": "https://www.theguardian.com/football/2026/dec/29/hull-leeds-premier-league-match-report",
+      "published_date": "2026-12-29",
+      "evidence_quote": "the visitors did not need to break into a sweat",
+      "headline_contains_answer": false
+    },
+    {
+      "article_id": "art-012",
+      "title": "Aaron Sorkin’s The Newsroom was deeply romantic about journalism – and would be ‘impossible to do now’",
+      "url": "https://www.theguardian.com/culture/2026/dec/30/aaron-sorkin-the-newsroom-hbo-journalism-series-review",
+      "published_date": "2026-12-29",
+      "evidence_quote": "pursuit of ideals and a repudiation of what happens",
+      "headline_contains_answer": false
+    },
+    {
+      "article_id": "art-025",
+      "title": "A ‘plop’ and tiny footprints: water vole scheme brings Ratty back to the Wey",
+      "url": "https://www.theguardian.com/environment/2026/dec/29/water-vole-scheme-brings-ratty-back-river-wey",
+      "published_date": "2026-12-29",
+      "evidence_quote": "famously shy semi-aquatic rodent is living once more",
+      "headline_contains_answer": false
+    },
+    {
+      "article_id": "art-004",
+      "title": "Manchester City drop Donnarumma then two points at improved Everton",
+      "url": "https://www.theguardian.com/football/2026/dec/29/everton-manchester-city-premire-league-match-report",
+      "published_date": "2026-12-29",
+      "evidence_quote": "frustration for the City head coach but respite for Everton’s manager",
+      "headline_contains_answer": false
+    },
+    {
+      "article_id": "art-010",
+      "title": "A book bound in human skin and a dog that convicted a killer: tell us about Australia’s strangest museum exhibits",
+      "url": "https://www.theguardian.com/culture/2026/dec/30/a-book-bound-in-human-skin-and-a-dog-that-convicted-a-killer-tell-us-about-australias-strangest-museum-exhibits",
+      "published_date": "2026-12-29",
+      "evidence_quote": "a ceremonial mace head.",
+      "headline_contains_answer": false
+    },
+    {
+      "article_id": "art-018",
+      "title": "Australian writer who won multiple literary prizes in his debut year accused of wholesale use of generative AI",
+      "url": "https://www.theguardian.com/technology/2026/dec/30/australian-writer-who-won-multiple-literary-prizes-in-his-debut-year-accused-of-wholesale-use-of-generative-ai",
+      "published_date": "2026-12-29",
+      "evidence_quote": "AI-generated poetry and prose, including one worth $15,000",
+      "headline_contains_answer": false
+    },
+    {
+      "article_id": "art-032",
+      "title": "Whodunnit? Who cares: study finds crime fiction fans read for the people, not the puzzle",
+      "url": "https://www.theguardian.com/books/2026/dec/29/crime-fiction-fans-read-for-the-people-not-the-puzzle",
+      "published_date": "2026-12-29",
+      "evidence_quote": "Crime fiction is one of the biggest-selling reading genres.",
+      "headline_contains_answer": false
+    }
+  ],
+  "creator_version": 5,
+  "craft_metrics": {
+    "avg_clue_words": 9.88,
+    "min_clue_words": 8,
+    "max_clue_words": 12,
+    "crossings_count": 9,
+    "topic_counts": {
+      "current_affairs": 2,
+      "sports": 2,
+      "entertainment": 2,
+      "other": 2
+    },
+    "unique_sources": 8,
+    "headline_visible_count": 0,
+    "answer_length_avg": 5.88,
+    "generic_clue_warnings": []
+  }
+}

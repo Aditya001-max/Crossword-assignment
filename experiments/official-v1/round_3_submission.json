@@ -1,0 +1,248 @@
+{
+  "puzzle_id": "train-3",
+  "news_date": "2026-12-25",
+  "grid": [
+    "###DEBT##",
+    "##S###R##",
+    "##I#C#U##",
+    "##N#A#C##",
+    "##G#PEERS",
+    "##L#S###T",
+    "PREQUEL#O",
+    "####L###R",
+    "MARKET##M"
+  ],
+  "words": [
+    {
+      "id": "1A",
+      "direction": "across",
+      "row": 1,
+      "col": 4,
+      "answer": "DEBT",
+      "clue": "Financial obligations left unpaid after balancing balance sheets",
+      "topic": "current_affairs",
+      "source": {
+        "title": "HMRC was owed £27bn in overdue tax this autumn amid economic squeeze",
+        "url": "https://www.theguardian.com/politics/2026/dec/25/hmrc-overdue-tax-vat-paye",
+        "published_date": "2026-12-25"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 1,
+      "col": 7,
+      "answer": "TRUCE",
+      "clue": "Brief cessation of hostilities agreed upon by combatants",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Russia and Ukraine ceasefire ends with accusations of breaches but no major strikes",
+        "url": "https://www.theguardian.com/world/2026/dec/25/russian-attacks-ukraine-christmas-truce-violations",
+        "published_date": "2026-12-25"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 2,
+      "col": 3,
+      "answer": "SINGLE",
+      "clue": "Standalone music track aiming for the top spot",
+      "topic": "entertainment",
+      "source": {
+        "title": "Wham!’s Last Christmas becomes UK Christmas No 1 for third time",
+        "url": "https://www.theguardian.com/music/2026/dec/25/wham-last-christmas-uk-christmas-no-1",
+        "published_date": "2026-12-25"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 3,
+      "col": 5,
+      "answer": "CAPSULE",
+      "clue": "Vessel module engineered to carry astronauts beyond Earth",
+      "topic": "other",
+      "source": {
+        "title": "Problematic capsules to next-gen moon landers: Nasa looks to bigger horizons in 2027",
+        "url": "https://www.theguardian.com/science/2026/dec/25/nasa-2027-plans",
+        "published_date": "2026-12-25"
+      }
+    },
+    {
+      "id": "5A",
+      "direction": "across",
+      "row": 5,
+      "col": 5,
+      "answer": "PEERS",
+      "clue": "Members of the upper house possessing ample deliberation time",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Replacing the House of Lords has to be done the right way",
+        "url": "https://www.theguardian.com/politics/2026/dec/25/replacing-the-house-of-lords-has-to-be-done-the-right-way",
+        "published_date": "2026-12-25"
+      }
+    },
+    {
+      "id": "6D",
+      "direction": "down",
+      "row": 5,
+      "col": 9,
+      "answer": "STORM",
+      "clue": "Severe tempest bringing high winds to offshore waters",
+      "topic": "sports",
+      "source": {
+        "title": "Vomiting and elation: the dangerous, pulse-racing thrill of Great Lakes sailing",
+        "url": "https://www.theguardian.com/sport/2026/dec/25/dangerous-great-lakes-sailing",
+        "published_date": "2026-12-25"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 7,
+      "col": 1,
+      "answer": "PREQUEL",
+      "clue": "Story installment that travels backward to an earlier era",
+      "topic": "entertainment",
+      "source": {
+        "title": "Call the Midwife: Sisters in Arms review – the TV equivalent of swapping turkey for trout",
+        "url": "https://www.theguardian.com/tv-and-radio/2026/dec/25/call-the-midwife-sisters-in-arms-review-bbc",
+        "published_date": "2026-12-25"
+      }
+    },
+    {
+      "id": "8A",
+      "direction": "across",
+      "row": 9,
+      "col": 1,
+      "answer": "MARKET",
+      "clue": "Midseason trading window where clubs negotiate player transfers",
+      "topic": "sports",
+      "source": {
+        "title": "De Zerbi says Tottenham must spend in January to keep up with competition",
+        "url": "https://www.theguardian.com/football/2026/dec/25/de-zerbi-says-tottenham-must-spend-in-january-to-keep-up-with-competition",
+        "published_date": "2026-12-25"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "6D",
+          "guess": ""
+        },
+        {
+          "word": "8A",
+          "guess": ""
+        },
+        {
+          "word": "1A",
+          "guess": "DEBT"
+        },
+        {
+          "word": "2D",
+          "guess": "TRUCE"
+        },
+        {
+          "word": "5A",
+          "guess": "PEERS"
+        },
+        {
+          "word": "4D",
+          "guess": "CAPSULE"
+        },
+        {
+          "word": "7A",
+          "guess": "PREQUEL"
+        },
+        {
+          "word": "3D",
+          "guess": "SINGLE"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 6
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "3D",
+          "guess": "SINGLE"
+        },
+        {
+          "word": "7A",
+          "guess": "PREQUEL"
+        },
+        {
+          "word": "4D",
+          "guess": "CAPSULE"
+        },
+        {
+          "word": "5A",
+          "guess": "PEERS"
+        },
+        {
+          "word": "2D",
+          "guess": "TRUCE"
+        },
+        {
+          "word": "1A",
+          "guess": "DEBT"
+        },
+        {
+          "word": "6D",
+          "guess": "STORM"
+        },
+        {
+          "word": "8A",
+          "guess": "WINDOW"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 7
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "1A",
+          "guess": "DEBT"
+        },
+        {
+          "word": "2D",
+          "guess": "TRUCE"
+        },
+        {
+          "word": "5A",
+          "guess": "PEERS"
+        },
+        {
+          "word": "6D",
+          "guess": ""
+        },
+        {
+          "word": "4D",
+          "guess": "CAPSULE"
+        },
+        {
+          "word": "8A",
+          "guess": "WINDOW"
+        },
+        {
+          "word": "7A",
+          "guess": "PREQUEL"
+        },
+        {
+          "word": "3D",
+          "guess": "SINGLE"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 6
+    }
+  ]
+}

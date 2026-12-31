@@ -1,0 +1,248 @@
+{
+  "puzzle_id": "final-3",
+  "news_date": "2026-12-30",
+  "grid": [
+    "########W",
+    "##ISAK##I",
+    "K###L###R",
+    "U###L###T",
+    "RODRIGUEZ",
+    "S###A##F#",
+    "KERING#I#",
+    "####A##R#",
+    "#####SHAW"
+  ],
+  "words": [
+    {
+      "id": "1D",
+      "direction": "down",
+      "row": 1,
+      "col": 9,
+      "answer": "WIRTZ",
+      "clue": "Bayer Leverkusen playmaker Florian linked with a record-breaking summer move to Anfield",
+      "topic": "sports",
+      "source": {
+        "title": "Aston Villa 2-5 Liverpool: Premier League – as it happened",
+        "url": "https://www.theguardian.com/football/live/2026/dec/30/aston-villa-v-liverpool-premier-league-live-score-updates",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "2A",
+      "direction": "across",
+      "row": 2,
+      "col": 3,
+      "answer": "ISAK",
+      "clue": "Swedish forward queried after a £125m transfer valuation from Newcastle",
+      "topic": "sports",
+      "source": {
+        "title": "Aston Villa 2-5 Liverpool: Premier League – as it happened",
+        "url": "https://www.theguardian.com/football/live/2026/dec/30/aston-villa-v-liverpool-premier-league-live-score-updates",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 2,
+      "col": 5,
+      "answer": "ALLIANA",
+      "clue": "Paraguayan leader Pedro who announced a climate catastrophe after record rainfall",
+      "topic": "other",
+      "source": {
+        "title": "Global temperatures rise again as record-breaking El Niño wreaks havoc",
+        "url": "https://www.theguardian.com/environment/2026/dec/30/temperatures-rise-again-el-nino-wreaks-havoc-pacific",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 3,
+      "col": 1,
+      "answer": "KURSK",
+      "clue": "Russian border region hit by Ukrainian aerial strikes during ongoing conflict",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Ukraine hit by huge missile and drone attack shortly before start of ceasefire",
+        "url": "https://www.theguardian.com/world/2026/dec/30/ukraine-hit-by-huge-missile-and-drone-attack-on-eve-of-new-year-ceasefire",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "5A",
+      "direction": "across",
+      "row": 5,
+      "col": 1,
+      "answer": "RODRIGUEZ",
+      "clue": "Cuban diplomat Bruno who denounced the recent Shield of Americas gathering",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Cuba’s foreign minister criticizes Trump’s ‘Shield of Americas’ meeting as ‘buying complicity’ – as it happened",
+        "url": "https://www.theguardian.com/world/live/2026/dec/30/cuba-strikes-us-donald-trump-marco-rubio-latest-news-updates",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "6D",
+      "direction": "down",
+      "row": 5,
+      "col": 8,
+      "answer": "EFIRA",
+      "clue": "Benedetta star Virginie who tackled complex cinema roles after television hosting",
+      "topic": "entertainment",
+      "source": {
+        "title": "‘I like taking risks. I’m not scared at all’: Virginie Efira on sex scenes, insecurity and learning Japanese",
+        "url": "https://www.theguardian.com/film/2026/dec/30/i-like-taking-risks-im-not-scared-at-all-virginie-efira-on-sex-scenes-insecurity-and-learning-japanese",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 7,
+      "col": 1,
+      "answer": "KERING",
+      "clue": "French luxury parent of Gucci that tapped an automotive boss as chief",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Can Gucci boss stay on after ‘self-damaging’ comments about customers?",
+        "url": "https://www.theguardian.com/business/2026/dec/30/how-bad-business-will-gucci-boss-comments-be",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "8A",
+      "direction": "across",
+      "row": 9,
+      "col": 6,
+      "answer": "SHAW",
+      "clue": "Activist artist Mella whose clay installations address underwater sound pollution",
+      "topic": "other",
+      "source": {
+        "title": "Sculpture exhibition draws on stranded whales to highlight polluted oceans",
+        "url": "https://www.theguardian.com/environment/2026/dec/30/sculpture-exhibition-stranded-whales-polluted-oceans",
+        "published_date": "2026-12-30"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "2A",
+          "guess": "ISAK"
+        },
+        {
+          "word": "1D",
+          "guess": "WIRTZ"
+        },
+        {
+          "word": "3D",
+          "guess": "ALLIANA"
+        },
+        {
+          "word": "5A",
+          "guess": "RODRIGUEZ"
+        },
+        {
+          "word": "4D",
+          "guess": "KURSK"
+        },
+        {
+          "word": "7A",
+          "guess": "KERING"
+        },
+        {
+          "word": "6D",
+          "guess": "EFIRA"
+        },
+        {
+          "word": "8A",
+          "guess": "JAEL"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 7
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "6D",
+          "guess": "EFIRA"
+        },
+        {
+          "word": "8A",
+          "guess": "JAAR"
+        },
+        {
+          "word": "5A",
+          "guess": "RODRIGUEZ"
+        },
+        {
+          "word": "1D",
+          "guess": "WIRTZ"
+        },
+        {
+          "word": "4D",
+          "guess": "KURSK"
+        },
+        {
+          "word": "7A",
+          "guess": "KERING"
+        },
+        {
+          "word": "3D",
+          "guess": ""
+        },
+        {
+          "word": "2A",
+          "guess": "ISAK"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 6
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "4D",
+          "guess": "KURSK"
+        },
+        {
+          "word": "7A",
+          "guess": "KERING"
+        },
+        {
+          "word": "5A",
+          "guess": "RODRIGUEZ"
+        },
+        {
+          "word": "3D",
+          "guess": "ALLISON"
+        },
+        {
+          "word": "1D",
+          "guess": "WIRTZ"
+        },
+        {
+          "word": "6D",
+          "guess": "EFIRA"
+        },
+        {
+          "word": "8A",
+          "guess": "JAAR"
+        },
+        {
+          "word": "2A",
+          "guess": "ISAK"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 6
+    }
+  ]
+}

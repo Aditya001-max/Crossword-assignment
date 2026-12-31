@@ -1,0 +1,248 @@
+{
+  "puzzle_id": "baseline-2",
+  "news_date": "2026-12-15",
+  "grid": [
+    "K#L#F#S##",
+    "A#A#O#H##",
+    "LAVERNE#C",
+    "L#R#S#D#U",
+    "A#O#Y#E#M",
+    "S#V#T#U#M",
+    "###CHERKI",
+    "########N",
+    "##ROBERTS"
+  ],
+  "words": [
+    {
+      "id": "1D",
+      "direction": "down",
+      "row": 1,
+      "col": 1,
+      "answer": "KALLAS",
+      "clue": "EU foreign policy chief Kaja who made a diplomatic visit to Israel",
+      "topic": "current_affairs",
+      "source": {
+        "title": "New Israeli foreign minister promises to crack down on settler violence",
+        "url": "https://www.theguardian.com/world/2026/dec/15/new-israeli-foreign-minister-settler-violence-west-bank-shame",
+        "published_date": "2026-12-15"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 1,
+      "col": 3,
+      "answer": "LAVROV",
+      "clue": "Russian foreign minister Sergei whose G20 presence sparked political debate",
+      "topic": "current_affairs",
+      "source": {
+        "title": "G20 declaration makes no mention of Ukraine war after Lavrov controversy",
+        "url": "https://www.theguardian.com/world/2026/dec/15/trump-g20-speeches",
+        "published_date": "2026-12-15"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 1,
+      "col": 5,
+      "answer": "FORSYTH",
+      "clue": "Scottish director Bill known for whimsical dramedies like Local Hero",
+      "topic": "entertainment",
+      "source": {
+        "title": "Housekeeping: the enchanting film that was killed by Hollywood – but deserves seeking out",
+        "url": "https://www.theguardian.com/culture/2026/dec/16/housekeeping-bill-forsyth-christine-lahti-stream-team",
+        "published_date": "2026-12-15"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 1,
+      "col": 7,
+      "answer": "SHEDEUR",
+      "clue": "Cleveland Browns quarterback Sanders who led his team to a big victory",
+      "topic": "sports",
+      "source": {
+        "title": "Deion Sanders says critics tried to paint son Shedeur as a ‘dumb Negro’ before NFL draft",
+        "url": "https://www.theguardian.com/sport/2026/dec/15/deion-sanders-shedeur-critics-nfl-draft-cleveland-browns",
+        "published_date": "2026-12-15"
+      }
+    },
+    {
+      "id": "5A",
+      "direction": "across",
+      "row": 3,
+      "col": 1,
+      "answer": "LAVERNE",
+      "clue": "Radio broadcaster Lauren who stepped down from hosting Desert Island Discs",
+      "topic": "entertainment",
+      "source": {
+        "title": "Radio 4 names Clare Balding as new host of Desert Island Discs",
+        "url": "https://www.theguardian.com/tv-and-radio/2026/dec/15/radio-4-names-clare-balding-new-host-desert-island-discs",
+        "published_date": "2026-12-15"
+      }
+    },
+    {
+      "id": "6D",
+      "direction": "down",
+      "row": 3,
+      "col": 9,
+      "answer": "CUMMINS",
+      "clue": "Australian Test cricket captain Pat sidelined by a shoulder strain",
+      "topic": "sports",
+      "source": {
+        "title": "Hazlewood joins Cummins on sidelines for Adelaide Test with Steve Smith to assume Australia captaincy",
+        "url": "https://www.theguardian.com/sport/2026/dec/16/pat-cummins-miss-adelaide-test-steve-smith-australia-captain",
+        "published_date": "2026-12-15"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 7,
+      "col": 4,
+      "answer": "CHERKI",
+      "clue": "Rayan ___, midfielder who shone in Manchester City's Carabao Cup win",
+      "topic": "sports",
+      "source": {
+        "title": "Manchester City 5-0 Bradford City: Carabao Cup quarter-final – as it happened",
+        "url": "https://www.theguardian.com/football/live/2026/dec/15/manchester-city-v-bradford-city-carabao-cup-quarter-final-live",
+        "published_date": "2026-12-15"
+      }
+    },
+    {
+      "id": "8A",
+      "direction": "across",
+      "row": 9,
+      "col": 3,
+      "answer": "ROBERTS",
+      "clue": "Chief executive of Ramblers who commented on Gen Z walking trends",
+      "topic": "other",
+      "source": {
+        "title": "As a new mother, walking has provided me with calm, connection and community",
+        "url": "https://www.theguardian.com/lifeandstyle/2026/dec/15/as-a-new-mother-walking-has-provided-me-with-calm-connection-and-community",
+        "published_date": "2026-12-15"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "7A",
+          "guess": "CHERKI"
+        },
+        {
+          "word": "4D",
+          "guess": "SHEDEUR"
+        },
+        {
+          "word": "6D",
+          "guess": "CUMMINS"
+        },
+        {
+          "word": "3D",
+          "guess": "FORSYTH"
+        },
+        {
+          "word": "5A",
+          "guess": "LAVERNE"
+        },
+        {
+          "word": "1D",
+          "guess": "KALLAS"
+        },
+        {
+          "word": "2D",
+          "guess": "LAVROV"
+        },
+        {
+          "word": "8A",
+          "guess": ""
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 7
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "3D",
+          "guess": "FORSYTH"
+        },
+        {
+          "word": "5A",
+          "guess": "LAVERNE"
+        },
+        {
+          "word": "1D",
+          "guess": "KALLAS"
+        },
+        {
+          "word": "2D",
+          "guess": "LAVROV"
+        },
+        {
+          "word": "7A",
+          "guess": "CHERKI"
+        },
+        {
+          "word": "4D",
+          "guess": "SHEDEUR"
+        },
+        {
+          "word": "6D",
+          "guess": "CUMMINS"
+        },
+        {
+          "word": "8A",
+          "guess": "PARKINS"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 7
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "1D",
+          "guess": "KALLAS"
+        },
+        {
+          "word": "2D",
+          "guess": "LAVROV"
+        },
+        {
+          "word": "5A",
+          "guess": "LAVERNE"
+        },
+        {
+          "word": "3D",
+          "guess": "FORSYTH"
+        },
+        {
+          "word": "7A",
+          "guess": "CHERKI"
+        },
+        {
+          "word": "4D",
+          "guess": "SHEDEUR"
+        },
+        {
+          "word": "6D",
+          "guess": "CUMMINS"
+        },
+        {
+          "word": "8A",
+          "guess": "FORSYTH"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 7
+    }
+  ]
+}

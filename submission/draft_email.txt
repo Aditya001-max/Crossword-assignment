@@ -1,0 +1,27 @@
+To: supan@godubdub.com
+Subject: Crossword Assignment - Aditya Raj Kaushik
+
+Hi Supan,
+
+Please find my submission for the AI Engineer (Intern - Content Engine) crossword assignment:
+
+1. Repository (with architecture diagrams, setup instructions, and reproducible commands):
+   https://github.com/Aditya001-max/Crossword-assignment
+2. Final 3 unseen puzzles (attached, all passing check_puzzle.py):
+   - final-1.json (2026-12-14)
+   - final-2.json (2026-12-15)
+   - final-3.json (2026-12-16)
+   Plus supplementary frozen-V5 day-before-submission puzzle passing check_puzzle.py (7/6/6, loss=1):
+   - supplementary_day_before_2026-12-30.json (2026-12-30)
+3. Automatically generated 5-round improvement log (attached):
+   - improvement_log.json / improvement_log.md
+4. One-page technical report (attached):
+   - technical_report.pdf
+
+Summary (official-v2, fresh unseen dates, 2x repeated player passes):
+- Mean total loss: V0 = 3.33 +/- 2.05 -> V5 = 1.83 +/- 1.07 (+45.0% reduction, 2W-1T-0L)
+- Persona slots in target band [5, 6]: V0 = 4/18 -> V5 = 9/18
+- News specificity: 0.852 -> 0.889 | Generic filler warnings: 0/48
+
+Best regards,
+Aditya Raj Kaushik

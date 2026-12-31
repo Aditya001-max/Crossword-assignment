@@ -1,0 +1,248 @@
+{
+  "puzzle_id": "baseline-1",
+  "news_date": "2026-12-28",
+  "grid": [
+    "MACAQUE##",
+    "A########",
+    "R#A####S#",
+    "CARNE##I#",
+    "U#B##P#E#",
+    "S#E##A#S#",
+    "##LESTAT#",
+    "##O##E#A#",
+    "#MADURO##"
+  ],
+  "words": [
+    {
+      "id": "1A",
+      "direction": "across",
+      "row": 1,
+      "col": 1,
+      "answer": "MACAQUE",
+      "clue": "Species of Old World monkey seen roaming around Swayambhunath temple",
+      "topic": "other",
+      "source": {
+        "title": "‘Cheeky and clever’: does the rhesus macaque hold the secret of how to thrive in a human world?",
+        "url": "https://www.theguardian.com/environment/2026/dec/28/rhesus-macaques-monkeys-survival-success-cheeky-clever-aoe",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "1D",
+      "direction": "down",
+      "row": 1,
+      "col": 1,
+      "answer": "MARCUS",
+      "clue": "First name of assistant coach Trescothick, who remains optimistic for England",
+      "topic": "sports",
+      "source": {
+        "title": "Bullish Trescothick feels England can still do ‘something special’ against South Africa",
+        "url": "https://www.theguardian.com/sport/2026/dec/28/marcus-trescothick-england-david-bedingham-south-africa-second-test-day-three-cricket",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 3,
+      "col": 3,
+      "answer": "ARBELOA",
+      "clue": "Manager clinging to his job at Fulham after nine winless games",
+      "topic": "sports",
+      "source": {
+        "title": "Fulham eye Vítor Pereira as replacement for under-fire Arbeloa",
+        "url": "https://www.theguardian.com/football/2026/dec/28/fulham-vitor-pereira-alvaro-arbeloa-replacement-premier-league",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 3,
+      "col": 8,
+      "answer": "SIESTA",
+      "clue": "Traditional Spanish afternoon nap or period of rest",
+      "topic": "other",
+      "source": {
+        "title": "Tiny joys: As a working parent, an afternoon nap is not simply catching up on sleep – it’s an act of self-care",
+        "url": "https://www.theguardian.com/lifeandstyle/2026/dec/29/tiny-joys-working-parent-afternoon-nap-sleep-self-care",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "4A",
+      "direction": "across",
+      "row": 4,
+      "col": 1,
+      "answer": "CARNE",
+      "clue": "Maiden surname of Demelza, the servant who marries Ross in Poldark",
+      "topic": "entertainment",
+      "source": {
+        "title": "Jill Townsend obituary",
+        "url": "https://www.theguardian.com/tv-and-radio/2026/dec/28/jill-townsend-obituary",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "5D",
+      "direction": "down",
+      "row": 5,
+      "col": 6,
+      "answer": "PATER",
+      "clue": "Teenage full-back James who steered Northampton past Harlequins at Twickenham",
+      "topic": "sports",
+      "source": {
+        "title": "Teenager Pater steers Northampton past Harlequins in Twickenham thriller",
+        "url": "https://www.theguardian.com/sport/2026/dec/28/harlequins-northampton-prem-rugby-union-match-report",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "6A",
+      "direction": "across",
+      "row": 7,
+      "col": 3,
+      "answer": "LESTAT",
+      "clue": "Glam-rock vampire portrayed by Sam Reid in a musical television adaptation",
+      "topic": "entertainment",
+      "source": {
+        "title": "‘I carry with me an immortal erection!’ The best TV you never watched in 2026",
+        "url": "https://www.theguardian.com/tv-and-radio/2026/dec/28/the-best-tv-you-never-watched-in-2026",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 9,
+      "col": 2,
+      "answer": "MADURO",
+      "clue": "Authoritarian Venezuelan president Nicolás, subject of an abduction order",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Brazil leads leftwing Latin America in denouncing Trump’s Cuba attack",
+        "url": "https://www.theguardian.com/world/2026/dec/28/brazil-leftwing-latin-america-denounce-trump-cuba-attack",
+        "published_date": "2026-12-28"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "5D",
+          "guess": "PATER"
+        },
+        {
+          "word": "1D",
+          "guess": "MARCUS"
+        },
+        {
+          "word": "2D",
+          "guess": "ARBELOA"
+        },
+        {
+          "word": "4A",
+          "guess": "CARNE"
+        },
+        {
+          "word": "6A",
+          "guess": "LESTAT"
+        },
+        {
+          "word": "7A",
+          "guess": "MADURO"
+        },
+        {
+          "word": "3D",
+          "guess": "SIESTA"
+        },
+        {
+          "word": "1A",
+          "guess": "MACAQUE"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 8
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "4A",
+          "guess": "CARNE"
+        },
+        {
+          "word": "6A",
+          "guess": "LESTAT"
+        },
+        {
+          "word": "2D",
+          "guess": "ARBELOA"
+        },
+        {
+          "word": "5D",
+          "guess": "PATER"
+        },
+        {
+          "word": "7A",
+          "guess": "MADURO"
+        },
+        {
+          "word": "1D",
+          "guess": "MARCUS"
+        },
+        {
+          "word": "3D",
+          "guess": "SIESTA"
+        },
+        {
+          "word": "1A",
+          "guess": "MACAQUE"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 8
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "7A",
+          "guess": "MADURO"
+        },
+        {
+          "word": "5D",
+          "guess": "PATER"
+        },
+        {
+          "word": "6A",
+          "guess": "LESTAT"
+        },
+        {
+          "word": "2D",
+          "guess": ""
+        },
+        {
+          "word": "3D",
+          "guess": "SIESTA"
+        },
+        {
+          "word": "4A",
+          "guess": "CARNE"
+        },
+        {
+          "word": "1D",
+          "guess": "MARCUS"
+        },
+        {
+          "word": "1A",
+          "guess": "MACAQUE"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 7
+    }
+  ]
+}

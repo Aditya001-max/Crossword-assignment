@@ -1,0 +1,43 @@
+{
+  "version": 5,
+  "parent_version": 4,
+  "topic_quotas": {
+    "sports": 2,
+    "entertainment": 2,
+    "current_affairs": 2,
+    "other": 2
+  },
+  "clue_difficulty_target": 0.9,
+  "headline_solvable_ratio": 0.2,
+  "familiarity_bias": 0.3,
+  "preferred_len_range": [
+    4,
+    7
+  ],
+  "min_crossings": 1,
+  "persona_difficulty_bias": {
+    "sports_fan": 0.188,
+    "entertainment_fan": 0.25,
+    "current_affairs_fan": 0.188
+  },
+  "clue_style_rules": [
+    "Never include the answer or any substring of the answer inside the clue (even across word boundaries).",
+    "Avoid obscure acronyms or minor proper nouns unless clearly named in the headline.",
+    "Frame clues using slightly less direct definitions or more wordplay elements to increase difficulty.",
+    "Use indirect definitions, wordplay, or subtle conceptual references rather than straight factual summaries from the text.",
+    "Frame clues with subtle conceptual metaphors or wordplay rather than direct descriptions.",
+    "Omit explicit first names or direct proper noun anchors unless essential, using indirect definition instead."
+  ],
+  "avoid_patterns": [
+    "Avoid direct factual synopses that explicitly name the core subjects or main entities.",
+    "Avoid straight descriptive phrases that map directly onto common synonyms.",
+    "Avoid using direct first names of prominent figures in the clue text."
+  ],
+  "learning_history_summary": [
+    "v0->v1 (loss=4; sports_fan=7, entertainment_fan=8, current_affairs_fan=7): All three personas found the puzzle too easy (sports_fan: 7, entertainment_fan: 8, current_affairs_fan: 7). Headline-visible words had a 100",
+    "v1->v2 (loss=4; sports_fan=7, entertainment_fan=8, current_affairs_fan=7): In puzzle v1, all three personas found the puzzle too easy (sports_fan: 7, current_affairs_fan: 7, entertainment_fan: 8), leading to a total",
+    "v2->v3 (loss=1; sports_fan=6, entertainment_fan=7, current_affairs_fan=6): The puzzle performance improved significantly (total loss = 1). Both sports_fan (6/8) and current_affairs_fan (6/8) achieved the target solv",
+    "v3->v4 (loss=4; sports_fan=8, entertainment_fan=6, current_affairs_fan=8): In puzzle v3, entertainment_fan hit the target (6/8), but sports_fan (8/8) and current_affairs_fan (8/8) both solved all 8 words, making the",
+    "v4->v5 (loss=4; sports_fan=7, entertainment_fan=8, current_affairs_fan=7): All three personas found the puzzle too easy (entertainment_fan solved 8/8; sports_fan and current_affairs_fan solved 7/8 each), yielding a "
+  ]
+}

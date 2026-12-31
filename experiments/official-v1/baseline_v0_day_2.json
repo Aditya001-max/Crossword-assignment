@@ -1,0 +1,248 @@
+{
+  "puzzle_id": "baseline-2",
+  "news_date": "2026-12-29",
+  "grid": [
+    "E##I#####",
+    "LINNEY###",
+    "V##E##B##",
+    "E#POIROT#",
+    "D##S##L#F",
+    "I###RULLI",
+    "########N",
+    "########C",
+    "##DARROCH"
+  ],
+  "words": [
+    {
+      "id": "1D",
+      "direction": "down",
+      "row": 1,
+      "col": 1,
+      "answer": "ELVEDI",
+      "clue": "Defender Nico who scored before the break alongside James Justin",
+      "topic": "sports",
+      "source": {
+        "title": "Leeds march up to fourth with crushing win to end Hull’s unbeaten home run",
+        "url": "https://www.theguardian.com/football/2026/dec/29/hull-leeds-premier-league-match-report",
+        "published_date": "2026-12-29"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 1,
+      "col": 4,
+      "answer": "INEOS",
+      "clue": "Petrochemical giant named alongside Dow and BASF in air pollution report",
+      "topic": "other",
+      "source": {
+        "title": "Three petrochemical companies produce ‘staggering concentration of toxic pollution’",
+        "url": "https://www.theguardian.com/environment/2026/dec/29/petrochemical-companies-toxic-pollution-ineos-dow-basf-analysis",
+        "published_date": "2026-12-29"
+      }
+    },
+    {
+      "id": "3A",
+      "direction": "across",
+      "row": 2,
+      "col": 1,
+      "answer": "LINNEY",
+      "clue": "Actress Laura who stars opposite Rhys Ifans as Emma",
+      "topic": "entertainment",
+      "source": {
+        "title": "Onwards and Sideways review – Rhys Ifans and Laura Linney have a real spark in this Parkinson’s romcom",
+        "url": "https://www.theguardian.com/tv-and-radio/2026/dec/29/onwards-and-sideways-review-rhys-ifans-laura-linney-parkinsons-romcom",
+        "published_date": "2026-12-29"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 3,
+      "col": 7,
+      "answer": "BOLL",
+      "clue": "Schlock-peddling filmmaker Uwe who adapted early video games",
+      "topic": "entertainment",
+      "source": {
+        "title": "Why 2026 was the best year for gamer cinema yet",
+        "url": "https://www.theguardian.com/film/2026/dec/29/why-2026-was-the-best-year-for-gamer-cinema-yet",
+        "published_date": "2026-12-29"
+      }
+    },
+    {
+      "id": "5A",
+      "direction": "across",
+      "row": 4,
+      "col": 3,
+      "answer": "POIROT",
+      "clue": "Agatha Christie's famous Belgian detective featured in a reading study",
+      "topic": "other",
+      "source": {
+        "title": "Whodunnit? Who cares: study finds crime fiction fans read for the people, not the puzzle",
+        "url": "https://www.theguardian.com/books/2026/dec/29/crime-fiction-fans-read-for-the-people-not-the-puzzle",
+        "published_date": "2026-12-29"
+      }
+    },
+    {
+      "id": "6D",
+      "direction": "down",
+      "row": 5,
+      "col": 9,
+      "answer": "FINCH",
+      "clue": "Umber ___, the Anthropic test tool disabled over privacy concerns",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Anthropic turns off cybersecurity test after AI scanned users’ desktops",
+        "url": "https://www.theguardian.com/technology/2026/dec/29/anthropic-fraud-prevention-test-ai-users-data-scan",
+        "published_date": "2026-12-29"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 6,
+      "col": 5,
+      "answer": "RULLI",
+      "clue": "Goalkeeper Gerónimo who started ahead of Gianluigi Donnarumma",
+      "topic": "sports",
+      "source": {
+        "title": "Manchester City drop Donnarumma then two points at improved Everton",
+        "url": "https://www.theguardian.com/football/2026/dec/29/everton-manchester-city-premire-league-match-report",
+        "published_date": "2026-12-29"
+      }
+    },
+    {
+      "id": "8A",
+      "direction": "across",
+      "row": 9,
+      "col": 3,
+      "answer": "DARROCH",
+      "clue": "Former British ambassador to the US Kim who discussed diplomatic dilemmas",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Burnham avoids risk of retaliation by pulling punches over Trump’s Cuba strikes",
+        "url": "https://www.theguardian.com/politics/2026/dec/29/andy-burnham-avoids-risk-of-retaliation-by-pulling-punches-over-trumps-cuba-strikes-",
+        "published_date": "2026-12-29"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "7A",
+          "guess": "RULLI"
+        },
+        {
+          "word": "1D",
+          "guess": "ELVEDI"
+        },
+        {
+          "word": "4D",
+          "guess": "BOLL"
+        },
+        {
+          "word": "6D",
+          "guess": "LIGHT"
+        },
+        {
+          "word": "3A",
+          "guess": "LINNEY"
+        },
+        {
+          "word": "2D",
+          "guess": "INEOS"
+        },
+        {
+          "word": "5A",
+          "guess": "POIROT"
+        },
+        {
+          "word": "8A",
+          "guess": "DARROCH"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 7
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "4D",
+          "guess": "BOLL"
+        },
+        {
+          "word": "3A",
+          "guess": "LINNEY"
+        },
+        {
+          "word": "2D",
+          "guess": "INEOS"
+        },
+        {
+          "word": "5A",
+          "guess": "POIROT"
+        },
+        {
+          "word": "7A",
+          "guess": "RULLI"
+        },
+        {
+          "word": "6D",
+          "guess": "LIGHT"
+        },
+        {
+          "word": "1D",
+          "guess": "ELVEDI"
+        },
+        {
+          "word": "8A",
+          "guess": "DARROCH"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 7
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "6D",
+          "guess": "FINCH"
+        },
+        {
+          "word": "8A",
+          "guess": "DARROCH"
+        },
+        {
+          "word": "7A",
+          "guess": "RULLI"
+        },
+        {
+          "word": "4D",
+          "guess": "BOLL"
+        },
+        {
+          "word": "5A",
+          "guess": "POIROT"
+        },
+        {
+          "word": "2D",
+          "guess": "INEOS"
+        },
+        {
+          "word": "3A",
+          "guess": "LINNEY"
+        },
+        {
+          "word": "1D",
+          "guess": "ELVEDI"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 8
+    }
+  ]
+}

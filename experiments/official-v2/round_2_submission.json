@@ -1,0 +1,248 @@
+{
+  "puzzle_id": "train-2",
+  "news_date": "2026-12-18",
+  "grid": [
+    "#BAKER##N",
+    "#U####P#A",
+    "#R#MCCAIN",
+    "#N####L#D",
+    "#H##S#M#A",
+    "MARTINEZ#",
+    "#M##T#R##",
+    "####A####",
+    "##MARQUEZ"
+  ],
+  "words": [
+    {
+      "id": "1A",
+      "direction": "across",
+      "row": 1,
+      "col": 2,
+      "answer": "BAKER",
+      "clue": "Destructive bowler Sonny who starred for England against South Africa",
+      "topic": "sports",
+      "source": {
+        "title": "South Africa admit they were ‘well and truly outplayed’ by Baker and England",
+        "url": "https://www.theguardian.com/sport/2026/dec/18/cricket-first-test-day-two-south-africa-admit-they-were-well-and-truly-outplayed-by-baker-and-england",
+        "published_date": "2026-12-18"
+      }
+    },
+    {
+      "id": "1D",
+      "direction": "down",
+      "row": 1,
+      "col": 2,
+      "answer": "BURNHAM",
+      "clue": "Politician Andy who proposed replacing the House of Lords",
+      "topic": "current_affairs",
+      "source": {
+        "title": "UK politics: ‘I sent 10-year plan to the king in advance,’ says Burnham – as it happened",
+        "url": "https://www.theguardian.com/politics/live/2026/dec/18/andy-burnham-house-of-lords-reform-king-charles-buckingham-palace-10-year-plan-latest-news-updates",
+        "published_date": "2026-12-18"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 1,
+      "col": 9,
+      "answer": "NANDA",
+      "clue": "Ex-Google DeepMind researcher Neel who warned of AI risks",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Leading Google AI researcher resigns, warning of ‘AI Chernobyl’ and calling for slowdown",
+        "url": "https://www.theguardian.com/technology/2026/dec/18/google-ai-researcher-resigns-slowdown",
+        "published_date": "2026-12-18"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 2,
+      "col": 7,
+      "answer": "PALMER",
+      "clue": "Former quarterback Jesse who called the Georgia Tech game on TV",
+      "topic": "sports",
+      "source": {
+        "title": "You went to a game with your partner. Now your relationship is a reality TV show",
+        "url": "https://www.theguardian.com/sport/2026/dec/18/sports-tv-viral-couples-kiss-cam-fan-privacy",
+        "published_date": "2026-12-18"
+      }
+    },
+    {
+      "id": "4A",
+      "direction": "across",
+      "row": 3,
+      "col": 4,
+      "answer": "MCCAIN",
+      "clue": "University curator Christy who identified a new American shrew species",
+      "topic": "other",
+      "source": {
+        "title": "Scientists discover first new land mammal in the US for 88 years",
+        "url": "https://www.theguardian.com/environment/2026/dec/18/new-shrew-species-discovered",
+        "published_date": "2026-12-18"
+      }
+    },
+    {
+      "id": "5D",
+      "direction": "down",
+      "row": 5,
+      "col": 5,
+      "answer": "SITAR",
+      "clue": "Classical Indian stringed instrument mastered by the late Baluji Shrivastav",
+      "topic": "entertainment",
+      "source": {
+        "title": "Baluji Shrivastav obituary",
+        "url": "https://www.theguardian.com/music/2026/dec/18/baluji-shrivastav-obituary",
+        "published_date": "2026-12-18"
+      }
+    },
+    {
+      "id": "6A",
+      "direction": "across",
+      "row": 6,
+      "col": 1,
+      "answer": "MARTINEZ",
+      "clue": "Former Belgium manager Roberto linked to the USMNT coaching job",
+      "topic": "sports",
+      "source": {
+        "title": "Roberto Martínez is polite, pleasant and an uninspiring choice to lead the USMNT",
+        "url": "https://www.theguardian.com/football/2026/dec/18/roberto-martinez-usmnt-coaching-job",
+        "published_date": "2026-12-18"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 9,
+      "col": 3,
+      "answer": "MARQUEZ",
+      "clue": "Composer Arturo whose Danzón No 2 was played by Yuja Wang",
+      "topic": "entertainment",
+      "source": {
+        "title": "LSO/Gimeno/Wang review – Yuja Wang’s virtuosity seems plugged into the mains",
+        "url": "https://www.theguardian.com/music/2026/dec/18/yuja-wang-gustavo-gimeno-lso-barbican-review",
+        "published_date": "2026-12-18"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "1A",
+          "guess": "BAKER"
+        },
+        {
+          "word": "3D",
+          "guess": "PALMER"
+        },
+        {
+          "word": "6A",
+          "guess": "MARTINEZ"
+        },
+        {
+          "word": "1D",
+          "guess": "BURNHAM"
+        },
+        {
+          "word": "5D",
+          "guess": "SITAR"
+        },
+        {
+          "word": "4A",
+          "guess": "MCCALL"
+        },
+        {
+          "word": "7A",
+          "guess": "MARQUEZ"
+        },
+        {
+          "word": "2D",
+          "guess": "NANDA"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 7
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "5D",
+          "guess": "SITAR"
+        },
+        {
+          "word": "7A",
+          "guess": "MARQUEZ"
+        },
+        {
+          "word": "6A",
+          "guess": "MARTINEZ"
+        },
+        {
+          "word": "3D",
+          "guess": "PALMER"
+        },
+        {
+          "word": "4A",
+          "guess": "MCCAIN"
+        },
+        {
+          "word": "2D",
+          "guess": "NANDA"
+        },
+        {
+          "word": "1D",
+          "guess": "BURNHAM"
+        },
+        {
+          "word": "1A",
+          "guess": "BAKER"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 8
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "2D",
+          "guess": "NANDA"
+        },
+        {
+          "word": "1D",
+          "guess": "BURNHAM"
+        },
+        {
+          "word": "1A",
+          "guess": "BAKER"
+        },
+        {
+          "word": "4A",
+          "guess": "MCCAIN"
+        },
+        {
+          "word": "3D",
+          "guess": "PALMER"
+        },
+        {
+          "word": "6A",
+          "guess": "MARTINEZ"
+        },
+        {
+          "word": "5D",
+          "guess": "SITAR"
+        },
+        {
+          "word": "7A",
+          "guess": "MARQUEZ"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 8
+    }
+  ]
+}

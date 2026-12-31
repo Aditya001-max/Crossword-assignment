@@ -1,0 +1,248 @@
+{
+  "puzzle_id": "baseline-1",
+  "news_date": "2026-12-14",
+  "grid": [
+    "#ASHANTI#",
+    "##E######",
+    "#ITAUMA##",
+    "S#N####M#",
+    "E#ARCULUS",
+    "R######L#",
+    "I#GANNETS",
+    "C######A#",
+    "ANDERSON#"
+  ],
+  "words": [
+    {
+      "id": "1A",
+      "direction": "across",
+      "row": 1,
+      "col": 2,
+      "answer": "ASHANTI",
+      "clue": "1979 Michael Caine film he famously dubbed his 'worst and most wretched'",
+      "topic": "entertainment",
+      "source": {
+        "title": "Letter: Sir Michael Caine obituary",
+        "url": "https://www.theguardian.com/film/2026/dec/14/letter-sir-michael-caine-obituary",
+        "published_date": "2026-12-14"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 1,
+      "col": 3,
+      "answer": "SETNA",
+      "clue": "Actor Renu who appeared in over 100 screen roles before dying at 97",
+      "topic": "entertainment",
+      "source": {
+        "title": "Renu Setna obituary",
+        "url": "https://www.theguardian.com/tv-and-radio/2026/dec/14/renu-setna-obituary",
+        "published_date": "2026-12-14"
+      }
+    },
+    {
+      "id": "3A",
+      "direction": "across",
+      "row": 3,
+      "col": 2,
+      "answer": "ITAUMA",
+      "clue": "British heavyweight prodigy Moses who said he understands fans booing big fights",
+      "topic": "sports",
+      "source": {
+        "title": "Itauma understands boos at Joshua’s win over Fury: ‘People want to see someone hurt’",
+        "url": "https://www.theguardian.com/sport/2026/dec/14/moses-itauma-understands-boos-anthony-joshua-tyson-fury-boxing",
+        "published_date": "2026-12-14"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 4,
+      "col": 1,
+      "answer": "SERICA",
+      "clue": "Energy company buying BP's North Sea oil and gas assets for $3.6bn",
+      "topic": "current_affairs",
+      "source": {
+        "title": "BP announces $3.6bn deal to exit North Sea after more than 60 years",
+        "url": "https://www.theguardian.com/business/2026/dec/14/bp-deal--exit-north-sea-oil-serica-energy",
+        "published_date": "2026-12-14"
+      }
+    },
+    {
+      "id": "5D",
+      "direction": "down",
+      "row": 4,
+      "col": 8,
+      "answer": "MULTAN",
+      "clue": "Pakistani T20 Sultans franchise that offered Harry Brook a lucrative deal",
+      "topic": "sports",
+      "source": {
+        "title": "Harry Brook’s request to pursue £7.75m Pakistan T20 league deal rejected by ECB",
+        "url": "https://www.theguardian.com/sport/2026/dec/14/harry-brook-request-pakistan-t20-league-deal-rejected-ecb-cricket",
+        "published_date": "2026-12-14"
+      }
+    },
+    {
+      "id": "6A",
+      "direction": "across",
+      "row": 5,
+      "col": 3,
+      "answer": "ARCULUS",
+      "clue": "Operation ___: Codename for the UK military's new homeland defence plan",
+      "topic": "current_affairs",
+      "source": {
+        "title": "UK prepares new war plan in event of Russian attack",
+        "url": "https://www.theguardian.com/politics/2026/dec/14/uk-has-new-plans-to-defend-uk-and-nato-from-russian-attack-defence-chief-says",
+        "published_date": "2026-12-14"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 7,
+      "col": 3,
+      "answer": "GANNETS",
+      "clue": "Northern seabirds featured soaring over rivers on redesigned euro banknotes",
+      "topic": "other",
+      "source": {
+        "title": "Storks and kingfishers to feature on redesigned euro banknotes",
+        "url": "https://www.theguardian.com/environment/2026/dec/14/storks-kingfishers-european-wildlife-redesigned-new-euro-banknotes",
+        "published_date": "2026-12-14"
+      }
+    },
+    {
+      "id": "8A",
+      "direction": "across",
+      "row": 9,
+      "col": 1,
+      "answer": "ANDERSON",
+      "clue": "Darts veteran Gary lined up to face Michael Smith at the PDC world championship",
+      "topic": "sports",
+      "source": {
+        "title": "Michael Smith delivers vintage darts display to set up PDC worlds clash with Anderson",
+        "url": "https://www.theguardian.com/sport/2026/dec/14/pdc-world-darts-michael-smith-rob-cross-muramatsu",
+        "published_date": "2026-12-14"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "3A",
+          "guess": "ITAUMA"
+        },
+        {
+          "word": "5D",
+          "guess": "MULTAN"
+        },
+        {
+          "word": "8A",
+          "guess": "ANDERSON"
+        },
+        {
+          "word": "2D",
+          "guess": "SETNA"
+        },
+        {
+          "word": "6A",
+          "guess": "ASSURUS"
+        },
+        {
+          "word": "4D",
+          "guess": "INEOSA"
+        },
+        {
+          "word": "1A",
+          "guess": "ASHANTI"
+        },
+        {
+          "word": "7A",
+          "guess": ""
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 5
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "2D",
+          "guess": "SETNA"
+        },
+        {
+          "word": "1A",
+          "guess": "ASHANTI"
+        },
+        {
+          "word": "3A",
+          "guess": "ITAUMA"
+        },
+        {
+          "word": "6A",
+          "guess": "ALANBRO"
+        },
+        {
+          "word": "4D",
+          "guess": ""
+        },
+        {
+          "word": "5D",
+          "guess": "MULTAN"
+        },
+        {
+          "word": "7A",
+          "guess": ""
+        },
+        {
+          "word": "8A",
+          "guess": "ANDERSON"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 5
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "4D",
+          "guess": "SERICA"
+        },
+        {
+          "word": "6A",
+          "guess": "ARCULUS"
+        },
+        {
+          "word": "2D",
+          "guess": "SETNA"
+        },
+        {
+          "word": "3A",
+          "guess": "ITAUMA"
+        },
+        {
+          "word": "5D",
+          "guess": "MULTAN"
+        },
+        {
+          "word": "8A",
+          "guess": "ANDERSON"
+        },
+        {
+          "word": "1A",
+          "guess": "ASHANTI"
+        },
+        {
+          "word": "7A",
+          "guess": ""
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 7
+    }
+  ]
+}

@@ -1,0 +1,2287 @@
+[
+  {
+    "round_num": 1,
+    "news_date": "2026-12-17",
+    "puzzle_id": "train-1",
+    "creator_version_before": 0,
+    "creator_version_after": 1,
+    "creator_state_before": {
+      "version": 0,
+      "parent_version": null,
+      "topic_quotas": {
+        "sports": 2,
+        "entertainment": 2,
+        "current_affairs": 2,
+        "other": 2
+      },
+      "clue_difficulty_target": 0.5,
+      "headline_solvable_ratio": 0.5,
+      "familiarity_bias": 0.65,
+      "preferred_len_range": [
+        4,
+        7
+      ],
+      "min_crossings": 1,
+      "persona_difficulty_bias": {
+        "sports_fan": 0.0,
+        "entertainment_fan": 0.0,
+        "current_affairs_fan": 0.0
+      },
+      "clue_style_rules": [
+        "Prioritize concrete news-specific entities, people, teams, films, policies, and events \u2014 never generic abstract filler nouns.",
+        "Keep every clue concise (5 to 14 words) and anchored directly to a specific fact from that day's article.",
+        "Never include the answer or any substring of the answer inside the clue (even across word boundaries)."
+      ],
+      "avoid_patterns": [],
+      "learning_history_summary": []
+    },
+    "creator_state_after": {
+      "version": 1,
+      "parent_version": 0,
+      "topic_quotas": {
+        "sports": 2,
+        "entertainment": 2,
+        "current_affairs": 2,
+        "other": 2
+      },
+      "clue_difficulty_target": 0.534,
+      "headline_solvable_ratio": 0.469,
+      "familiarity_bias": 0.65,
+      "preferred_len_range": [
+        4,
+        7
+      ],
+      "min_crossings": 1,
+      "persona_difficulty_bias": {
+        "sports_fan": 0.0,
+        "entertainment_fan": 0.0,
+        "current_affairs_fan": 0.04
+      },
+      "clue_style_rules": [
+        "Prioritize concrete news-specific entities, people, teams, films, policies, and events \u2014 never generic abstract filler nouns.",
+        "Keep every clue concise (5 to 14 words) and anchored directly to a specific fact from that day's article.",
+        "Never include the answer or any substring of the answer inside the clue (even across word boundaries)."
+      ],
+      "avoid_patterns": [],
+      "learning_history_summary": [
+        "v0->v1 (loss=1; sports_fan=6, entertainment_fan=6, current_affairs_fan=7): Both sports_fan and entertainment_fan hit the target range (6 solves each). However, current_affairs_fan solved 7 words, making the puzzle s"
+      ]
+    },
+    "plays": [
+      {
+        "persona": "sports_fan",
+        "attempts": [
+          {
+            "word": "6D",
+            "guess": "NUSA",
+            "is_correct": true,
+            "revealed_crossings_at_attempt": 0,
+            "topic": "sports",
+            "headline_visible": true
+          },
+          {
+            "word": "7A",
+            "guess": "TRIBE",
+            "is_correct": true,
+            "revealed_crossings_at_attempt": 0,
+            "topic": "sports",
+            "headline_visible": true
+          },
+          {
+            "word": "5D",
+            "guess": "EVERTON",
+            "is_correct": true,
+            "revealed_crossings_at_attempt": 1,
+            "topic": "sports",
+            "headline_visible": true
+          },
+          {
+            "word": "8A",
+            "guess": "LGTRAVELS",
+            "is_correct": false,
+            "revealed_crossings_at_attempt": 2,
+            "topic": "other",
+            "headline_visible": false
+          },
+          {
+            "word": "4A",
+            "guess": "SENATE",
+            "is_correct": true,
+            "revealed_crossings_at_attempt": 1,
+            "topic": "current_affairs",
+            "headline_visible": false
+          },
+          {
+            "word": "2D",
+            "guess": "RIEU",
+            "is_correct": false,
+            "revealed_crossings_at_attempt": 1,
+            "topic": "current_affairs",
+            "headline_visible": false
+          },
+          {
+            "word": "1A",
+            "guess": "EILISH",
+            "is_correct": true,
+            "revealed_crossings_at_attempt": 0,
+            "topic": "entertainment",
+            "headline_visible": false
+          },
+          {
+            "word": "3D",
+            "guess": "MAITLIS",
+            "is_correct": true,
+            "revealed_crossings_at_attempt": 0,
+            "topic": "entertainment",
+            "headline_visible": true
+          }
+        ],
+        "gave_up": false,
+        "words_solved": 6,
+        "streak_at_end": 0,
+        "persona_loss": 0,
+        "premature_give_up": false
+      },
+      {
+        "persona": "entertainment_fan",
+        "attempts": [
+          {
+            "word": "1A",
+            "guess": "EILISH",
+            "is_correct": true,
+            "revealed_crossings_at_attempt": 0,
+            "topic": "entertainment",
+            "headline_visible": false
+          },
+          {
+            "word": "3D",
+            "guess": "MAITLIS",
+            "is_correct": true,
+            "revealed_crossings_at_attempt": 0,
+            "topic": "entertainment",
+            "headline_visible": true
+          },
+          {
+            "word": "2D",
+            "guess": "HAUT",
+            "is_correct": false,
+            "revealed_crossings_at_attempt": 1,
+            "topic": "current_affairs",
+            "headline_visible": false
+          },
+          {
+            "word": "8A",
+            "guess": "EXPEDIAUK",
+            "is_correct": false,
+            "revealed_crossings_at_attempt": 1,
+            "topic": "other",
+            "headline_visible": false
+          },
+          {
+            "word": "6D",
+            "guess": "NUSA",
+            "is_correct": true,
+            "revealed_crossings_at_attempt": 0,
+            "topic": "sports",
+            "headline_visible": true
+          },
+          {
+            "word": "7A",
+            "guess": "TRIBE",
+            "is_correct": true,
+            "revealed_crossings_at_attempt": 0,
+            "topic": "sports",
+            "headline_visible": true
+          },
+          {
+            "word": "5D",
+            "guess": "EVERTON",
+            "is_correct": true,
+            "revealed_crossings_at_attempt": 1,
+            "topic": "sports",
+            "headline_visible": true
+          },
+          {
+            "word": "4A",
+            "guess": "SENATE",
+            "is_correct": true,
+            "revealed_crossings_at_attempt": 1,
+            "topic": "current_affairs",
+            "headline_visible": false
+          }
+        ],
+        "gave_up": false,
+        "words_solved": 6,
+        "streak_at_end": 0,
+        "persona_loss": 0,
+        "premature_give_up": false
+      },
+      {
+        "persona": "current_affairs_fan",
+        "attempts": [
+          {
+            "word": "2D",
+            "guess": "HEEL",
+            "is_correct": true,
+            "revealed_crossings_at_attempt": 0,
+            "topic": "current_affairs",
+            "headline_visible": false
+          },
+          {
+            "word": "4A",
+            "guess": "SENATE",
+            "is_correct": true,
+            "revealed_crossings_at_attempt": 1,
+            "topic": "current_affairs",
+            "headline_visible": false
+          },
+          {
+            "word": "1A",
+            "guess": "EILISH",
+            "is_correct": true,
+            "revealed_crossings_at_attempt": 1,
+            "topic": "entertainment",
+            "headline_visible": false
+          },
+          {
+            "word": "5D",
+            "guess": "EVERTON",
+            "is_correct": true,
+            "revealed_crossings_at_attempt": 1,
+            "topic": "sports",
+            "headline_visible": true
+          },
+          {
+            "word": "7A",
+            "guess": "TRIBE",
+            "is_correct": true,
+            "revealed_crossings_at_attempt": 1,
+            "topic": "sports",
+            "headline_visible": true
+          },
+          {
+            "word": "8A",
+            "guess": "",
+            "is_correct": false,
+            "revealed_crossings_at_attempt": 1,
+            "topic": "other",
+            "headline_visible": false
+          },
+          {
+            "word": "6D",
+            "guess": "NUSA",
+            "is_correct": true,
+            "revealed_crossings_at_attempt": 0,
+            "topic": "sports",
+            "headline_visible": true
+          },
+          {
+            "word": "3D",
+            "guess": "MAITLIS",
+            "is_correct": true,
+            "revealed_crossings_at_attempt": 0,
+            "topic": "entertainment",
+            "headline_visible": true
+          }
+        ],
+        "gave_up": false,
+        "words_solved": 7,
+        "streak_at_end": 0,
+        "persona_loss": 1,
+        "premature_give_up": false
+      }
+    ],
+    "total_loss": 1,
+    "personas_in_band": 2,
+    "worst_persona_loss": 1,
+    "craft_metrics": {
+      "avg_clue_words": 9.12,
+      "min_clue_words": 7,
+      "max_clue_words": 12,
+      "crossings_count": 7,
+      "topic_counts": {
+        "entertainment": 2,
+        "current_affairs": 2,
+        "sports": 3,
+        "other": 1
+      },
+      "unique_sources": 8,
+      "headline_visible_count": 4,
+      "answer_length_avg": 6.0,
+      "news_specificity_avg": 0.85,
+      "generic_clue_warnings": [],
+      "generic_answer_warnings": []
+    },
+    "strategy_update": {
+      "evidence_summary": "Both sports_fan and entertainment_fan hit the target range (6 solves each). However, current_affairs_fan solved 7 words, making the puzzle slightly too easy for that persona (persona_loss = 1). Across all players, sports clues were 100% solved (9/9) and headline-visible clues were 100% solved (12/12), while non-headline clues like 8A ('other') and 2D ('current_affairs') saw consistent misses. Slightly raising overall clue difficulty and nudging down headline visibility will balance the puzzle toward 5-6 solves across all personas.",
+      "failure_patterns": [
+        "Puzzle overall was slightly too easy for current_affairs_fan (7/8 solves).",
+        "100% solve rate on headline-visible clues indicates headline cues provide strong assistance."
+      ],
+      "proposed_changes": [
+        {
+          "field": "clue_difficulty_target",
+          "before": 0.5,
+          "after": 0.534,
+          "rationale": "Damped bidirectional update from raw delta +0.050 (loss=1)"
+        },
+        {
+          "field": "headline_solvable_ratio",
+          "before": 0.5,
+          "after": 0.469,
+          "rationale": "Damped bidirectional update from raw delta -0.050"
+        },
+        {
+          "field": "familiarity_bias",
+          "before": 0.65,
+          "after": 0.65,
+          "rationale": "Damped bidirectional update from raw delta +0.000"
+        },
+        {
+          "field": "persona_difficulty_bias",
+          "before": {
+            "sports_fan": 0.0,
+            "entertainment_fan": 0.0,
+            "current_affairs_fan": 0.0
+          },
+          "after": {
+            "sports_fan": 0.0,
+            "entertainment_fan": 0.0,
+            "current_affairs_fan": 0.04
+          },
+          "rationale": "Online damped adjustment toward [5, 6] target per persona"
+        }
+      ],
+      "applied_changes": [
+        {
+          "field": "clue_difficulty_target",
+          "before": 0.5,
+          "after": 0.534,
+          "rationale": "Damped bidirectional update from raw delta +0.050 (loss=1)"
+        },
+        {
+          "field": "headline_solvable_ratio",
+          "before": 0.5,
+          "after": 0.469,
+          "rationale": "Damped bidirectional update from raw delta -0.050"
+        },
+        {
+          "field": "persona_difficulty_bias",
+          "before": {
+            "sports_fan": 0.0,
+            "entertainment_fan": 0.0,
+            "current_affairs_fan": 0.0
+          },
+          "after": {
+            "sports_fan": 0.0,
+            "entertainment_fan": 0.0,
+            "current_affairs_fan": 0.04
+          },
+          "rationale": "Online damped adjustment toward [5, 6] target per persona"
+        }
+      ],
+      "expected_effect": "A slight increase in clue difficulty target combined with a small reduction in headline-visible clues will reduce current_affairs_fan from 7 solves to 5-6 solves while preserving target performance for the other personas.",
+      "uncertainty_note": "Changes are subtle because total loss is low (1) and two personas are already perfectly in target range.",
+      "accepted": true,
+      "rejection_reason": null
+    },
+    "llm_usage": {
+      "calls": 27,
+      "input_tokens": 141845,
+      "output_tokens": 5178,
+      "est_cost_usd": 0.0,
+      "latency_s": 107.91,
+      "retries": 2
+    },
+    "duration_s": 108.478,
+    "player_prompt_sha256": "661c4e0ebbf54fb9efc03c7ae841d1d5bd688d0b7e4ca791020f2a99533c2df9",
+    "errors_or_notes": []
+  },
+  {
+    "round_num": 2,
+    "news_date": "2026-12-18",
+    "puzzle_id": "train-2",
+    "creator_version_before": 1,
+    "creator_version_after": 2,
+    "creator_state_before": {
+      "version": 1,
+      "parent_version": 0,
+      "topic_quotas": {
+        "sports": 2,
+        "entertainment": 2,
+        "current_affairs": 2,
+        "other": 2
+      },
+      "clue_difficulty_target": 0.534,
+      "headline_solvable_ratio": 0.469,
+      "familiarity_bias": 0.65,
+      "preferred_len_range": [
+        4,
+        7
+      ],
+      "min_crossings": 1,
+      "persona_difficulty_bias": {
+        "sports_fan": 0.0,
+        "entertainment_fan": 0.0,
+        "current_affairs_fan": 0.04
+      },
+      "clue_style_rules": [
+        "Prioritize concrete news-specific entities, people, teams, films, policies, and events \u2014 never generic abstract filler nouns.",
+        "Keep every clue concise (5 to 14 words) and anchored directly to a specific fact from that day's article.",
+        "Never include the answer or any substring of the answer inside the clue (even across word boundaries)."
+      ],
+      "avoid_patterns": [],
+      "learning_history_summary": [
+        "v0->v1 (loss=1; sports_fan=6, entertainment_fan=6, current_affairs_fan=7): Both sports_fan and entertainment_fan hit the target range (6 solves each). However, current_affairs_fan solved 7 words, making the puzzle s"
+      ]
+    },
+    "creator_state_after": {
+      "version": 2,
+      "parent_version": 1,
+      "topic_quotas": {
+        "sports": 2,
+        "entertainment": 2,
+        "current_affairs": 2,
+        "other": 2
+      },
+      "clue_difficulty_target": 0.587,
+      "headline_solvable_ratio": 0.439,
+      "familiarity_bias": 0.613,
+      "preferred_len_range": [
+        4,
+        7
+      ],
+      "min_crossings": 1,
+      "persona_difficulty_bias": {
+        "sports_fan": 0.04,
+        "entertainment_fan": 0.08,
+        "current_affairs_fan": 0.12
+      },
+      "clue_style_rules": [
+        "Prioritize concrete news-specific entities, people, teams, films, policies, and events \u2014 never generic abstract filler nouns.",
+        "Keep every clue concise (5 to 14 words) and anchored directly to a specific fact from that day's article.",
+        "Never include the answer or any substring of the answer inside the clue (even across word boundaries)."
+      ],
+      "avoid_patterns": [
+        "Avoid giving direct full-name or highly unique identifier giveaways in the clue when an indirect factual description can be used."
+      ],
+      "learning_history_summary": [
+        "v0->v1 (loss=1; sports_fan=6, entertainment_fan=6, current_affairs_fan=7): Both sports_fan and entertainment_fan hit the target range (6 solves each). However, current_affairs_fan solved 7 words, making the puzzle s",
+        "v1->v2 (loss=5; sports_fan=7, entertainment_fan=8, current_affairs_fan=8): All three personas found the puzzle too easy, resulting in total loss 5 (sports_fan: 7 solves, entertainment_fan: 8 solves, current_affairs_"
+      ]
+    },
+    "plays": [
+      {
+        "persona": "sports_fan",
+        "attempts": [
+          {
+            "word": "1A",
+            "guess": "BAKER",
+            "is_correct": true,
+            "revealed_crossings_at_attempt": 0,
+            "topic": "sports",
+            "headline_visible": true
+          },
+          {
+            "word": "3D",
+            "guess": "PALMER",
+            "is_correct": true,
+            "revealed_crossings_at_attempt": 0,
+            "topic": "sports",
+            "headline_visible": false
+          },
+          {
+            "word": "6A",
+            "guess": "MARTINEZ",
+            "is_correct": true,
+            "revealed_crossings_at_attempt": 1,
+            "topic": "sports",
+            "headline_visible": false
+          },
+          {
+            "word": "1D",
+            "guess": "BURNHAM",
+            "is_correct": true,
+            "revealed_crossings_at_attempt": 2,
+            "topic": "current_affairs",
+            "headline_visible": true
+          },
+          {
+            "word": "5D",
+            "guess": "SITAR",
+            "is_correct": true,
+            "revealed_crossings_at_attempt": 1,
+            "topic": "entertainment",
+            "headline_visible": false
+          },
+          {
+            "word": "4A",
+            "guess": "MCCALL",
+            "is_correct": false,
+            "revealed_crossings_at_attempt": 1,
+            "topic": "other",
+            "headline_visible": false
+          },
+          {
+            "word": "7A",
+            "guess": "MARQUEZ",
+            "is_correct": true,
+            "revealed_crossings_at_attempt": 1,
+            "topic": "entertainment",
+            "headline_visible": false
+          },
+          {
+            "word": "2D",
+            "guess": "NANDA",
+            "is_correct": true,
+            "revealed_crossings_at_attempt": 0,
+            "topic": "current_affairs",
+            "headline_visible": false
+          }
+        ],
+        "gave_up": false,
+        "words_solved": 7,
+        "streak_at_end": 0,
+        "persona_loss": 1,
+        "premature_give_up": false
+      },
+      {
+        "persona": "entertainment_fan",
+        "attempts": [
+          {
+            "word": "5D",
+            "guess": "SITAR",
+            "is_correct": true,
+            "revealed_crossings_at_attempt": 0,
+            "topic": "entertainment",
+            "headline_visible": false
+          },
+          {
+            "word": "7A",
+            "guess": "MARQUEZ",
+            "is_correct": true,
+            "revealed_crossings_at_attempt": 1,
+            "topic": "entertainment",
+            "headline_visible": false
+          },
+          {
+            "word": "6A",
+            "guess": "MARTINEZ",
+            "is_correct": true,
+            "revealed_crossings_at_attempt": 1,
+            "topic": "sports",
+            "headline_visible": false
+          },
+          {
+            "word": "3D",
+            "guess": "PALMER",
+            "is_correct": true,
+            "revealed_crossings_at_attempt": 1,
+            "topic": "sports",
+            "headline_visible": false
+          },
+          {
+            "word": "4A",
+            "guess": "MCCAIN",
+            "is_correct": true,
+            "revealed_crossings_at_attempt": 1,
+            "topic": "other",
+            "headline_visible": false
+          },
+          {
+            "word": "2D",
+            "guess": "NANDA",
+            "is_correct": true,
+            "revealed_crossings_at_attempt": 1,
+            "topic": "current_affairs",
+            "headline_visible": false
+          },
+          {
+            "word": "1D",
+            "guess": "BURNHAM",
+            "is_correct": true,
+            "revealed_crossings_at_attempt": 1,
+            "topic": "current_affairs",
+            "headline_visible": true
+          },
+          {
+            "word": "1A",
+            "guess": "BAKER",
+            "is_correct": true,
+            "revealed_crossings_at_attempt": 1,
+            "topic": "sports",
+            "headline_visible": true
+          }
+        ],
+        "gave_up": false,
+        "words_solved": 8,
+        "streak_at_end": 0,
+        "persona_loss": 2,
+        "premature_give_up": false
+      },
+      {
+        "persona": "current_affairs_fan",
+        "attempts": [
+          {
+            "word": "2D",
+            "guess": "NANDA",
+            "is_correct": true,
+            "revealed_crossings_at_attempt": 0,
+            "topic": "current_affairs",
+            "headline_visible": false
+          },
+          {
+            "word": "1D",
+            "guess": "BURNHAM",
+            "is_correct": true,
+            "revealed_crossings_at_attempt": 0,
+            "topic": "current_affairs",
+            "headline_visible": true
+          },
+          {
+            "word": "1A",
+            "guess": "BAKER",
+            "is_correct": true,
+            "revealed_crossings_at_attempt": 1,
+            "topic": "sports",
+            "headline_visible": true
+          },
+          {
+            "word": "4A",
+            "guess": "MCCAIN",
+            "is_correct": true,
+            "revealed_crossings_at_attempt": 1,
+            "topic": "other",
+            "headline_visible": false
+          },
+          {
+            "word": "3D",
+            "guess": "PALMER",
+            "is_correct": true,
+            "revealed_crossings_at_attempt": 1,
+            "topic": "sports",
+            "headline_visible": false
+          },
+          {
+            "word": "6A",
+            "guess": "MARTINEZ",
+            "is_correct": true,
+            "revealed_crossings_at_attempt": 2,
+            "topic": "sports",
+            "headline_visible": false
+          },
+          {
+            "word": "5D",
+            "guess": "SITAR",
+            "is_correct": true,
+            "revealed_crossings_at_attempt": 1,
+            "topic": "entertainment",
+            "headline_visible": false
+          },
+          {
+            "word": "7A",
+            "guess": "MARQUEZ",
+            "is_correct": true,
+            "revealed_crossings_at_attempt": 1,
+            "topic": "entertainment",
+            "headline_visible": false
+          }
+        ],
+        "gave_up": false,
+        "words_solved": 8,
+        "streak_at_end": 0,
+        "persona_loss": 2,
+        "premature_give_up": false
+      }
+    ],
+    "total_loss": 5,
+    "personas_in_band": 0,
+    "worst_persona_loss": 2,
+    "craft_metrics": {
+      "avg_clue_words": 10.0,
+      "min_clue_words": 9,
+      "max_clue_words": 11,
+      "crossings_count": 7,
+      "topic_counts": {
+        "sports": 3,
+        "current_affairs": 2,
+        "other": 1,
+        "entertainment": 2
+      },
+      "unique_sources": 8,
+      "headline_visible_count": 2,
+      "answer_length_avg": 6.12,
+      "news_specificity_avg": 0.869,
+      "generic_clue_warnings": [],
+      "generic_answer_warnings": []
+    },
+    "strategy_update": {
+      "evidence_summary": "All three personas found the puzzle too easy, resulting in total loss 5 (sports_fan: 7 solves, entertainment_fan: 8 solves, current_affairs_fan: 8 solves). Headline-hidden clues had a near-perfect solve rate of 17/18, indicating overall clue difficulty target (0.534) and familiarity bias (0.65) are too forgiving.",
+      "failure_patterns": [
+        "Clues are overly transparent across all topics, allowing 100% solve rates for entertainment and current affairs, and near 100% for sports/other."
+      ],
+      "proposed_changes": [
+        {
+          "field": "clue_difficulty_target",
+          "before": 0.534,
+          "after": 0.587,
+          "rationale": "Damped bidirectional update from raw delta +0.080 (loss=5)"
+        },
+        {
+          "field": "headline_solvable_ratio",
+          "before": 0.469,
+          "after": 0.439,
+          "rationale": "Damped bidirectional update from raw delta -0.050"
+        },
+        {
+          "field": "familiarity_bias",
+          "before": 0.65,
+          "after": 0.613,
+          "rationale": "Damped bidirectional update from raw delta -0.050"
+        },
+        {
+          "field": "persona_difficulty_bias",
+          "before": {
+            "sports_fan": 0.0,
+            "entertainment_fan": 0.0,
+            "current_affairs_fan": 0.04
+          },
+          "after": {
+            "sports_fan": 0.04,
+            "entertainment_fan": 0.08,
+            "current_affairs_fan": 0.12
+          },
+          "rationale": "Online damped adjustment toward [5, 6] target per persona"
+        },
+        {
+          "field": "avoid_patterns",
+          "before": [],
+          "after": [
+            "Avoid giving direct full-name or highly unique identifier giveaways in the clue when an indirect factual description can be used."
+          ],
+          "rationale": "Recorded failure pattern to avoid"
+        }
+      ],
+      "applied_changes": [
+        {
+          "field": "clue_difficulty_target",
+          "before": 0.534,
+          "after": 0.587,
+          "rationale": "Damped bidirectional update from raw delta +0.080 (loss=5)"
+        },
+        {
+          "field": "headline_solvable_ratio",
+          "before": 0.469,
+          "after": 0.439,
+          "rationale": "Damped bidirectional update from raw delta -0.050"
+        },
+        {
+          "field": "familiarity_bias",
+          "before": 0.65,
+          "after": 0.613,
+          "rationale": "Damped bidirectional update from raw delta -0.050"
+        },
+        {
+          "field": "persona_difficulty_bias",
+          "before": {
+            "sports_fan": 0.0,
+            "entertainment_fan": 0.0,
+            "current_affairs_fan": 0.04
+          },
+          "after": {
+            "sports_fan": 0.04,
+            "entertainment_fan": 0.08,
+            "current_affairs_fan": 0.12
+          },
+          "rationale": "Online damped adjustment toward [5, 6] target per persona"
+        },
+        {
+          "field": "avoid_patterns",
+          "before": [],
+          "after": [
+            "Avoid giving direct full-name or highly unique identifier giveaways in the clue when an indirect factual description can be used."
+          ],
+          "rationale": "Recorded failure pattern to avoid"
+        }
+      ],
+      "expected_effect": "Increasing clue difficulty and slightly lowering familiarity bias and headline ratio will reduce the solve count for all personas from 7-8 down into the target band of 5-6.",
+      "uncertainty_note": "Player personas may respond non-linearly to difficulty adjustments depending on specific daily news content.",
+      "accepted": true,
+      "rejection_reason": null
+    },
+    "llm_usage": {
+      "calls": 27,
+      "input_tokens": 128313,
+      "output_tokens": 5489,
+      "est_cost_usd": 0.0,
+      "latency_s": 71.8043,
+      "retries": 0
+    },
+    "duration_s": 72.51,
+    "player_prompt_sha256": "661c4e0ebbf54fb9efc03c7ae841d1d5bd688d0b7e4ca791020f2a99533c2df9",
+    "errors_or_notes": []
+  },
+  {
+    "round_num": 3,
+    "news_date": "2026-12-19",
+    "puzzle_id": "train-3",
+    "creator_version_before": 2,
+    "creator_version_after": 3,
+    "creator_state_before": {
+      "version": 2,
+      "parent_version": 1,
+      "topic_quotas": {
+        "sports": 2,
+        "entertainment": 2,
+        "current_affairs": 2,
+        "other": 2
+      },
+      "clue_difficulty_target": 0.587,
+      "headline_solvable_ratio": 0.439,
+      "familiarity_bias": 0.613,
+      "preferred_len_range": [
+        4,
+        7
+      ],
+      "min_crossings": 1,
+      "persona_difficulty_bias": {
+        "sports_fan": 0.04,
+        "entertainment_fan": 0.08,
+        "current_affairs_fan": 0.12
+      },
+      "clue_style_rules": [
+        "Prioritize concrete news-specific entities, people, teams, films, policies, and events \u2014 never generic abstract filler nouns.",
+        "Keep every clue concise (5 to 14 words) and anchored directly to a specific fact from that day's article.",
+        "Never include the answer or any substring of the answer inside the clue (even across word boundaries)."
+      ],
+      "avoid_patterns": [
+        "Avoid giving direct full-name or highly unique identifier giveaways in the clue when an indirect factual description can be used."
+      ],
+      "learning_history_summary": [
+        "v0->v1 (loss=1; sports_fan=6, entertainment_fan=6, current_affairs_fan=7): Both sports_fan and entertainment_fan hit the target range (6 solves each). However, current_affairs_fan solved 7 words, making the puzzle s",
+        "v1->v2 (loss=5; sports_fan=7, entertainment_fan=8, current_affairs_fan=8): All three personas found the puzzle too easy, resulting in total loss 5 (sports_fan: 7 solves, entertainment_fan: 8 solves, current_affairs_"
+      ]
+    },
+    "creator_state_after": {
+      "version": 3,
+      "parent_version": 2,
+      "topic_quotas": {
+        "sports": 2,
+        "entertainment": 2,
+        "current_affairs": 2,
+        "other": 2
+      },
+      "clue_difficulty_target": 0.648,
+      "headline_solvable_ratio": 0.37,
+      "familiarity_bias": 0.542,
+      "preferred_len_range": [
+        4,
+        7
+      ],
+      "min_crossings": 1,
+      "persona_difficulty_bias": {
+        "sports_fan": 0.08,
+        "entertainment_fan": 0.12,
+        "current_affairs_fan": 0.2
+      },
+      "clue_style_rules": [
+        "Prioritize concrete news-specific entities, people, teams, films, policies, and events \u2014 never generic abstract filler nouns.",
+        "Keep every clue concise (5 to 14 words) and anchored directly to a specific fact from that day's article.",
+        "Never include the answer or any substring of the answer inside the clue (even across word boundaries).",
+        "Omit specific first names or explicit identity anchors in the clue text to prevent trivial direct matching."
+      ],
+      "avoid_patterns": [
+        "Avoid giving direct full-name or highly unique identifier giveaways in the clue when an indirect factual description can be used.",
+        "Avoid naming primary figures directly in clues when an indirect role or situational description suffices."
+      ],
+      "learning_history_summary": [
+        "v0->v1 (loss=1; sports_fan=6, entertainment_fan=6, current_affairs_fan=7): Both sports_fan and entertainment_fan hit the target range (6 solves each). However, current_affairs_fan solved 7 words, making the puzzle s",
+        "v1->v2 (loss=5; sports_fan=7, entertainment_fan=8, current_affairs_fan=8): All three personas found the puzzle too easy, resulting in total loss 5 (sports_fan: 7 solves, entertainment_fan: 8 solves, current_affairs_",
+        "v2->v3 (loss=4; sports_fan=7, entertainment_fan=7, current_affairs_fan=8): All three personas solved too many words (sports_fan: 7, entertainment_fan: 7, current_affairs_fan: 8), leading to a total loss of 4. Perfec"
+      ]
+    },
+    "plays": [
+      {
+        "persona": "sports_fan",
+        "attempts": [
+          {
+            "word": "8A",
+            "guess": "ZERBI",
+            "is_correct": true,
+            "revealed_crossings_at_attempt": 0,
+            "topic": "sports",
+            "headline_visible": true
+          },
+          {
+            "word": "6D",
+            "guess": "UDOGIE",
+            "is_correct": true,
+            "revealed_crossings_at_attempt": 1,
+            "topic": "sports",
+            "headline_visible": false
+          },
+          {
+            "word": "7A",
+            "guess": "LUTON",
+            "is_correct": true,
+            "revealed_crossings_at_attempt": 1,
+            "topic": "other",
+            "headline_visible": true
+          },
+          {
+            "word": "4D",
+            "guess": "BAILEYS",
+            "is_correct": true,
+            "revealed_crossings_at_attempt": 1,
+            "topic": "entertainment",
+            "headline_visible": false
+          },
+          {
+            "word": "5A",
+            "guess": "BURNHAM",
+            "is_correct": true,
+            "revealed_crossings_at_attempt": 1,
+            "topic": "current_affairs",
+            "headline_visible": true
+          },
+          {
+            "word": "1D",
+            "guess": "BISHOP",
+            "is_correct": false,
+            "revealed_crossings_at_attempt": 1,
+            "topic": "current_affairs",
+            "headline_visible": false
+          },
+          {
+            "word": "2D",
+            "guess": "CHAMBERS",
+            "is_correct": true,
+            "revealed_crossings_at_attempt": 1,
+            "topic": "current_affairs",
+            "headline_visible": false
+          },
+          {
+            "word": "3A",
+            "guess": "ERIVO",
+            "is_correct": true,
+            "revealed_crossings_at_attempt": 0,
+            "topic": "entertainment",
+            "headline_visible": false
+          }
+        ],
+        "gave_up": false,
+        "words_solved": 7,
+        "streak_at_end": 0,
+        "persona_loss": 1,
+        "premature_give_up": false
+      },
+      {
+        "persona": "entertainment_fan",
+        "attempts": [
+          {
+            "word": "3A",
+            "guess": "ERIVO",
+            "is_correct": true,
+            "revealed_crossings_at_attempt": 0,
+            "topic": "entertainment",
+            "headline_visible": false
+          },
+          {
+            "word": "4D",
+            "guess": "BAILEYS",
+            "is_correct": true,
+            "revealed_crossings_at_attempt": 0,
+            "topic": "entertainment",
+            "headline_visible": false
+          },
+          {
+            "word": "7A",
+            "guess": "LUTON",
+            "is_correct": true,
+            "revealed_crossings_at_attempt": 1,
+            "topic": "other",
+            "headline_visible": true
+          },
+          {
+            "word": "1D",
+            "guess": "",
+            "is_correct": false,
+            "revealed_crossings_at_attempt": 1,
+            "topic": "current_affairs",
+            "headline_visible": false
+          },
+          {
+            "word": "6D",
+            "guess": "UDOGIE",
+            "is_correct": true,
+            "revealed_crossings_at_attempt": 1,
+            "topic": "sports",
+            "headline_visible": false
+          },
+          {
+            "word": "8A",
+            "guess": "ZERBI",
+            "is_correct": true,
+            "revealed_crossings_at_attempt": 1,
+            "topic": "sports",
+            "headline_visible": true
+          },
+          {
+            "word": "5A",
+            "guess": "BURNHAM",
+            "is_correct": true,
+            "revealed_crossings_at_attempt": 1,
+            "topic": "current_affairs",
+            "headline_visible": true
+          },
+          {
+            "word": "2D",
+            "guess": "CHAMBERS",
+            "is_correct": true,
+            "revealed_crossings_at_attempt": 1,
+            "topic": "current_affairs",
+            "headline_visible": false
+          }
+        ],
+        "gave_up": false,
+        "words_solved": 7,
+        "streak_at_end": 0,
+        "persona_loss": 1,
+        "premature_give_up": false
+      },
+      {
+        "persona": "current_affairs_fan",
+        "attempts": [
+          {
+            "word": "1D",
+            "guess": "SOPHOS",
+            "is_correct": true,
+            "revealed_crossings_at_attempt": 0,
+            "topic": "current_affairs",
+            "headline_visible": false
+          },
+          {
+            "word": "5A",
+            "guess": "BURNHAM",
+            "is_correct": true,
+            "revealed_crossings_at_attempt": 1,
+            "topic": "current_affairs",
+            "headline_visible": true
+          },
+          {
+            "word": "2D",
+            "guess": "CHAMBERS",
+            "is_correct": true,
+            "revealed_crossings_at_attempt": 1,
+            "topic": "current_affairs",
+            "headline_visible": false
+          },
+          {
+            "word": "3A",
+            "guess": "ERIVO",
+            "is_correct": true,
+            "revealed_crossings_at_attempt": 1,
+            "topic": "entertainment",
+            "headline_visible": false
+          },
+          {
+            "word": "6D",
+            "guess": "UDOGIE",
+            "is_correct": true,
+            "revealed_crossings_at_attempt": 1,
+            "topic": "sports",
+            "headline_visible": false
+          },
+          {
+            "word": "7A",
+            "guess": "LUTON",
+            "is_correct": true,
+            "revealed_crossings_at_attempt": 1,
+            "topic": "other",
+            "headline_visible": true
+          },
+          {
+            "word": "8A",
+            "guess": "ZERBI",
+            "is_correct": true,
+            "revealed_crossings_at_attempt": 1,
+            "topic": "sports",
+            "headline_visible": true
+          },
+          {
+            "word": "4D",
+            "guess": "BAILEYS",
+            "is_correct": true,
+            "revealed_crossings_at_attempt": 1,
+            "topic": "entertainment",
+            "headline_visible": false
+          }
+        ],
+        "gave_up": false,
+        "words_solved": 8,
+        "streak_at_end": 0,
+        "persona_loss": 2,
+        "premature_give_up": false
+      }
+    ],
+    "total_loss": 4,
+    "personas_in_band": 0,
+    "worst_persona_loss": 2,
+    "craft_metrics": {
+      "avg_clue_words": 11.75,
+      "min_clue_words": 11,
+      "max_clue_words": 13,
+      "crossings_count": 7,
+      "topic_counts": {
+        "current_affairs": 3,
+        "entertainment": 2,
+        "sports": 2,
+        "other": 1
+      },
+      "unique_sources": 6,
+      "headline_visible_count": 3,
+      "answer_length_avg": 6.12,
+      "news_specificity_avg": 0.837,
+      "generic_clue_warnings": [],
+      "generic_answer_warnings": []
+    },
+    "strategy_update": {
+      "evidence_summary": "All three personas solved too many words (sports_fan: 7, entertainment_fan: 7, current_affairs_fan: 8), leading to a total loss of 4. Perfect solve rates occurred in entertainment, sports, and other topics, with 100% of headline-visible clues solved.",
+      "failure_patterns": [
+        "Clues are overly specific with direct names (e.g., Cynthia, Andy, Roberto De), making answers too easy to identify."
+      ],
+      "proposed_changes": [
+        {
+          "field": "clue_difficulty_target",
+          "before": 0.587,
+          "after": 0.648,
+          "rationale": "Damped bidirectional update from raw delta +0.150 (loss=4)"
+        },
+        {
+          "field": "headline_solvable_ratio",
+          "before": 0.439,
+          "after": 0.37,
+          "rationale": "Damped bidirectional update from raw delta -0.150"
+        },
+        {
+          "field": "familiarity_bias",
+          "before": 0.613,
+          "after": 0.542,
+          "rationale": "Damped bidirectional update from raw delta -0.100"
+        },
+        {
+          "field": "persona_difficulty_bias",
+          "before": {
+            "sports_fan": 0.04,
+            "entertainment_fan": 0.08,
+            "current_affairs_fan": 0.12
+          },
+          "after": {
+            "sports_fan": 0.08,
+            "entertainment_fan": 0.12,
+            "current_affairs_fan": 0.2
+          },
+          "rationale": "Online damped adjustment toward [5, 6] target per persona"
+        },
+        {
+          "field": "clue_style_rules",
+          "before": [
+            "Prioritize concrete news-specific entities, people, teams, films, policies, and events \u2014 never generic abstract filler nouns.",
+            "Keep every clue concise (5 to 14 words) and anchored directly to a specific fact from that day's article.",
+            "Never include the answer or any substring of the answer inside the clue (even across word boundaries)."
+          ],
+          "after": [
+            "Prioritize concrete news-specific entities, people, teams, films, policies, and events \u2014 never generic abstract filler nouns.",
+            "Keep every clue concise (5 to 14 words) and anchored directly to a specific fact from that day's article.",
+            "Never include the answer or any substring of the answer inside the clue (even across word boundaries).",
+            "Omit specific first names or explicit identity anchors in the clue text to prevent trivial direct matching."
+          ],
+          "rationale": "Updated concise clue guidelines from play evidence"
+        },
+        {
+          "field": "avoid_patterns",
+          "before": [
+            "Avoid giving direct full-name or highly unique identifier giveaways in the clue when an indirect factual description can be used."
+          ],
+          "after": [
+            "Avoid giving direct full-name or highly unique identifier giveaways in the clue when an indirect factual description can be used.",
+            "Avoid naming primary figures directly in clues when an indirect role or situational description suffices."
+          ],
+          "rationale": "Recorded failure pattern to avoid"
+        }
+      ],
+      "applied_changes": [
+        {
+          "field": "clue_difficulty_target",
+          "before": 0.587,
+          "after": 0.648,
+          "rationale": "Damped bidirectional update from raw delta +0.150 (loss=4)"
+        },
+        {
+          "field": "headline_solvable_ratio",
+          "before": 0.439,
+          "after": 0.37,
+          "rationale": "Damped bidirectional update from raw delta -0.150"
+        },
+        {
+          "field": "familiarity_bias",
+          "before": 0.613,
+          "after": 0.542,
+          "rationale": "Damped bidirectional update from raw delta -0.100"
+        },
+        {
+          "field": "persona_difficulty_bias",
+          "before": {
+            "sports_fan": 0.04,
+            "entertainment_fan": 0.08,
+            "current_affairs_fan": 0.12
+          },
+          "after": {
+            "sports_fan": 0.08,
+            "entertainment_fan": 0.12,
+            "current_affairs_fan": 0.2
+          },
+          "rationale": "Online damped adjustment toward [5, 6] target per persona"
+        },
+        {
+          "field": "clue_style_rules",
+          "before": [
+            "Prioritize concrete news-specific entities, people, teams, films, policies, and events \u2014 never generic abstract filler nouns.",
+            "Keep every clue concise (5 to 14 words) and anchored directly to a specific fact from that day's article.",
+            "Never include the answer or any substring of the answer inside the clue (even across word boundaries)."
+          ],
+          "after": [
+            "Prioritize concrete news-specific entities, people, teams, films, policies, and events \u2014 never generic abstract filler nouns.",
+            "Keep every clue concise (5 to 14 words) and anchored directly to a specific fact from that day's article.",
+            "Never include the answer or any substring of the answer inside the clue (even across word boundaries).",
+            "Omit specific first names or explicit identity anchors in the clue text to prevent trivial direct matching."
+          ],
+          "rationale": "Updated concise clue guidelines from play evidence"
+        },
+        {
+          "field": "avoid_patterns",
+          "before": [
+            "Avoid giving direct full-name or highly unique identifier giveaways in the clue when an indirect factual description can be used."
+          ],
+          "after": [
+            "Avoid giving direct full-name or highly unique identifier giveaways in the clue when an indirect factual description can be used.",
+            "Avoid naming primary figures directly in clues when an indirect role or situational description suffices."
+          ],
+          "rationale": "Recorded failure pattern to avoid"
+        }
+      ],
+      "expected_effect": "Increasing clue difficulty and reducing headline-visible clue ratio will lower solve rates for all personas into the target 5-6 range.",
+      "uncertainty_note": "1D was missed by two personas; current_affairs clues may need slightly softer difficulty tweaks compared to sports and entertainment.",
+      "accepted": true,
+      "rejection_reason": null
+    },
+    "llm_usage": {
+      "calls": 27,
+      "input_tokens": 132688,
+      "output_tokens": 4339,
+      "est_cost_usd": 0.0,
+      "latency_s": 64.2476,
+      "retries": 0
+    },
+    "duration_s": 64.541,
+    "player_prompt_sha256": "661c4e0ebbf54fb9efc03c7ae841d1d5bd688d0b7e4ca791020f2a99533c2df9",
+    "errors_or_notes": []
+  },
+  {
+    "round_num": 4,
+    "news_date": "2026-12-20",
+    "puzzle_id": "train-4",
+    "creator_version_before": 3,
+    "creator_version_after": 4,
+    "creator_state_before": {
+      "version": 3,
+      "parent_version": 2,
+      "topic_quotas": {
+        "sports": 2,
+        "entertainment": 2,
+        "current_affairs": 2,
+        "other": 2
+      },
+      "clue_difficulty_target": 0.648,
+      "headline_solvable_ratio": 0.37,
+      "familiarity_bias": 0.542,
+      "preferred_len_range": [
+        4,
+        7
+      ],
+      "min_crossings": 1,
+      "persona_difficulty_bias": {
+        "sports_fan": 0.08,
+        "entertainment_fan": 0.12,
+        "current_affairs_fan": 0.2
+      },
+      "clue_style_rules": [
+        "Prioritize concrete news-specific entities, people, teams, films, policies, and events \u2014 never generic abstract filler nouns.",
+        "Keep every clue concise (5 to 14 words) and anchored directly to a specific fact from that day's article.",
+        "Never include the answer or any substring of the answer inside the clue (even across word boundaries).",
+        "Omit specific first names or explicit identity anchors in the clue text to prevent trivial direct matching."
+      ],
+      "avoid_patterns": [
+        "Avoid giving direct full-name or highly unique identifier giveaways in the clue when an indirect factual description can be used.",
+        "Avoid naming primary figures directly in clues when an indirect role or situational description suffices."
+      ],
+      "learning_history_summary": [
+        "v0->v1 (loss=1; sports_fan=6, entertainment_fan=6, current_affairs_fan=7): Both sports_fan and entertainment_fan hit the target range (6 solves each). However, current_affairs_fan solved 7 words, making the puzzle s",
+        "v1->v2 (loss=5; sports_fan=7, entertainment_fan=8, current_affairs_fan=8): All three personas found the puzzle too easy, resulting in total loss 5 (sports_fan: 7 solves, entertainment_fan: 8 solves, current_affairs_",
+        "v2->v3 (loss=4; sports_fan=7, entertainment_fan=7, current_affairs_fan=8): All three personas solved too many words (sports_fan: 7, entertainment_fan: 7, current_affairs_fan: 8), leading to a total loss of 4. Perfec"
+      ]
+    },
+    "creator_state_after": {
+      "version": 4,
+      "parent_version": 3,
+      "topic_quotas": {
+        "sports": 1,
+        "entertainment": 2,
+        "current_affairs": 3,
+        "other": 2
+      },
+      "clue_difficulty_target": 0.608,
+      "headline_solvable_ratio": 0.412,
+      "familiarity_bias": 0.57,
+      "preferred_len_range": [
+        4,
+        7
+      ],
+      "min_crossings": 1,
+      "persona_difficulty_bias": {
+        "sports_fan": 0.068,
+        "entertainment_fan": 0.093,
+        "current_affairs_fan": 0.173
+      },
+      "clue_style_rules": [
+        "Prioritize concrete news-specific entities, people, teams, films, policies, and events \u2014 never generic abstract filler nouns.",
+        "Keep every clue concise (5 to 14 words) and anchored directly to a specific fact from that day's article.",
+        "Never include the answer or any substring of the answer inside the clue (even across word boundaries).",
+        "Omit specific first names or explicit identity anchors in the clue text to prevent trivial direct matching."
+      ],
+      "avoid_patterns": [
+        "Avoid giving direct full-name or highly unique identifier giveaways in the clue when an indirect factual description can be used.",
+        "Avoid naming primary figures directly in clues when an indirect role or situational description suffices.",
+        "Avoid obscure biographical anecdotes without well-known cultural or headline anchors."
+      ],
+      "learning_history_summary": [
+        "v0->v1 (loss=1; sports_fan=6, entertainment_fan=6, current_affairs_fan=7): Both sports_fan and entertainment_fan hit the target range (6 solves each). However, current_affairs_fan solved 7 words, making the puzzle s",
+        "v1->v2 (loss=5; sports_fan=7, entertainment_fan=8, current_affairs_fan=8): All three personas found the puzzle too easy, resulting in total loss 5 (sports_fan: 7 solves, entertainment_fan: 8 solves, current_affairs_",
+        "v2->v3 (loss=4; sports_fan=7, entertainment_fan=7, current_affairs_fan=8): All three personas solved too many words (sports_fan: 7, entertainment_fan: 7, current_affairs_fan: 8), leading to a total loss of 4. Perfec",
+        "v3->v4 (loss=2; sports_fan=6, entertainment_fan=4, current_affairs_fan=4): sports_fan hit the target with 6 solves (loss 0), while entertainment_fan and current_affairs_fan were slightly under at 4 solves (loss 1 ea"
+      ]
+    },
+    "plays": [
+      {
+        "persona": "sports_fan",
+        "attempts": [
+          {
+            "word": "5A",
+            "guess": "DARTS",
+            "is_correct": true,
+            "revealed_crossings_at_attempt": 0,
+            "topic": "sports",
+            "headline_visible": false
+          },
+          {
+            "word": "2D",
+            "guess": "LITTLER",
+            "is_correct": false,
+            "revealed_crossings_at_attempt": 1,
+            "topic": "sports",
+            "headline_visible": false
+          },
+          {
+            "word": "4D",
+            "guess": "RUDOLPH",
+            "is_correct": true,
+            "revealed_crossings_at_attempt": 1,
+            "topic": "sports",
+            "headline_visible": false
+          },
+          {
+            "word": "3A",
+            "guess": "CORUNA",
+            "is_correct": true,
+            "revealed_crossings_at_attempt": 1,
+            "topic": "sports",
+            "headline_visible": false
+          },
+          {
+            "word": "7A",
+            "guess": "FULHAM",
+            "is_correct": true,
+            "revealed_crossings_at_attempt": 1,
+            "topic": "sports",
+            "headline_visible": false
+          },
+          {
+            "word": "6A",
+            "guess": "BOLEYN",
+            "is_correct": true,
+            "revealed_crossings_at_attempt": 1,
+            "topic": "entertainment",
+            "headline_visible": false
+          },
+          {
+            "word": "1D",
+            "guess": "MINOGUE",
+            "is_correct": true,
+            "revealed_crossings_at_attempt": 0,
+            "topic": "entertainment",
+            "headline_visible": true
+          },
+          {
+            "word": "1A",
+            "guess": "",
+            "is_correct": false,
+            "revealed_crossings_at_attempt": 1,
+            "topic": "other",
+            "headline_visible": false
+          }
+        ],
+        "gave_up": false,
+        "words_solved": 6,
+        "streak_at_end": 1,
+        "persona_loss": 0,
+        "premature_give_up": false
+      },
+      {
+        "persona": "entertainment_fan",
+        "attempts": [
+          {
+            "word": "6A",
+            "guess": "BOLEYN",
+            "is_correct": true,
+            "revealed_crossings_at_attempt": 0,
+            "topic": "entertainment",
+            "headline_visible": false
+          },
+          {
+            "word": "1D",
+            "guess": "MINOGUE",
+            "is_correct": true,
+            "revealed_crossings_at_attempt": 0,
+            "topic": "entertainment",
+            "headline_visible": true
+          },
+          {
+            "word": "2D",
+            "guess": "LITTLER",
+            "is_correct": false,
+            "revealed_crossings_at_attempt": 1,
+            "topic": "sports",
+            "headline_visible": false
+          },
+          {
+            "word": "4D",
+            "guess": "RUSSELL",
+            "is_correct": false,
+            "revealed_crossings_at_attempt": 1,
+            "topic": "sports",
+            "headline_visible": false
+          },
+          {
+            "word": "1A",
+            "guess": "MILDBANK",
+            "is_correct": false,
+            "revealed_crossings_at_attempt": 1,
+            "topic": "other",
+            "headline_visible": false
+          },
+          {
+            "word": "5A",
+            "guess": "DARTS",
+            "is_correct": true,
+            "revealed_crossings_at_attempt": 0,
+            "topic": "sports",
+            "headline_visible": false
+          },
+          {
+            "word": "3A",
+            "guess": "CORUNA",
+            "is_correct": true,
+            "revealed_crossings_at_attempt": 0,
+            "topic": "sports",
+            "headline_visible": false
+          },
+          {
+            "word": "7A",
+            "guess": "",
+            "is_correct": false,
+            "revealed_crossings_at_attempt": 0,
+            "topic": "sports",
+            "headline_visible": false
+          }
+        ],
+        "gave_up": false,
+        "words_solved": 4,
+        "streak_at_end": 1,
+        "persona_loss": 1,
+        "premature_give_up": false
+      },
+      {
+        "persona": "current_affairs_fan",
+        "attempts": [
+          {
+            "word": "5A",
+            "guess": "DARTS",
+            "is_correct": true,
+            "revealed_crossings_at_attempt": 0,
+            "topic": "sports",
+            "headline_visible": false
+          },
+          {
+            "word": "2D",
+            "guess": "LITTLER",
+            "is_correct": false,
+            "revealed_crossings_at_attempt": 1,
+            "topic": "sports",
+            "headline_visible": false
+          },
+          {
+            "word": "4D",
+            "guess": "RUDOLPH",
+            "is_correct": true,
+            "revealed_crossings_at_attempt": 1,
+            "topic": "sports",
+            "headline_visible": false
+          },
+          {
+            "word": "3A",
+            "guess": "CORUNA",
+            "is_correct": true,
+            "revealed_crossings_at_attempt": 1,
+            "topic": "sports",
+            "headline_visible": false
+          },
+          {
+            "word": "6A",
+            "guess": "BOLEYN",
+            "is_correct": true,
+            "revealed_crossings_at_attempt": 1,
+            "topic": "entertainment",
+            "headline_visible": false
+          },
+          {
+            "word": "7A",
+            "guess": "",
+            "is_correct": false,
+            "revealed_crossings_at_attempt": 1,
+            "topic": "sports",
+            "headline_visible": false
+          },
+          {
+            "word": "1D",
+            "guess": "MIRACLE",
+            "is_correct": false,
+            "revealed_crossings_at_attempt": 0,
+            "topic": "entertainment",
+            "headline_visible": true
+          },
+          {
+            "word": "1A",
+            "guess": "",
+            "is_correct": false,
+            "revealed_crossings_at_attempt": 0,
+            "topic": "other",
+            "headline_visible": false
+          }
+        ],
+        "gave_up": false,
+        "words_solved": 4,
+        "streak_at_end": 3,
+        "persona_loss": 1,
+        "premature_give_up": false
+      }
+    ],
+    "total_loss": 2,
+    "personas_in_band": 1,
+    "worst_persona_loss": 1,
+    "craft_metrics": {
+      "avg_clue_words": 10.62,
+      "min_clue_words": 9,
+      "max_clue_words": 12,
+      "crossings_count": 9,
+      "topic_counts": {
+        "other": 1,
+        "entertainment": 2,
+        "sports": 5
+      },
+      "unique_sources": 7,
+      "headline_visible_count": 1,
+      "answer_length_avg": 6.5,
+      "news_specificity_avg": 0.844,
+      "generic_clue_warnings": [],
+      "generic_answer_warnings": []
+    },
+    "strategy_update": {
+      "evidence_summary": "sports_fan hit the target with 6 solves (loss 0), while entertainment_fan and current_affairs_fan were slightly under at 4 solves (loss 1 each), bringing total loss to 2. Puzzle features had 5 sports clues out of 8, and the 'other' topic word (1A) had a 0% solve rate across all personas. Non-sports personas struggled with sports-heavy content and low headline visibility (only 1 of 8 visible).",
+      "failure_patterns": [
+        "Over-concentration of sports topic clues (5 out of 8) degraded performance for non-sports personas.",
+        "0% solve rate on 'other' topic (1A) due to high word length (8) and obscure framing.",
+        "Low headline ratio (0.125 actual, 0.37 target) made non-headline hidden clues too difficult for non-specialists."
+      ],
+      "proposed_changes": [
+        {
+          "field": "clue_difficulty_target",
+          "before": 0.648,
+          "after": 0.608,
+          "rationale": "Damped bidirectional update from raw delta -0.050 (loss=2)"
+        },
+        {
+          "field": "headline_solvable_ratio",
+          "before": 0.37,
+          "after": 0.412,
+          "rationale": "Damped bidirectional update from raw delta +0.050"
+        },
+        {
+          "field": "familiarity_bias",
+          "before": 0.542,
+          "after": 0.57,
+          "rationale": "Damped bidirectional update from raw delta +0.040"
+        },
+        {
+          "field": "topic_quotas",
+          "before": {
+            "sports": 2,
+            "entertainment": 2,
+            "current_affairs": 2,
+            "other": 2
+          },
+          "after": {
+            "sports": 1,
+            "entertainment": 2,
+            "current_affairs": 3,
+            "other": 2
+          },
+          "rationale": "Zero-sum rebalance toward under/over-solving topics"
+        },
+        {
+          "field": "persona_difficulty_bias",
+          "before": {
+            "sports_fan": 0.08,
+            "entertainment_fan": 0.12,
+            "current_affairs_fan": 0.2
+          },
+          "after": {
+            "sports_fan": 0.068,
+            "entertainment_fan": 0.093,
+            "current_affairs_fan": 0.173
+          },
+          "rationale": "Online damped adjustment toward [5, 6] target per persona"
+        },
+        {
+          "field": "avoid_patterns",
+          "before": [
+            "Avoid giving direct full-name or highly unique identifier giveaways in the clue when an indirect factual description can be used.",
+            "Avoid naming primary figures directly in clues when an indirect role or situational description suffices."
+          ],
+          "after": [
+            "Avoid giving direct full-name or highly unique identifier giveaways in the clue when an indirect factual description can be used.",
+            "Avoid naming primary figures directly in clues when an indirect role or situational description suffices.",
+            "Avoid obscure biographical anecdotes without well-known cultural or headline anchors."
+          ],
+          "rationale": "Recorded failure pattern to avoid"
+        }
+      ],
+      "applied_changes": [
+        {
+          "field": "clue_difficulty_target",
+          "before": 0.648,
+          "after": 0.608,
+          "rationale": "Damped bidirectional update from raw delta -0.050 (loss=2)"
+        },
+        {
+          "field": "headline_solvable_ratio",
+          "before": 0.37,
+          "after": 0.412,
+          "rationale": "Damped bidirectional update from raw delta +0.050"
+        },
+        {
+          "field": "familiarity_bias",
+          "before": 0.542,
+          "after": 0.57,
+          "rationale": "Damped bidirectional update from raw delta +0.040"
+        },
+        {
+          "field": "topic_quotas",
+          "before": {
+            "sports": 2,
+            "entertainment": 2,
+            "current_affairs": 2,
+            "other": 2
+          },
+          "after": {
+            "sports": 1,
+            "entertainment": 2,
+            "current_affairs": 3,
+            "other": 2
+          },
+          "rationale": "Zero-sum rebalance toward under/over-solving topics"
+        },
+        {
+          "field": "persona_difficulty_bias",
+          "before": {
+            "sports_fan": 0.08,
+            "entertainment_fan": 0.12,
+            "current_affairs_fan": 0.2
+          },
+          "after": {
+            "sports_fan": 0.068,
+            "entertainment_fan": 0.093,
+            "current_affairs_fan": 0.173
+          },
+          "rationale": "Online damped adjustment toward [5, 6] target per persona"
+        },
+        {
+          "field": "avoid_patterns",
+          "before": [
+            "Avoid giving direct full-name or highly unique identifier giveaways in the clue when an indirect factual description can be used.",
+            "Avoid naming primary figures directly in clues when an indirect role or situational description suffices."
+          ],
+          "after": [
+            "Avoid giving direct full-name or highly unique identifier giveaways in the clue when an indirect factual description can be used.",
+            "Avoid naming primary figures directly in clues when an indirect role or situational description suffices.",
+            "Avoid obscure biographical anecdotes without well-known cultural or headline anchors."
+          ],
+          "rationale": "Recorded failure pattern to avoid"
+        }
+      ],
+      "expected_effect": "Slightly lowering overall difficulty and increasing headline visibility and familiarity will push entertainment_fan and current_affairs_fan from 4 solves to 5-6 solves without pushing sports_fan past 6.",
+      "uncertainty_note": "Reducing sports quota may slightly lower sports_fan solves, but sports_fan currently has buffer at 6 solves.",
+      "accepted": true,
+      "rejection_reason": null
+    },
+    "llm_usage": {
+      "calls": 27,
+      "input_tokens": 134138,
+      "output_tokens": 4983,
+      "est_cost_usd": 0.0,
+      "latency_s": 70.0579,
+      "retries": 0
+    },
+    "duration_s": 70.952,
+    "player_prompt_sha256": "661c4e0ebbf54fb9efc03c7ae841d1d5bd688d0b7e4ca791020f2a99533c2df9",
+    "errors_or_notes": []
+  },
+  {
+    "round_num": 5,
+    "news_date": "2026-12-21",
+    "puzzle_id": "train-5",
+    "creator_version_before": 4,
+    "creator_version_after": 5,
+    "creator_state_before": {
+      "version": 4,
+      "parent_version": 3,
+      "topic_quotas": {
+        "sports": 1,
+        "entertainment": 2,
+        "current_affairs": 3,
+        "other": 2
+      },
+      "clue_difficulty_target": 0.608,
+      "headline_solvable_ratio": 0.412,
+      "familiarity_bias": 0.57,
+      "preferred_len_range": [
+        4,
+        7
+      ],
+      "min_crossings": 1,
+      "persona_difficulty_bias": {
+        "sports_fan": 0.068,
+        "entertainment_fan": 0.093,
+        "current_affairs_fan": 0.173
+      },
+      "clue_style_rules": [
+        "Prioritize concrete news-specific entities, people, teams, films, policies, and events \u2014 never generic abstract filler nouns.",
+        "Keep every clue concise (5 to 14 words) and anchored directly to a specific fact from that day's article.",
+        "Never include the answer or any substring of the answer inside the clue (even across word boundaries).",
+        "Omit specific first names or explicit identity anchors in the clue text to prevent trivial direct matching."
+      ],
+      "avoid_patterns": [
+        "Avoid giving direct full-name or highly unique identifier giveaways in the clue when an indirect factual description can be used.",
+        "Avoid naming primary figures directly in clues when an indirect role or situational description suffices.",
+        "Avoid obscure biographical anecdotes without well-known cultural or headline anchors."
+      ],
+      "learning_history_summary": [
+        "v0->v1 (loss=1; sports_fan=6, entertainment_fan=6, current_affairs_fan=7): Both sports_fan and entertainment_fan hit the target range (6 solves each). However, current_affairs_fan solved 7 words, making the puzzle s",
+        "v1->v2 (loss=5; sports_fan=7, entertainment_fan=8, current_affairs_fan=8): All three personas found the puzzle too easy, resulting in total loss 5 (sports_fan: 7 solves, entertainment_fan: 8 solves, current_affairs_",
+        "v2->v3 (loss=4; sports_fan=7, entertainment_fan=7, current_affairs_fan=8): All three personas solved too many words (sports_fan: 7, entertainment_fan: 7, current_affairs_fan: 8), leading to a total loss of 4. Perfec",
+        "v3->v4 (loss=2; sports_fan=6, entertainment_fan=4, current_affairs_fan=4): sports_fan hit the target with 6 solves (loss 0), while entertainment_fan and current_affairs_fan were slightly under at 4 solves (loss 1 ea"
+      ]
+    },
+    "creator_state_after": {
+      "version": 5,
+      "parent_version": 4,
+      "topic_quotas": {
+        "sports": 2,
+        "entertainment": 1,
+        "current_affairs": 3,
+        "other": 2
+      },
+      "clue_difficulty_target": 0.655,
+      "headline_solvable_ratio": 0.385,
+      "familiarity_bias": 0.536,
+      "preferred_len_range": [
+        4,
+        7
+      ],
+      "min_crossings": 1,
+      "persona_difficulty_bias": {
+        "sports_fan": 0.108,
+        "entertainment_fan": 0.173,
+        "current_affairs_fan": 0.147
+      },
+      "clue_style_rules": [
+        "Prioritize concrete news-specific entities, people, teams, films, policies, and events \u2014 never generic abstract filler nouns.",
+        "Keep every clue concise (5 to 14 words) and anchored directly to a specific fact from that day's article.",
+        "Never include the answer or any substring of the answer inside the clue (even across word boundaries).",
+        "Incorporate wordplay, subtle double meanings, or indirect associations rather than direct definition synonyms."
+      ],
+      "avoid_patterns": [
+        "Avoid giving direct full-name or highly unique identifier giveaways in the clue when an indirect factual description can be used.",
+        "Avoid naming primary figures directly in clues when an indirect role or situational description suffices.",
+        "Avoid obscure biographical anecdotes without well-known cultural or headline anchors.",
+        "Avoid pairing highly recognizable brand or pop-culture names directly with their iconic product descriptions in entertainment clues."
+      ],
+      "learning_history_summary": [
+        "v0->v1 (loss=1; sports_fan=6, entertainment_fan=6, current_affairs_fan=7): Both sports_fan and entertainment_fan hit the target range (6 solves each). However, current_affairs_fan solved 7 words, making the puzzle s",
+        "v1->v2 (loss=5; sports_fan=7, entertainment_fan=8, current_affairs_fan=8): All three personas found the puzzle too easy, resulting in total loss 5 (sports_fan: 7 solves, entertainment_fan: 8 solves, current_affairs_",
+        "v2->v3 (loss=4; sports_fan=7, entertainment_fan=7, current_affairs_fan=8): All three personas solved too many words (sports_fan: 7, entertainment_fan: 7, current_affairs_fan: 8), leading to a total loss of 4. Perfec",
+        "v3->v4 (loss=2; sports_fan=6, entertainment_fan=4, current_affairs_fan=4): sports_fan hit the target with 6 solves (loss 0), while entertainment_fan and current_affairs_fan were slightly under at 4 solves (loss 1 ea",
+        "v4->v5 (loss=3; sports_fan=7, entertainment_fan=8, current_affairs_fan=6): In v4, current_affairs_fan hit the target band with 6 solves (loss 0), but entertainment_fan (8 solves, loss 2) and sports_fan (7 solves, lo"
+      ]
+    },
+    "plays": [
+      {
+        "persona": "sports_fan",
+        "attempts": [
+          {
+            "word": "4A",
+            "guess": "ALYSSON",
+            "is_correct": true,
+            "revealed_crossings_at_attempt": 0,
+            "topic": "sports",
+            "headline_visible": false
+          },
+          {
+            "word": "2D",
+            "guess": "LOSBRON",
+            "is_correct": false,
+            "revealed_crossings_at_attempt": 1,
+            "topic": "current_affairs",
+            "headline_visible": false
+          },
+          {
+            "word": "4D",
+            "guess": "AARDMAN",
+            "is_correct": true,
+            "revealed_crossings_at_attempt": 1,
+            "topic": "entertainment",
+            "headline_visible": true
+          },
+          {
+            "word": "5A",
+            "guess": "LURPAK",
+            "is_correct": true,
+            "revealed_crossings_at_attempt": 1,
+            "topic": "entertainment",
+            "headline_visible": false
+          },
+          {
+            "word": "3D",
+            "guess": "VALLI",
+            "is_correct": true,
+            "revealed_crossings_at_attempt": 1,
+            "topic": "entertainment",
+            "headline_visible": true
+          },
+          {
+            "word": "6A",
+            "guess": "MURRES",
+            "is_correct": true,
+            "revealed_crossings_at_attempt": 1,
+            "topic": "other",
+            "headline_visible": false
+          },
+          {
+            "word": "7A",
+            "guess": "SANTIAGO",
+            "is_correct": true,
+            "revealed_crossings_at_attempt": 1,
+            "topic": "current_affairs",
+            "headline_visible": false
+          },
+          {
+            "word": "1A",
+            "guess": "CORBY",
+            "is_correct": true,
+            "revealed_crossings_at_attempt": 0,
+            "topic": "other",
+            "headline_visible": false
+          }
+        ],
+        "gave_up": false,
+        "words_solved": 7,
+        "streak_at_end": 0,
+        "persona_loss": 1,
+        "premature_give_up": false
+      },
+      {
+        "persona": "entertainment_fan",
+        "attempts": [
+          {
+            "word": "3D",
+            "guess": "VALLI",
+            "is_correct": true,
+            "revealed_crossings_at_attempt": 0,
+            "topic": "entertainment",
+            "headline_visible": true
+          },
+          {
+            "word": "5A",
+            "guess": "LURPAK",
+            "is_correct": true,
+            "revealed_crossings_at_attempt": 1,
+            "topic": "entertainment",
+            "headline_visible": false
+          },
+          {
+            "word": "4D",
+            "guess": "AARDMAN",
+            "is_correct": true,
+            "revealed_crossings_at_attempt": 1,
+            "topic": "entertainment",
+            "headline_visible": true
+          },
+          {
+            "word": "6A",
+            "guess": "MURRES",
+            "is_correct": true,
+            "revealed_crossings_at_attempt": 1,
+            "topic": "other",
+            "headline_visible": false
+          },
+          {
+            "word": "2D",
+            "guess": "BRONCES",
+            "is_correct": true,
+            "revealed_crossings_at_attempt": 1,
+            "topic": "current_affairs",
+            "headline_visible": false
+          },
+          {
+            "word": "4A",
+            "guess": "ALYSSON",
+            "is_correct": true,
+            "revealed_crossings_at_attempt": 2,
+            "topic": "sports",
+            "headline_visible": false
+          },
+          {
+            "word": "1A",
+            "guess": "CORBY",
+            "is_correct": true,
+            "revealed_crossings_at_attempt": 1,
+            "topic": "other",
+            "headline_visible": false
+          },
+          {
+            "word": "7A",
+            "guess": "SANTIAGO",
+            "is_correct": true,
+            "revealed_crossings_at_attempt": 1,
+            "topic": "current_affairs",
+            "headline_visible": false
+          }
+        ],
+        "gave_up": false,
+        "words_solved": 8,
+        "streak_at_end": 0,
+        "persona_loss": 2,
+        "premature_give_up": false
+      },
+      {
+        "persona": "current_affairs_fan",
+        "attempts": [
+          {
+            "word": "2D",
+            "guess": "BRONCES",
+            "is_correct": true,
+            "revealed_crossings_at_attempt": 0,
+            "topic": "current_affairs",
+            "headline_visible": false
+          },
+          {
+            "word": "7A",
+            "guess": "SANTIAGO",
+            "is_correct": true,
+            "revealed_crossings_at_attempt": 0,
+            "topic": "current_affairs",
+            "headline_visible": false
+          },
+          {
+            "word": "1A",
+            "guess": "CORBY",
+            "is_correct": true,
+            "revealed_crossings_at_attempt": 1,
+            "topic": "other",
+            "headline_visible": false
+          },
+          {
+            "word": "6A",
+            "guess": "",
+            "is_correct": false,
+            "revealed_crossings_at_attempt": 1,
+            "topic": "other",
+            "headline_visible": false
+          },
+          {
+            "word": "4A",
+            "guess": "ALYSSON",
+            "is_correct": true,
+            "revealed_crossings_at_attempt": 1,
+            "topic": "sports",
+            "headline_visible": false
+          },
+          {
+            "word": "4D",
+            "guess": "AARDMAN",
+            "is_correct": true,
+            "revealed_crossings_at_attempt": 2,
+            "topic": "entertainment",
+            "headline_visible": true
+          },
+          {
+            "word": "5A",
+            "guess": "",
+            "is_correct": false,
+            "revealed_crossings_at_attempt": 1,
+            "topic": "entertainment",
+            "headline_visible": false
+          },
+          {
+            "word": "3D",
+            "guess": "VALLI",
+            "is_correct": true,
+            "revealed_crossings_at_attempt": 0,
+            "topic": "entertainment",
+            "headline_visible": true
+          }
+        ],
+        "gave_up": false,
+        "words_solved": 6,
+        "streak_at_end": 0,
+        "persona_loss": 0,
+        "premature_give_up": false
+      }
+    ],
+    "total_loss": 3,
+    "personas_in_band": 1,
+    "worst_persona_loss": 2,
+    "craft_metrics": {
+      "avg_clue_words": 9.5,
+      "min_clue_words": 8,
+      "max_clue_words": 11,
+      "crossings_count": 8,
+      "topic_counts": {
+        "other": 2,
+        "current_affairs": 2,
+        "entertainment": 3,
+        "sports": 1
+      },
+      "unique_sources": 7,
+      "headline_visible_count": 2,
+      "answer_length_avg": 6.38,
+      "news_specificity_avg": 0.856,
+      "generic_clue_warnings": [],
+      "generic_answer_warnings": []
+    },
+    "strategy_update": {
+      "evidence_summary": "In v4, current_affairs_fan hit the target band with 6 solves (loss 0), but entertainment_fan (8 solves, loss 2) and sports_fan (7 solves, loss 1) found the puzzle too easy. Overall loss rose from 2 to 3. All personas attempted all 8 words, with high solve rates across both headline-visible (6/6) and hidden (15/18) clues. To push entertainment_fan and sports_fan down into the 5-6 range without over-penalizing current_affairs_fan, clue difficulty needs a moderate increase while slightly dampening headline visibility and familiarity bias.",
+      "failure_patterns": [
+        "Puzzle overall was too easy for entertainment_fan (8/8) and sports_fan (7/8).",
+        "Headline-visible clues were solved 100% of the time (6/6).",
+        "Hidden-headline clues were solved at a very high rate (15/18)."
+      ],
+      "proposed_changes": [
+        {
+          "field": "clue_difficulty_target",
+          "before": 0.608,
+          "after": 0.655,
+          "rationale": "Damped bidirectional update from raw delta +0.080 (loss=3)"
+        },
+        {
+          "field": "headline_solvable_ratio",
+          "before": 0.412,
+          "after": 0.385,
+          "rationale": "Damped bidirectional update from raw delta -0.050"
+        },
+        {
+          "field": "familiarity_bias",
+          "before": 0.57,
+          "after": 0.536,
+          "rationale": "Damped bidirectional update from raw delta -0.050"
+        },
+        {
+          "field": "topic_quotas",
+          "before": {
+            "sports": 1,
+            "entertainment": 2,
+            "current_affairs": 3,
+            "other": 2
+          },
+          "after": {
+            "sports": 2,
+            "entertainment": 1,
+            "current_affairs": 3,
+            "other": 2
+          },
+          "rationale": "Zero-sum rebalance toward under/over-solving topics"
+        },
+        {
+          "field": "persona_difficulty_bias",
+          "before": {
+            "sports_fan": 0.068,
+            "entertainment_fan": 0.093,
+            "current_affairs_fan": 0.173
+          },
+          "after": {
+            "sports_fan": 0.108,
+            "entertainment_fan": 0.173,
+            "current_affairs_fan": 0.147
+          },
+          "rationale": "Online damped adjustment toward [5, 6] target per persona"
+        },
+        {
+          "field": "clue_style_rules",
+          "before": [
+            "Prioritize concrete news-specific entities, people, teams, films, policies, and events \u2014 never generic abstract filler nouns.",
+            "Keep every clue concise (5 to 14 words) and anchored directly to a specific fact from that day's article.",
+            "Never include the answer or any substring of the answer inside the clue (even across word boundaries).",
+            "Omit specific first names or explicit identity anchors in the clue text to prevent trivial direct matching."
+          ],
+          "after": [
+            "Prioritize concrete news-specific entities, people, teams, films, policies, and events \u2014 never generic abstract filler nouns.",
+            "Keep every clue concise (5 to 14 words) and anchored directly to a specific fact from that day's article.",
+            "Never include the answer or any substring of the answer inside the clue (even across word boundaries).",
+            "Incorporate wordplay, subtle double meanings, or indirect associations rather than direct definition synonyms."
+          ],
+          "rationale": "Updated concise clue guidelines from play evidence"
+        },
+        {
+          "field": "avoid_patterns",
+          "before": [
+            "Avoid giving direct full-name or highly unique identifier giveaways in the clue when an indirect factual description can be used.",
+            "Avoid naming primary figures directly in clues when an indirect role or situational description suffices.",
+            "Avoid obscure biographical anecdotes without well-known cultural or headline anchors."
+          ],
+          "after": [
+            "Avoid giving direct full-name or highly unique identifier giveaways in the clue when an indirect factual description can be used.",
+            "Avoid naming primary figures directly in clues when an indirect role or situational description suffices.",
+            "Avoid obscure biographical anecdotes without well-known cultural or headline anchors.",
+            "Avoid pairing highly recognizable brand or pop-culture names directly with their iconic product descriptions in entertainment clues."
+          ],
+          "rationale": "Recorded failure pattern to avoid"
+        }
+      ],
+      "applied_changes": [
+        {
+          "field": "clue_difficulty_target",
+          "before": 0.608,
+          "after": 0.655,
+          "rationale": "Damped bidirectional update from raw delta +0.080 (loss=3)"
+        },
+        {
+          "field": "headline_solvable_ratio",
+          "before": 0.412,
+          "after": 0.385,
+          "rationale": "Damped bidirectional update from raw delta -0.050"
+        },
+        {
+          "field": "familiarity_bias",
+          "before": 0.57,
+          "after": 0.536,
+          "rationale": "Damped bidirectional update from raw delta -0.050"
+        },
+        {
+          "field": "topic_quotas",
+          "before": {
+            "sports": 1,
+            "entertainment": 2,
+            "current_affairs": 3,
+            "other": 2
+          },
+          "after": {
+            "sports": 2,
+            "entertainment": 1,
+            "current_affairs": 3,
+            "other": 2
+          },
+          "rationale": "Zero-sum rebalance toward under/over-solving topics"
+        },
+        {
+          "field": "persona_difficulty_bias",
+          "before": {
+            "sports_fan": 0.068,
+            "entertainment_fan": 0.093,
+            "current_affairs_fan": 0.173
+          },
+          "after": {
+            "sports_fan": 0.108,
+            "entertainment_fan": 0.173,
+            "current_affairs_fan": 0.147
+          },
+          "rationale": "Online damped adjustment toward [5, 6] target per persona"
+        },
+        {
+          "field": "clue_style_rules",
+          "before": [
+            "Prioritize concrete news-specific entities, people, teams, films, policies, and events \u2014 never generic abstract filler nouns.",
+            "Keep every clue concise (5 to 14 words) and anchored directly to a specific fact from that day's article.",
+            "Never include the answer or any substring of the answer inside the clue (even across word boundaries).",
+            "Omit specific first names or explicit identity anchors in the clue text to prevent trivial direct matching."
+          ],
+          "after": [
+            "Prioritize concrete news-specific entities, people, teams, films, policies, and events \u2014 never generic abstract filler nouns.",
+            "Keep every clue concise (5 to 14 words) and anchored directly to a specific fact from that day's article.",
+            "Never include the answer or any substring of the answer inside the clue (even across word boundaries).",
+            "Incorporate wordplay, subtle double meanings, or indirect associations rather than direct definition synonyms."
+          ],
+          "rationale": "Updated concise clue guidelines from play evidence"
+        },
+        {
+          "field": "avoid_patterns",
+          "before": [
+            "Avoid giving direct full-name or highly unique identifier giveaways in the clue when an indirect factual description can be used.",
+            "Avoid naming primary figures directly in clues when an indirect role or situational description suffices.",
+            "Avoid obscure biographical anecdotes without well-known cultural or headline anchors."
+          ],
+          "after": [
+            "Avoid giving direct full-name or highly unique identifier giveaways in the clue when an indirect factual description can be used.",
+            "Avoid naming primary figures directly in clues when an indirect role or situational description suffices.",
+            "Avoid obscure biographical anecdotes without well-known cultural or headline anchors.",
+            "Avoid pairing highly recognizable brand or pop-culture names directly with their iconic product descriptions in entertainment clues."
+          ],
+          "rationale": "Recorded failure pattern to avoid"
+        }
+      ],
+      "expected_effect": "Increasing clue difficulty target and reducing familiarity and headline ratios will increase clue resistance for entertainment_fan and sports_fan, pulling their solve counts from 8 and 7 down into the optimal 5-6 range.",
+      "uncertainty_note": "Slight risk that increasing difficulty might push current_affairs_fan from 6 solves down to 4; monitoring current_affairs_fan performance in the next iteration will be key.",
+      "accepted": true,
+      "rejection_reason": null
+    },
+    "llm_usage": {
+      "calls": 27,
+      "input_tokens": 129919,
+      "output_tokens": 4953,
+      "est_cost_usd": 0.0,
+      "latency_s": 71.4951,
+      "retries": 0
+    },
+    "duration_s": 72.551,
+    "player_prompt_sha256": "661c4e0ebbf54fb9efc03c7ae841d1d5bd688d0b7e4ca791020f2a99533c2df9",
+    "errors_or_notes": []
+  }
+]

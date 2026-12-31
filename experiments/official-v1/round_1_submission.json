@@ -1,0 +1,248 @@
+{
+  "puzzle_id": "train-1",
+  "news_date": "2026-12-23",
+  "grid": [
+    "##BURNHAM",
+    "##A#####A",
+    "##R#H#C#R",
+    "#IRAOLA#E",
+    "##Y#L#R#S",
+    "####R#M#C",
+    "AMBROSE#A",
+    "####Y#L##",
+    "HEROD####"
+  ],
+  "words": [
+    {
+      "id": "1A",
+      "direction": "across",
+      "row": 1,
+      "col": 3,
+      "answer": "BURNHAM",
+      "clue": "Politician Andy who proposed replacing the House of Lords with an elected senate",
+      "topic": "current_affairs",
+      "source": {
+        "title": "More than 80 peers attended fewer than 10% of Lords sittings this year and eight none at all",
+        "url": "https://www.theguardian.com/politics/2026/dec/23/house-of-lords-peers-sittings-attendance-burnham-elected-senate",
+        "published_date": "2026-12-23"
+      }
+    },
+    {
+      "id": "1D",
+      "direction": "down",
+      "row": 1,
+      "col": 3,
+      "answer": "BARRY",
+      "clue": "Irish darts player Keane defeated by Michael van Gerwen",
+      "topic": "sports",
+      "source": {
+        "title": "Michael van Gerwen marches on but more seeds are sent home before Christmas",
+        "url": "https://www.theguardian.com/sport/2026/dec/23/pdc-world-championships-van-gerwen-barry-nijman-searle-woodhouse-heta",
+        "published_date": "2026-12-23"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 1,
+      "col": 9,
+      "answer": "MARESCA",
+      "clue": "Manager Enzo who insisted he has no regrets selling James Trafford",
+      "topic": "sports",
+      "source": {
+        "title": "Maresca has no regrets over Trafford sale despite Donnarumma’s ‘mistakes’",
+        "url": "https://www.theguardian.com/football/2026/dec/23/enzo-maresca-manchester-city-james-trafford-leeds-gianluigi-donnarumma",
+        "published_date": "2026-12-23"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 3,
+      "col": 5,
+      "answer": "HOLROYD",
+      "clue": "Acclaimed biographer Michael who died at age 91",
+      "topic": "other",
+      "source": {
+        "title": "Sir Michael Holroyd obituary",
+        "url": "https://www.theguardian.com/books/2026/dec/23/sir-michael-holroyd-obituary",
+        "published_date": "2026-12-23"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 3,
+      "col": 7,
+      "answer": "CARMEL",
+      "clue": "California town where Clint Eastwood served as mayor",
+      "topic": "entertainment",
+      "source": {
+        "title": "Most people thought Clint Eastwood was a Republican. The truth was complicated",
+        "url": "https://www.theguardian.com/global/2026/dec/23/clint-eastwood-politics",
+        "published_date": "2026-12-23"
+      }
+    },
+    {
+      "id": "5A",
+      "direction": "across",
+      "row": 4,
+      "col": 2,
+      "answer": "IRAOLA",
+      "clue": "Bournemouth manager Andoni who dismissed concerns about Rio Ngumoha",
+      "topic": "sports",
+      "source": {
+        "title": "Premier League news: Iraola dismisses Ngumoha Bayern links; Arteta wary of rushing Saka",
+        "url": "https://www.theguardian.com/football/2026/dec/23/premier-league-news-mikel-arteta-arsenal-bukayo-saka-injury-return-date-sunderland-liverpool",
+        "published_date": "2026-12-23"
+      }
+    },
+    {
+      "id": "6A",
+      "direction": "across",
+      "row": 7,
+      "col": 1,
+      "answer": "AMBROSE",
+      "clue": "Journalist Tom who hosted the recent live blog",
+      "topic": "entertainment",
+      "source": {
+        "title": "Clint Eastwood: tributes and reaction after iconic Hollywood star’s death aged 96 – as it happened",
+        "url": "https://www.theguardian.com/film/live/2026/dec/23/clint-eastwood-death-reaction-cause-tributes-movies-live-updates",
+        "published_date": "2026-12-23"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 9,
+      "col": 1,
+      "answer": "HEROD",
+      "clue": "Biblical king who ordered the death of young boys in Saint Matthew's account",
+      "topic": "other",
+      "source": {
+        "title": "Nativity merits five stars for significance",
+        "url": "https://www.theguardian.com/lifeandstyle/2026/dec/23/nativity-merits-five-stars-for-significance",
+        "published_date": "2026-12-23"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "1D",
+          "guess": "BARRY"
+        },
+        {
+          "word": "5A",
+          "guess": "IRAOLA"
+        },
+        {
+          "word": "2D",
+          "guess": "MARESCA"
+        },
+        {
+          "word": "1A",
+          "guess": "BURNHAM"
+        },
+        {
+          "word": "4D",
+          "guess": "CARMEL"
+        },
+        {
+          "word": "3D",
+          "guess": "HOLROYD"
+        },
+        {
+          "word": "6A",
+          "guess": "LUSHERO"
+        },
+        {
+          "word": "7A",
+          "guess": "HEROD"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 7
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "4D",
+          "guess": "CARMEL"
+        },
+        {
+          "word": "6A",
+          "guess": "AMBROSE"
+        },
+        {
+          "word": "5A",
+          "guess": "IRAOLA"
+        },
+        {
+          "word": "3D",
+          "guess": "HOLROYD"
+        },
+        {
+          "word": "1D",
+          "guess": "BARRY"
+        },
+        {
+          "word": "7A",
+          "guess": "HEROD"
+        },
+        {
+          "word": "1A",
+          "guess": "BURNHAM"
+        },
+        {
+          "word": "2D",
+          "guess": "MARESCA"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 8
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "1A",
+          "guess": "BURNHAM"
+        },
+        {
+          "word": "1D",
+          "guess": "BARRY"
+        },
+        {
+          "word": "5A",
+          "guess": "IRAOLA"
+        },
+        {
+          "word": "4D",
+          "guess": "CARMEL"
+        },
+        {
+          "word": "2D",
+          "guess": "MARESCA"
+        },
+        {
+          "word": "3D",
+          "guess": "HOLROYD"
+        },
+        {
+          "word": "6A",
+          "guess": "SPARROW"
+        },
+        {
+          "word": "7A",
+          "guess": "HEROD"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 7
+    }
+  ]
+}

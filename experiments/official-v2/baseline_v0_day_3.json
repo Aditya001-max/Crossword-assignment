@@ -1,0 +1,248 @@
+{
+  "puzzle_id": "baseline-3",
+  "news_date": "2026-12-16",
+  "grid": [
+    "HENSON###",
+    "O##T###F#",
+    "M#TAMIFLU",
+    "E##N###E#",
+    "B####W#M#",
+    "A####I#I#",
+    "S#TEFLON#",
+    "E####K#G#",
+    "#RUSSO###"
+  ],
+  "words": [
+    {
+      "id": "1A",
+      "direction": "across",
+      "row": 1,
+      "col": 1,
+      "answer": "HENSON",
+      "clue": "Actress Taraji P. who stars in an uplifting Netflix baking film",
+      "topic": "entertainment",
+      "source": {
+        "title": "Give Me Some Sugah review – Taraji P Henson is irresistible in uplifting Netflix baking tale",
+        "url": "https://www.theguardian.com/culture/2026/dec/16/give-me-some-sugah-netflix-movie-review",
+        "published_date": "2026-12-16"
+      }
+    },
+    {
+      "id": "1D",
+      "direction": "down",
+      "row": 1,
+      "col": 1,
+      "answer": "HOMEBASE",
+      "clue": "Home improvement retailer hit alongside Wilko by a cybersecurity breach",
+      "topic": "current_affairs",
+      "source": {
+        "title": "The Range, Homebase and Wilko hit by cybersecurity incident",
+        "url": "https://www.theguardian.com/business/2026/dec/16/the-range-homebase-and-wilko-hit-by-cybersecurity-incident",
+        "published_date": "2026-12-16"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 1,
+      "col": 4,
+      "answer": "STAN",
+      "clue": "Sebastian who is set to star in a Volodymyr Zelenskyy biopic",
+      "topic": "entertainment",
+      "source": {
+        "title": "Sebastian Stan to star in Volodymyr Zelenskyy biopic",
+        "url": "https://www.theguardian.com/film/2026/dec/16/sebastian-stan-volodymyr-zelenskyy-biopic",
+        "published_date": "2026-12-16"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 2,
+      "col": 8,
+      "answer": "FLEMING",
+      "clue": "Former Black Caps captain taking charge of England's red-ball squad",
+      "topic": "sports",
+      "source": {
+        "title": "Peak South Africa pose daunting test for Fleming’s red-ball coaching bow with England",
+        "url": "https://www.theguardian.com/sport/2026/dec/16/peak-south-africa-stephen-fleming-england-first-test",
+        "published_date": "2026-12-16"
+      }
+    },
+    {
+      "id": "4A",
+      "direction": "across",
+      "row": 3,
+      "col": 3,
+      "answer": "TAMIFLU",
+      "clue": "Common influenza antiviral drug known generically as oseltamivir",
+      "topic": "other",
+      "source": {
+        "title": "Popular anti-flu drug does not improve survival of critically ill patients, study finds",
+        "url": "https://www.theguardian.com/science/2026/dec/16/tamiflu-influenza-flu-critically-ill-patients-study",
+        "published_date": "2026-12-16"
+      }
+    },
+    {
+      "id": "5D",
+      "direction": "down",
+      "row": 5,
+      "col": 6,
+      "answer": "WILKO",
+      "clue": "Retail brand hit alongside The Range by a recent cybersecurity incident",
+      "topic": "current_affairs",
+      "source": {
+        "title": "The Range, Homebase and Wilko hit by cybersecurity incident",
+        "url": "https://www.theguardian.com/business/2026/dec/16/the-range-homebase-and-wilko-hit-by-cybersecurity-incident",
+        "published_date": "2026-12-16"
+      }
+    },
+    {
+      "id": "6A",
+      "direction": "across",
+      "row": 7,
+      "col": 3,
+      "answer": "TEFLON",
+      "clue": "Non-stick grill coating being ditched by Chipotle following customer backlash",
+      "topic": "other",
+      "source": {
+        "title": "Chipotle to ditch Teflon grill surfaces after social media backlash",
+        "url": "https://www.theguardian.com/us-news/2026/dec/16/chipotle-teflon-grills-pfas-forever-chemicals",
+        "published_date": "2026-12-16"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 9,
+      "col": 2,
+      "answer": "RUSSO",
+      "clue": "Arsenal striker Alessia who scored key goals while playing in Italy",
+      "topic": "sports",
+      "source": {
+        "title": "Chelsea seal top-four spot, City and Arsenal in playoffs, Bayern stun Barça: WCL league phase finale – as it happened",
+        "url": "https://www.theguardian.com/football/live/2026/dec/16/inter-v-arsenal-leuven-v-chelsea-and-more-womens-champions-league-live",
+        "published_date": "2026-12-16"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "7A",
+          "guess": "RUSSO"
+        },
+        {
+          "word": "3D",
+          "guess": "FLEMING"
+        },
+        {
+          "word": "5D",
+          "guess": "WILKO"
+        },
+        {
+          "word": "6A",
+          "guess": "TEFLON"
+        },
+        {
+          "word": "4A",
+          "guess": "TAMIFLU"
+        },
+        {
+          "word": "2D",
+          "guess": "STAN"
+        },
+        {
+          "word": "1A",
+          "guess": "HENSON"
+        },
+        {
+          "word": "1D",
+          "guess": "HOMEBASE"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 8
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "2D",
+          "guess": "STAN"
+        },
+        {
+          "word": "1A",
+          "guess": "HENSON"
+        },
+        {
+          "word": "4A",
+          "guess": "TAMIFLU"
+        },
+        {
+          "word": "3D",
+          "guess": "FLEMING"
+        },
+        {
+          "word": "6A",
+          "guess": "TEFLON"
+        },
+        {
+          "word": "5D",
+          "guess": "WILKO"
+        },
+        {
+          "word": "7A",
+          "guess": "RUSSO"
+        },
+        {
+          "word": "1D",
+          "guess": "HOMEBASE"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 8
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "5D",
+          "guess": "WILKO"
+        },
+        {
+          "word": "1D",
+          "guess": "HOMEBASE"
+        },
+        {
+          "word": "7A",
+          "guess": "RUSSO"
+        },
+        {
+          "word": "1A",
+          "guess": "HENSON"
+        },
+        {
+          "word": "2D",
+          "guess": "STAN"
+        },
+        {
+          "word": "6A",
+          "guess": "TEFLON"
+        },
+        {
+          "word": "3D",
+          "guess": "FLEMING"
+        },
+        {
+          "word": "4A",
+          "guess": "TAMIFLU"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 8
+    }
+  ]
+}

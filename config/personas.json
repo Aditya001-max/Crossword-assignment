@@ -1,0 +1,23 @@
+[
+  {
+    "persona_id": "sports_fan",
+    "display_name": "Sports fan",
+    "full_article_topics": ["sports"],
+    "miss_limit": 3,
+    "description": "Reads full articles on cricket, football, and other sports; reads headlines only for everything else. Gives up after 3 consecutive misses."
+  },
+  {
+    "persona_id": "entertainment_fan",
+    "display_name": "Entertainment fan",
+    "full_article_topics": ["entertainment"],
+    "miss_limit": 4,
+    "description": "Reads full articles on films, music, and celebrities; reads headlines only for everything else. Gives up after 4 consecutive misses."
+  },
+  {
+    "persona_id": "current_affairs_fan",
+    "display_name": "Current affairs fan",
+    "full_article_topics": ["current_affairs"],
+    "miss_limit": 6,
+    "description": "Reads full articles on politics, business, and technology; reads headlines only for everything else. Gives up after 6 consecutive misses."
+  }
+]

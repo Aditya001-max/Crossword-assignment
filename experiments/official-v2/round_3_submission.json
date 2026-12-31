@@ -1,0 +1,248 @@
+{
+  "puzzle_id": "train-3",
+  "news_date": "2026-12-19",
+  "grid": [
+    "######S#C",
+    "##ERIVO#H",
+    "B#####P#A",
+    "A#BURNHAM",
+    "I##D##O#B",
+    "LUTON#S#E",
+    "E##G####R",
+    "Y##I####S",
+    "S#ZERBI##"
+  ],
+  "words": [
+    {
+      "id": "1D",
+      "direction": "down",
+      "row": 1,
+      "col": 7,
+      "answer": "SOPHOS",
+      "clue": "Cybersecurity firm employing ethical hacker Nate Drier to test AI defenses",
+      "topic": "current_affairs",
+      "source": {
+        "title": "‘Everyone is a target now’: AI-enabled hacks leave cybersecurity firms ‘maxed out’",
+        "url": "https://www.theguardian.com/technology/2026/dec/19/ai-enabled-hacks-cybersecurity-firms-maxed-out",
+        "published_date": "2026-12-19"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 1,
+      "col": 9,
+      "answer": "CHAMBERS",
+      "clue": "Storm Model Management owner Simon who voiced concerns about AI avatars",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Modelling agencies urge fashion brands to disclose use of AI-generated models",
+        "url": "https://www.theguardian.com/technology/2026/dec/19/modelling-agencies-fears-fashion-brands-ai-generated-models",
+        "published_date": "2026-12-19"
+      }
+    },
+    {
+      "id": "3A",
+      "direction": "across",
+      "row": 2,
+      "col": 3,
+      "answer": "ERIVO",
+      "clue": "Wicked star Cynthia who hosted the British iteration of Saturday Night Live",
+      "topic": "entertainment",
+      "source": {
+        "title": "‘Oi, wizard!’ Nigerian Wicked made SNL UK’s Hammed Animashaun a superstar – and now he’s a troll",
+        "url": "https://www.theguardian.com/tv-and-radio/2026/dec/19/hammed-animashaun-interview-snl-uk",
+        "published_date": "2026-12-19"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 3,
+      "col": 1,
+      "answer": "BAILEYS",
+      "clue": "Liqueur brand featured in a viral British Christmas sketch on SNL",
+      "topic": "entertainment",
+      "source": {
+        "title": "‘Oi, wizard!’ Nigerian Wicked made SNL UK’s Hammed Animashaun a superstar – and now he’s a troll",
+        "url": "https://www.theguardian.com/tv-and-radio/2026/dec/19/hammed-animashaun-interview-snl-uk",
+        "published_date": "2026-12-19"
+      }
+    },
+    {
+      "id": "5A",
+      "direction": "across",
+      "row": 4,
+      "col": 3,
+      "answer": "BURNHAM",
+      "clue": "Greater Manchester mayor Andy who urged an end to leaks against King Charles",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Burnham demands anonymous briefings against King Charles ‘stop immediately’",
+        "url": "https://www.theguardian.com/politics/2026/dec/19/burnham-demands-anonymous-briefings-against-king-charles-stop-immediately",
+        "published_date": "2026-12-19"
+      }
+    },
+    {
+      "id": "6D",
+      "direction": "down",
+      "row": 4,
+      "col": 4,
+      "answer": "UDOGIE",
+      "clue": "Tottenham player Destiny who was central to a contentious penalty call at Anfield",
+      "topic": "sports",
+      "source": {
+        "title": "Unhappy De Zerbi says Spurs denied ‘clear penalty’ in defeat at Liverpool",
+        "url": "https://www.theguardian.com/football/2026/dec/19/unhappy-de-zerbi-says-spurs-denied-clear-penalty-in-defeat-at-liverpool",
+        "published_date": "2026-12-19"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 6,
+      "col": 1,
+      "answer": "LUTON",
+      "clue": "Bedfordshire town remembered during a 1990s holiday on an Indian beach",
+      "topic": "other",
+      "source": {
+        "title": "The Christmas I broke the rules: I was on a beautiful beach in India – but missed my family in Luton",
+        "url": "https://www.theguardian.com/lifeandstyle/2026/dec/19/the-christmas-i-broke-the-rules-i-was-on-a-beautiful-beach-in-india-but-missed-my-family-in-luton",
+        "published_date": "2026-12-19"
+      }
+    },
+    {
+      "id": "8A",
+      "direction": "across",
+      "row": 9,
+      "col": 3,
+      "answer": "ZERBI",
+      "clue": "Manager Roberto De who argued his side deserved a penalty at Anfield",
+      "topic": "sports",
+      "source": {
+        "title": "Unhappy De Zerbi says Spurs denied ‘clear penalty’ in defeat at Liverpool",
+        "url": "https://www.theguardian.com/football/2026/dec/19/unhappy-de-zerbi-says-spurs-denied-clear-penalty-in-defeat-at-liverpool",
+        "published_date": "2026-12-19"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "8A",
+          "guess": "ZERBI"
+        },
+        {
+          "word": "6D",
+          "guess": "UDOGIE"
+        },
+        {
+          "word": "7A",
+          "guess": "LUTON"
+        },
+        {
+          "word": "4D",
+          "guess": "BAILEYS"
+        },
+        {
+          "word": "5A",
+          "guess": "BURNHAM"
+        },
+        {
+          "word": "1D",
+          "guess": "BISHOP"
+        },
+        {
+          "word": "2D",
+          "guess": "CHAMBERS"
+        },
+        {
+          "word": "3A",
+          "guess": "ERIVO"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 7
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "3A",
+          "guess": "ERIVO"
+        },
+        {
+          "word": "4D",
+          "guess": "BAILEYS"
+        },
+        {
+          "word": "7A",
+          "guess": "LUTON"
+        },
+        {
+          "word": "1D",
+          "guess": ""
+        },
+        {
+          "word": "6D",
+          "guess": "UDOGIE"
+        },
+        {
+          "word": "8A",
+          "guess": "ZERBI"
+        },
+        {
+          "word": "5A",
+          "guess": "BURNHAM"
+        },
+        {
+          "word": "2D",
+          "guess": "CHAMBERS"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 7
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "1D",
+          "guess": "SOPHOS"
+        },
+        {
+          "word": "5A",
+          "guess": "BURNHAM"
+        },
+        {
+          "word": "2D",
+          "guess": "CHAMBERS"
+        },
+        {
+          "word": "3A",
+          "guess": "ERIVO"
+        },
+        {
+          "word": "6D",
+          "guess": "UDOGIE"
+        },
+        {
+          "word": "7A",
+          "guess": "LUTON"
+        },
+        {
+          "word": "8A",
+          "guess": "ZERBI"
+        },
+        {
+          "word": "4D",
+          "guess": "BAILEYS"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 8
+    }
+  ]
+}

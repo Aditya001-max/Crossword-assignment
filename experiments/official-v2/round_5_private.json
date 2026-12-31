@@ -1,0 +1,218 @@
+{
+  "puzzle_id": "train-5",
+  "news_date": "2026-12-21",
+  "grid": {
+    "rows": [
+      "####CORBY",
+      "V######R#",
+      "A#ALYSSON",
+      "L#A####N#",
+      "LURPAK#C#",
+      "I#D####E#",
+      "##MURRES#",
+      "##A######",
+      "SANTIAGO#"
+    ],
+    "crossings_count": 8,
+    "connected": true
+  },
+  "words": [
+    {
+      "id": "1A",
+      "direction": "across",
+      "row": 1,
+      "col": 5,
+      "answer": "CORBY",
+      "clue": "Northamptonshire steel town setting for a post-industrial novel",
+      "topic": "other",
+      "source": {
+        "title": "Andrew Cowan obituary",
+        "url": "https://www.theguardian.com/books/2026/dec/21/andrew-cowan-obituary",
+        "published_date": "2026-12-21"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 1,
+      "col": 8,
+      "answer": "BRONCES",
+      "clue": "Chilean copper mine forced to suspend operations after pollution complaints",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Anglo American shares fall amid Chilean copper mine pollution crisis; Imperial Brands rejects fourth takeover approach – business live",
+        "url": "https://www.theguardian.com/business/live/2026/dec/21/stock-markets-us-clampdown-chip-exports-china-nvidia-latest-news-updates",
+        "published_date": "2026-12-21"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 2,
+      "col": 1,
+      "answer": "VALLI",
+      "clue": "Four Seasons frontman famed for his soaring falsetto",
+      "topic": "entertainment",
+      "source": {
+        "title": "Frankie Valli obituary",
+        "url": "https://www.theguardian.com/music/2026/dec/21/frankie-valli-obituary",
+        "published_date": "2026-12-21"
+      }
+    },
+    {
+      "id": "4A",
+      "direction": "across",
+      "row": 3,
+      "col": 3,
+      "answer": "ALYSSON",
+      "clue": "Forward whose decisive brace lifted a ten-man side to victory",
+      "topic": "sports",
+      "source": {
+        "title": "‘A soft situation’: Alonso unhappy with Chelsea defending after loss to 10-man Aston Villa",
+        "url": "https://www.theguardian.com/football/2026/dec/21/chelsea-aston-villa-xabi-alonso-unai-emery-reaction",
+        "published_date": "2026-12-21"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 3,
+      "col": 3,
+      "answer": "AARDMAN",
+      "clue": "British animation studio famed for classic stop-motion characters and commercials",
+      "topic": "entertainment",
+      "source": {
+        "title": "Cracking Job Gromit: Aardman at 50 review – this magical journey into stop-motion will make you weep",
+        "url": "https://www.theguardian.com/tv-and-radio/2026/dec/21/cracking-job-gromit-aardman-at-50-review-bbc-documentary",
+        "published_date": "2026-12-21"
+      }
+    },
+    {
+      "id": "5A",
+      "direction": "across",
+      "row": 5,
+      "col": 1,
+      "answer": "LURPAK",
+      "clue": "Popular butter brand associated with classic stop-motion TV commercials",
+      "topic": "entertainment",
+      "source": {
+        "title": "Cracking Job Gromit: Aardman at 50 review – this magical journey into stop-motion will make you weep",
+        "url": "https://www.theguardian.com/tv-and-radio/2026/dec/21/cracking-job-gromit-aardman-at-50-review-bbc-documentary",
+        "published_date": "2026-12-21"
+      }
+    },
+    {
+      "id": "6A",
+      "direction": "across",
+      "row": 7,
+      "col": 3,
+      "answer": "MURRES",
+      "clue": "Common seabirds rescued by wildlife teams following a coastal oil leak",
+      "topic": "other",
+      "source": {
+        "title": "Oil dislodged from 1953 shipwreck prompts big rescue effort of seabirds",
+        "url": "https://www.theguardian.com/environment/2026/dec/21/storms-northern-california-shipwreck-oil-seabirds",
+        "published_date": "2026-12-21"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 9,
+      "col": 1,
+      "answer": "SANTIAGO",
+      "clue": "South American capital city through which the Mapocho River flows",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Anglo American mine’s toxic spill into Chilean river creates environmental crisis",
+        "url": "https://www.theguardian.com/world/2026/dec/21/anglo-american-copper-mine-mapocho-river-chile",
+        "published_date": "2026-12-21"
+      }
+    }
+  ],
+  "evidences": [
+    {
+      "article_id": "art-025",
+      "title": "Andrew Cowan obituary",
+      "url": "https://www.theguardian.com/books/2026/dec/21/andrew-cowan-obituary",
+      "published_date": "2026-12-21",
+      "evidence_quote": "The novel drew on the post-industrial Corby of Andrew’s youth, the steel town in Northamptonshire",
+      "headline_contains_answer": false
+    },
+    {
+      "article_id": "art-024",
+      "title": "Anglo American shares fall amid Chilean copper mine pollution crisis; Imperial Brands rejects fourth takeover approach – business live",
+      "url": "https://www.theguardian.com/business/live/2026/dec/21/stock-markets-us-clampdown-chip-exports-china-nvidia-latest-news-updates",
+      "published_date": "2026-12-21",
+      "evidence_quote": "forced to suspend operations at its Los Bronces mine",
+      "headline_contains_answer": false
+    },
+    {
+      "article_id": "art-011",
+      "title": "Frankie Valli obituary",
+      "url": "https://www.theguardian.com/music/2026/dec/21/frankie-valli-obituary",
+      "published_date": "2026-12-21",
+      "evidence_quote": "frontman of the Four Seasons, who has died aged 92.",
+      "headline_contains_answer": true
+    },
+    {
+      "article_id": "art-001",
+      "title": "‘A soft situation’: Alonso unhappy with Chelsea defending after loss to 10-man Aston Villa",
+      "url": "https://www.theguardian.com/football/2026/dec/21/chelsea-aston-villa-xabi-alonso-unai-emery-reaction",
+      "published_date": "2026-12-21",
+      "evidence_quote": "A ruthless double from Alysson lifted 10-man Villa into seventh place",
+      "headline_contains_answer": false
+    },
+    {
+      "article_id": "art-009",
+      "title": "Cracking Job Gromit: Aardman at 50 review – this magical journey into stop-motion will make you weep",
+      "url": "https://www.theguardian.com/tv-and-radio/2026/dec/21/cracking-job-gromit-aardman-at-50-review-bbc-documentary",
+      "published_date": "2026-12-21",
+      "evidence_quote": "Cracking Job Gromit: Aardman at 50 celebrates half a century of peerless stop-motion animated creations",
+      "headline_contains_answer": true
+    },
+    {
+      "article_id": "art-009",
+      "title": "Cracking Job Gromit: Aardman at 50 review – this magical journey into stop-motion will make you weep",
+      "url": "https://www.theguardian.com/tv-and-radio/2026/dec/21/cracking-job-gromit-aardman-at-50-review-bbc-documentary",
+      "published_date": "2026-12-21",
+      "evidence_quote": "Aardman was also behind a lot of adverts – remember the Lurpak man?",
+      "headline_contains_answer": false
+    },
+    {
+      "article_id": "art-028",
+      "title": "Oil dislodged from 1953 shipwreck prompts big rescue effort of seabirds",
+      "url": "https://www.theguardian.com/environment/2026/dec/21/storms-northern-california-shipwreck-oil-seabirds",
+      "published_date": "2026-12-21",
+      "evidence_quote": "Most of them have been common murres and western grebes",
+      "headline_contains_answer": false
+    },
+    {
+      "article_id": "art-023",
+      "title": "Anglo American mine’s toxic spill into Chilean river creates environmental crisis",
+      "url": "https://www.theguardian.com/world/2026/dec/21/anglo-american-copper-mine-mapocho-river-chile",
+      "published_date": "2026-12-21",
+      "evidence_quote": "Mapocho River, which flows through the country’s capital, Santiago.",
+      "headline_contains_answer": false
+    }
+  ],
+  "creator_version": 4,
+  "craft_metrics": {
+    "avg_clue_words": 9.5,
+    "min_clue_words": 8,
+    "max_clue_words": 11,
+    "crossings_count": 8,
+    "topic_counts": {
+      "other": 2,
+      "current_affairs": 2,
+      "entertainment": 3,
+      "sports": 1
+    },
+    "unique_sources": 7,
+    "headline_visible_count": 2,
+    "answer_length_avg": 6.38,
+    "news_specificity_avg": 0.856,
+    "generic_clue_warnings": [],
+    "generic_answer_warnings": []
+  }
+}
