@@ -46,6 +46,8 @@
   let calViewMonth = 0; // 0-indexed
   let dailyNewsDates = [];
   let dailyGenPoll = null;
+  let dailyGenInFlight = false;
+  let isVercelRuntime = false;
   let page = "overview";
   let pIndex = 0;
   let personaIndex = 0;
@@ -918,7 +920,8 @@
       $("#liveStatusPill").textContent = st.status.toUpperCase();
       $("#liveStatusPill").className = `pill ${st.status === "completed" ? "good" : (st.status === "error" ? "bad" : (st.status === "paused" ? "warn" : ""))}`;
       $("#sideMode").textContent = active ? "Live running…" : "Real Guardian data";
-      $("#liveStartBtn").disabled = active;
+      $("#liveStartBtn").disabled = active || isVercelRuntime;
+      $("#livePreset5Btn").disabled = active || isVercelRuntime;
       $("#livePauseBtn").disabled = st.status !== "running";
       $("#liveResumeBtn").disabled = st.status !== "paused";
       $("#liveStopBtn").disabled = !["running", "paused"].includes(st.status);
@@ -1115,8 +1118,10 @@
     } else if (rec && statusOverride?.error) {
       const sc = rec.submission.plays.map((p) => `${p.words_solved}/8`).join(" · ");
       $("#dailyKicker").textContent = `Could not generate ${statusOverride.date || activeD} — latest ready is ${rec.date}`;
-      $("#dailyHeadline").textContent = `Real news/API check failed (no fake puzzle used)`;
-      $("#dailySub").textContent = `${statusOverride.error.slice(0, 180)}`;
+      $("#dailyHeadline").textContent = statusOverride.error.includes("missing required persona topics")
+        ? `Not enough news published yet for ${statusOverride.date || activeD}`
+        : `Real news/API check failed (no fake puzzle used)`;
+      $("#dailySub").textContent = statusOverride.error;
       $("#modeBadge").textContent = `Daily · ${rec.date}`;
       $("#dailyPlayBtn").textContent = `Play ${rec.date} →`;
       $("#dailyPlayBtn").disabled = false;
@@ -1142,13 +1147,19 @@
       $("#dailyGenBtn").onclick = () => triggerDailyGenerate(utc);
     } else {
       $("#dailyKicker").textContent = statusOverride?.error ? `Could not build ${statusOverride.date || activeD}` : `Not generated yet · ${activeD}`;
-      $("#dailyHeadline").textContent = statusOverride?.error ? statusOverride.error.slice(0, 90) : "Generate a live Guardian crossword";
-      $("#dailySub").textContent = todayInfo?.has_keys ? "Uses frozen Creator V5 — cached so future visitors pay $0." : "Add GUARDIAN_API_KEY and GEMINI_API_KEY in .env to enable live generation.";
+      $("#dailyHeadline").textContent = statusOverride?.error
+        ? (statusOverride.error.includes("missing required persona topics")
+          ? `Not enough news published yet for ${statusOverride.date || activeD}`
+          : `Could not generate ${statusOverride.date || activeD}`)
+        : "Generate a live Guardian crossword";
+      $("#dailySub").textContent = statusOverride?.error
+        ? statusOverride.error
+        : (todayInfo?.has_keys ? "Uses frozen Creator V5 — cached so future visitors pay $0." : "Add GUARDIAN_API_KEY and GEMINI_API_KEY in .env to enable live generation.");
       $("#dailyPlayBtn").disabled = true;
       $("#dailyWatchBtn").disabled = true;
       $("#dailyGenBtn").style.display = todayInfo?.has_keys ? "inline-flex" : "none";
-      $("#dailyGenBtn").textContent = "Generate now";
-      $("#dailyGenBtn").onclick = () => triggerDailyGenerate(activeD);
+      $("#dailyGenBtn").textContent = statusOverride?.error ? `Retry ${statusOverride.date || activeD}` : "Generate now";
+      $("#dailyGenBtn").onclick = () => triggerDailyGenerate(statusOverride?.date || activeD);
     }
   }
 
@@ -1196,6 +1207,8 @@
     const target = dateStr || todayUtc;
     if (!target) return;
     if (todayUtc && target > todayUtc) { notify("Future dates are disabled."); return; }
+    if (dailyGenInFlight) return;
+    dailyGenInFlight = true;
     clearInterval(dailyGenPoll);
     renderDailyBanner({ utc_date: todayUtc, has_keys: true }, { generating: true, date: target, events: [] });
     dailyGenPoll = setInterval(async () => {
@@ -1222,6 +1235,8 @@
       const latest = dailyArchive[0]?.date || null;
       renderDailyBanner({ utc_date: todayUtc, available: false, latest_daily_date: latest, has_keys: true }, { error: e.message, date: target });
       notify(e.message);
+    } finally {
+      dailyGenInFlight = false;
     }
   }
 
@@ -1256,8 +1271,12 @@
       }
       renderDailyBanner({ ...info, daily: dailyRecordsByDate[initialDate] || info.daily, available: Boolean(dailyRecordsByDate[info.utc_date]) });
 
-      // Automatically generate if today isn't cached yet & no daily cache exists yet
-      if (!info.available && info.has_keys && !dailyArchive.length && info.generation?.status === "idle") {
+      // Automatically check once per browser session when no daily cache exists yet (prevents duplicate 422 spam on reload!)
+      const autoKey = `cw_auto_tried_${info.utc_date}`;
+      let alreadyTried = false;
+      try { alreadyTried = sessionStorage.getItem(autoKey) === "1"; } catch { alreadyTried = false; }
+      if (!info.available && info.has_keys && !dailyArchive.length && info.generation?.status === "idle" && !alreadyTried && !dailyGenInFlight) {
+        try { sessionStorage.setItem(autoKey, "1"); } catch { /* ignore */ }
         triggerDailyGenerate(info.utc_date);
       }
     } catch { /* ignore */ }
@@ -1362,6 +1381,15 @@
     $("#liveStopBtn").onclick = () => livePost("/api/live/stop", {}, "Stopping cleanly…");
 
     await refreshRuns();
+    try {
+      const h = await api("/api/health");
+      isVercelRuntime = h.runtime === "vercel_serverless";
+      if (isVercelRuntime) {
+        if ($("#liveServerlessNotice")) $("#liveServerlessNotice").style.display = "block";
+        $("#liveStartBtn").disabled = true;
+        $("#livePreset5Btn").disabled = true;
+      }
+    } catch { /* non-fatal */ }
     renderLiveDateChips();
     const pref = runs.find((r) => r.run_id === "official-v2") || runs[0];
     if (pref) {

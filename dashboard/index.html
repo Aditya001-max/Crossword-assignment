@@ -371,6 +371,10 @@
           <span class="pill" id="liveStatusPill">Idle</span>
         </div>
 
+        <div class="note" id="liveServerlessNotice" style="display:none;margin-bottom:14px;border-color:var(--ochre)">
+          <strong>Vercel Serverless mode:</strong> Multi-round background training threads are disabled here (ephemeral <code>/tmp</code> storage). Single-date live daily puzzle generation via the <strong>Calendar</strong>, replays, <strong>Play Crossword</strong>, and official <code>check_puzzle.py</code> all work directly here. Run <code>python dashboard/server.py</code> locally for multi-round training.
+        </div>
+
         <div class="split">
           <div class="panel pad">
             <div class="live-form-row">
