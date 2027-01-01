@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 from pathlib import Path
 from typing import Literal
 
@@ -13,11 +14,13 @@ ASSIGNMENT_DIR = PROJECT_ROOT / "crossword-assignment"
 CHECK_PUZZLE_PATH = ASSIGNMENT_DIR / "check_puzzle.py"
 CONFIG_DIR = PROJECT_ROOT / "config"
 PROMPTS_DIR = PROJECT_ROOT / "prompts"
-DATA_NEWS_DIR = PROJECT_ROOT / "data" / "news"
-DATA_DAILY_DIR = PROJECT_ROOT / "data" / "daily"
-DAILY_HUMAN_STATS_PATH = PROJECT_ROOT / "data" / "daily_human_stats.json"
+IS_VERCEL = bool(os.environ.get("VERCEL"))
+RUNTIME_ROOT = Path("/tmp/crossword_studio") if IS_VERCEL else PROJECT_ROOT
+DATA_NEWS_DIR = RUNTIME_ROOT / "data" / "news"
+DATA_DAILY_DIR = RUNTIME_ROOT / "data" / "daily"
+DAILY_HUMAN_STATS_PATH = RUNTIME_ROOT / "data" / "daily_human_stats.json"
 STATE_DIR = PROJECT_ROOT / "state"
-LOGS_DIR = PROJECT_ROOT / "logs"
+LOGS_DIR = RUNTIME_ROOT / "logs"
 EXPERIMENTS_DIR = PROJECT_ROOT / "experiments"
 SUBMISSION_DIR = PROJECT_ROOT / "submission"
 

@@ -38,6 +38,8 @@ from src.config import (  # noqa: E402
     DATA_DAILY_DIR,
     DATA_NEWS_DIR,
     EXPERIMENTS_DIR,
+    IS_VERCEL,
+    RUNTIME_ROOT,
     STATE_DIR,
     SUBMISSION_DIR,
     Settings,
@@ -61,8 +63,8 @@ DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 DASHBOARD_DIR = Path(__file__).resolve().parent
 INDEX_HTML = DASHBOARD_DIR / "index.html"
-DASHBOARD_EXP_ROOT = EXPERIMENTS_DIR / "dashboard_runs"
-DASHBOARD_STATE_ROOT = STATE_DIR / "dashboard_runs"
+DASHBOARD_EXP_ROOT = (RUNTIME_ROOT / "experiments" / "dashboard_runs") if IS_VERCEL else (EXPERIMENTS_DIR / "dashboard_runs")
+DASHBOARD_STATE_ROOT = (RUNTIME_ROOT / "state" / "dashboard_runs") if IS_VERCEL else (STATE_DIR / "dashboard_runs")
 SAFE_ID_RE = re.compile(r"^[A-Za-z0-9._-]{1,64}$")
 
 
@@ -255,6 +257,11 @@ class LiveExperimentManager:
             return json.loads(json.dumps(self._state))
 
     def start(self, run_id: str, dates: list[str]) -> tuple[bool, str]:
+        if IS_VERCEL:
+            return (
+                False,
+                "Multi-round background training is disabled on Vercel Serverless (use Calendar for live daily generation or run `python dashboard/server.py` locally).",
+            )
         with self._lock:
             if self._thread is not None and self._thread.is_alive():
                 return False, "A live experiment is already running."
@@ -462,6 +469,7 @@ class DashboardHandler(BaseHTTPRequestHandler):
         body = json.dumps(payload).encode("utf-8")
         self.send_response(status)
         self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Cache-Control", "no-store")
         self.send_header("Content-Length", str(len(body)))
         self.end_headers()
         self.wfile.write(body)
@@ -510,6 +518,8 @@ class DashboardHandler(BaseHTTPRequestHandler):
             v5_path = resolve_frozen_creator_state_path()
             self._send_json({
                 "ok": True,
+                "runtime": "vercel_serverless" if IS_VERCEL else "local_server",
+                "storage_ephemeral": IS_VERCEL,
                 "utc_date": current_utc_date(),
                 "has_guardian_key": bool(settings.guardian_api_key),
                 "has_llm_key": bool(settings.require_llm_key()) and settings.llm_provider != "mock",

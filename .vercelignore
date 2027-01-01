@@ -1,0 +1,14 @@
+.git
+.env
+.env.*
+data
+logs
+experiments/dashboard_runs
+experiments/mock_verification
+state/dashboard_runs
+docs/screenshots
+tests
+__pycache__
+.pytest_cache
+.ruff_cache
+*.pyc

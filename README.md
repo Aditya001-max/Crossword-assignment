@@ -192,7 +192,19 @@ Run `python dashboard/server.py` (single command, zero extra dependencies, auto-
 | `POST /api/live/start` / `pause` / `resume` / `stop` | Isolated Live Studio training run controls |
 | `POST /api/validate` | Runs unmodified `crossword-assignment/check_puzzle.py` |
 
-### Single-Command Launch & Deployment
+### Deploy Directly on Vercel (Configured & Ready)
+This repo includes `vercel.json` (Fluid Compute, `maxDuration: 300s`), `api/index.py` (wrapping `DashboardHandler`), and `.vercelignore`:
+1. On **vercel.com** → **Add New Project** → import `Aditya001-max/Crossword-assignment` (`main` branch).
+2. Add **Environment Variables** (`Settings → Environment Variables`):
+   - `GUARDIAN_API_KEY`
+   - `LLM_PROVIDER` = `gemini`
+   - `LLM_MODEL` = `gemini-3.5-flash`
+   - `GEMINI_API_KEY`
+   - `REQUEST_TIMEOUT_S` = `90`
+3. Click **Deploy** → verify `https://<your-project>.vercel.app/api/health`.
+- **Notes on Vercel Serverless:** Runtime caches (`data/daily/`, `data/news/`, `daily_human_stats.json`) automatically write to `/tmp/crossword_studio/` (ephemeral across cold starts), while committed `official-v2` replays, `submission/final-1..3.json`, `check_puzzle.py`, Play Crossword, and Calendar all run natively. Multi-round background training in Live Studio requires a persistent process (`python dashboard/server.py` locally or Render/Railway).
+
+### Single-Command Launch & Persistent-Disk Hosting
 ```bash
 # Local (default 127.0.0.1:8765)
 python dashboard/server.py

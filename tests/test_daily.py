@@ -99,6 +99,27 @@ def test_daily_endpoints_and_health() -> None:
         srv.server_close()
 
 
+def test_vercel_handler_imports_and_serves_health() -> None:
+    from http.server import ThreadingHTTPServer
+
+    import api.index as vercel_entry
+
+    srv = ThreadingHTTPServer(("127.0.0.1", 0), vercel_entry.handler)
+    port = srv.server_address[1]
+    t = threading.Thread(target=srv.serve_forever, daemon=True)
+    t.start()
+    try:
+        code, raw = _req(f"http://127.0.0.1:{port}", "/api/health")
+        assert code == 200
+        h = json.loads(raw)
+        assert h["ok"] is True
+        assert h["runtime"] in {"local_server", "vercel_serverless"}
+        assert "storage_ephemeral" in h
+    finally:
+        srv.shutdown()
+        srv.server_close()
+
+
 def test_human_score_validation(tmp_path: Path, monkeypatch) -> None:
     fake_path = tmp_path / "human_stats.json"
     monkeypatch.setattr("src.daily.DAILY_HUMAN_STATS_PATH", fake_path)
