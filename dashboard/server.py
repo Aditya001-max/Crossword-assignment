@@ -26,7 +26,7 @@ from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any
-from urllib.parse import urlparse
+from urllib.parse import parse_qs, urlparse
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 if str(PROJECT_ROOT) not in sys.path:
@@ -480,9 +480,22 @@ class DashboardHandler(BaseHTTPRequestHandler):
             return {}
         return json.loads(self.rfile.read(length).decode("utf-8"))
 
-    def do_GET(self) -> None:  # noqa: N802
+    def _resolve_request_path(self) -> str:
         parsed = urlparse(self.path)
         path = parsed.path
+        if path in {"/api/index", "/api/index.py"}:
+            qs = parse_qs(parsed.query)
+            if "__path" in qs and qs["__path"]:
+                return qs["__path"][0]
+            for hdr in ("x-forwarded-uri", "x-original-url", "x-invoke-path"):
+                val = self.headers.get(hdr)
+                if val:
+                    return urlparse(val).path
+            return "/"
+        return path
+
+    def do_GET(self) -> None:  # noqa: N802
+        path = self._resolve_request_path()
 
         if path == "/favicon.ico":
             self.send_response(HTTPStatus.NO_CONTENT)
@@ -608,7 +621,7 @@ class DashboardHandler(BaseHTTPRequestHandler):
         self._send_json({"error": "Not found"}, HTTPStatus.NOT_FOUND)
 
     def do_POST(self) -> None:  # noqa: N802
-        path = urlparse(self.path).path
+        path = self._resolve_request_path()
         body = self._read_json_body()
 
         if path == "/api/daily/generate":

@@ -4,6 +4,26 @@ version = "0.1.0"
 description = "Autonomous self-improving news crossword engine (dubdub AI Engineer assignment)"
 requires-python = ">=3.11"
 authors = [{ name = "Aditya Raj Kaushik" }]
+dependencies = [
+    "pydantic>=2.9,<3",
+    "pydantic-settings>=2.5,<3",
+    "python-dotenv>=1.0,<2",
+    "httpx>=0.27,<1",
+    "beautifulsoup4>=4.12,<5",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.8",
+]
+reports = [
+    "reportlab>=4.0",
+    "pypdf>=4.0",
+]
+anthropic = [
+    "anthropic>=0.40",
+]
 
 [tool.ruff]
 line-length = 100

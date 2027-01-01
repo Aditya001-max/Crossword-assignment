@@ -8,11 +8,11 @@
     }
   },
   "rewrites": [
-    { "source": "/api/(.*)", "destination": "/api/index.py" },
-    { "source": "/styles.css", "destination": "/api/index.py" },
-    { "source": "/app.js", "destination": "/api/index.py" },
-    { "source": "/favicon.ico", "destination": "/api/index.py" },
-    { "source": "/", "destination": "/api/index.py" },
-    { "source": "/(.*)", "destination": "/api/index.py" }
+    { "source": "/api/(.*)", "destination": "/api/index.py?__path=/api/$1" },
+    { "source": "/styles.css", "destination": "/api/index.py?__path=/styles.css" },
+    { "source": "/app.js", "destination": "/api/index.py?__path=/app.js" },
+    { "source": "/favicon.ico", "destination": "/api/index.py?__path=/favicon.ico" },
+    { "source": "/", "destination": "/api/index.py?__path=/" },
+    { "source": "/(.*)", "destination": "/api/index.py?__path=/$1" }
   ]
 }

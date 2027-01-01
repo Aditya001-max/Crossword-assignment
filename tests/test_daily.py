@@ -115,6 +115,10 @@ def test_vercel_handler_imports_and_serves_health() -> None:
         assert h["ok"] is True
         assert h["runtime"] in {"local_server", "vercel_serverless"}
         assert "storage_ephemeral" in h
+
+        code2, raw2 = _req(f"http://127.0.0.1:{port}", "/api/index.py?__path=/api/health")
+        assert code2 == 200
+        assert json.loads(raw2)["ok"] is True
     finally:
         srv.shutdown()
         srv.server_close()
