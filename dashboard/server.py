@@ -160,14 +160,17 @@ def _load_run_payload(run_id: str) -> dict[str, Any] | None:
         priv = _safe_json(priv_path)
         puzzles.append({"label": sub_path.stem.replace("_submission", ""), "submission": sub, "private": priv})
 
-    # Include final puzzles (submission/ for official-v2, private files for any run)
+    # Include final puzzles (submission/ for official-v2, archived ablation copy preserved)
     if run_id == "official-v2":
-        for name in ("final-1", "final-2", "final-3", "supplementary_day_before_2026-12-30"):
+        for name in ("final-1", "final-2", "final-3"):
             sp = SUBMISSION_DIR / f"{name}.json"
             sub = _safe_json(sp)
             if sub is not None:
                 pp = exp_dir / f"{name}_private.json"
-                puzzles.append({"label": name, "submission": sub, "private": _safe_json(pp)})
+                puzzles.append({"label": name, "submission": sub, "private": _safe_json(pp) if name != "final-3" else None})
+        arch_f3 = _safe_json(exp_dir / "final-3_unseen_2026-12-16.json")
+        if arch_f3 is not None:
+            puzzles.append({"label": "final-3_unseen_2026-12-16", "submission": arch_f3, "private": _safe_json(exp_dir / "final-3_private.json")})
     else:
         for pp in sorted(exp_dir.glob("final-*_private.json")):
             priv = _safe_json(pp)
@@ -194,7 +197,7 @@ def _load_run_payload(run_id: str) -> dict[str, Any] | None:
 
 def _load_submission_payload() -> dict[str, Any]:
     files: dict[str, Any] = {}
-    for name in ("final-1", "final-2", "final-3", "supplementary_day_before_2026-12-30"):
+    for name in ("final-1", "final-2", "final-3"):
         data = _safe_json(SUBMISSION_DIR / f"{name}.json")
         if data is not None:
             files[name] = data
@@ -616,7 +619,8 @@ class DashboardHandler(BaseHTTPRequestHandler):
                 "final-1.json": (SUBMISSION_DIR / "final-1.json", "application/json; charset=utf-8"),
                 "final-2.json": (SUBMISSION_DIR / "final-2.json", "application/json; charset=utf-8"),
                 "final-3.json": (SUBMISSION_DIR / "final-3.json", "application/json; charset=utf-8"),
-                "supplementary_day_before_2026-12-30.json": (SUBMISSION_DIR / "supplementary_day_before_2026-12-30.json", "application/json; charset=utf-8"),
+                "final-3_unseen_2026-12-16.json": (EXPERIMENTS_DIR / "official-v2" / "final-3_unseen_2026-12-16.json", "application/json; charset=utf-8"),
+                "supplementary_day_before_2026-12-30.json": (EXPERIMENTS_DIR / "official-v2" / "supplementary_day_before_2026-12-30.json", "application/json; charset=utf-8"),
                 "improvement_log.json": (SUBMISSION_DIR / "improvement_log.json", "application/json; charset=utf-8"),
                 "improvement_log.md": (SUBMISSION_DIR / "improvement_log.md", "text/markdown; charset=utf-8"),
                 "validation_report.md": (SUBMISSION_DIR / "validation_report.md", "text/markdown; charset=utf-8"),
@@ -695,10 +699,17 @@ class DashboardHandler(BaseHTTPRequestHandler):
             return
         if path == "/api/validate":
             name = str(body.get("submission_name", ""))
-            if name not in {"final-1", "final-2", "final-3", "supplementary_day_before_2026-12-30"}:
+            val_targets = {
+                "final-1": SUBMISSION_DIR / "final-1.json",
+                "final-2": SUBMISSION_DIR / "final-2.json",
+                "final-3": SUBMISSION_DIR / "final-3.json",
+                "final-3_unseen_2026-12-16": EXPERIMENTS_DIR / "official-v2" / "final-3_unseen_2026-12-16.json",
+                "supplementary_day_before_2026-12-30": EXPERIMENTS_DIR / "official-v2" / "supplementary_day_before_2026-12-30.json",
+            }
+            target = val_targets.get(name)
+            if target is None:
                 self._send_json({"error": "Unknown submission puzzle"}, HTTPStatus.BAD_REQUEST)
                 return
-            target = SUBMISSION_DIR / f"{name}.json"
             if not target.is_file():
                 self._send_json({"error": "File not found"}, HTTPStatus.NOT_FOUND)
                 return

@@ -1029,10 +1029,10 @@
     const grid = $("#downloadGrid");
     if (!grid) return;
     const files = [
-      ["final-1.json", "Unseen F1 puzzle + plays", "json"],
-      ["final-2.json", "Unseen F2 puzzle + plays", "json"],
-      ["final-3.json", "Unseen F3 puzzle + plays", "json"],
-      ["supplementary_day_before_2026-12-30.json", "Frozen V5 day-before puzzle", "json"],
+      ["final-1.json", "Official final 1 (2026-12-14)", "json"],
+      ["final-2.json", "Official final 2 (2026-12-15)", "json"],
+      ["final-3.json", "Official final 3 — day before (2026-12-31)", "json"],
+      ["final-3_unseen_2026-12-16.json", "Archived ablation F3 (2026-12-16)", "json"],
       ["improvement_log.json", "Full 5-round machine log", "json"],
       ["improvement_log.md", "Readable 5-round summary", "text"],
       ["ablation_v0_vs_v5.json", "Repeated V0 vs V5 stats", "json"],
@@ -1070,10 +1070,10 @@
 
   function renderValidatorCards(checking) {
     const names = [
-      ["final-1", "2026-12-14 · Unseen F1"],
-      ["final-2", "2026-12-15 · Unseen F2"],
-      ["final-3", "2026-12-16 · Unseen F3"],
-      ["supplementary_day_before_2026-12-30", "2026-12-30 · Day before"],
+      ["final-1", "2026-12-14 · Official F1"],
+      ["final-2", "2026-12-15 · Official F2"],
+      ["final-3", "2026-12-31 · Official F3 (day before)"],
+      ["final-3_unseen_2026-12-16", "2026-12-16 · Archived ablation F3"],
     ];
     $("#validatorGrid").innerHTML = names.map(([id, desc]) => `
       <div class="val-card">
@@ -1085,7 +1085,7 @@
   async function verifyAllSubmissions() {
     renderValidatorCards(true);
     let ok = 0;
-    for (const id of ["final-1", "final-2", "final-3", "supplementary_day_before_2026-12-30"]) {
+    for (const id of ["final-1", "final-2", "final-3", "final-3_unseen_2026-12-16"]) {
       try {
         const res = await api("/api/validate", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ submission_name: id }) });
         const b = $(`#valbadge-${id}`);

@@ -1,128 +1,128 @@
 {
   "puzzle_id": "final-3",
-  "news_date": "2026-12-16",
+  "news_date": "2026-12-31",
   "grid": [
-    "HARVARD##",
-    "A####U#K#",
-    "I####S#A#",
-    "GATISS#L#",
-    "H##R#O#L#",
-    "###A###A#",
-    "##ROGERS#",
-    "###L#####",
-    "##TAMIFLU"
+    "##B###H##",
+    "#CUESTA##",
+    "##R###S#D",
+    "##N###F#O",
+    "I#H##COHN",
+    "BEALE#R#O",
+    "R#M###D#H",
+    "O#######U",
+    "X###FARKE"
   ],
   "words": [
-    {
-      "id": "1A",
-      "direction": "across",
-      "row": 1,
-      "col": 1,
-      "answer": "HARVARD",
-      "clue": "Ivy League school behind a study on post-wildfire chemical residue",
-      "topic": "other",
-      "source": {
-        "title": "High levels of ‘forever chemicals’ found in wake of 2025 Los Angeles wildfires",
-        "url": "https://www.theguardian.com/environment/2026/dec/16/pfas-los-angeles-wildfires-harvard-study",
-        "published_date": "2026-12-16"
-      }
-    },
     {
       "id": "1D",
       "direction": "down",
       "row": 1,
-      "col": 1,
-      "answer": "HAIGH",
-      "clue": "Cabinet minister who filled in during Prime Minister's Questions",
+      "col": 3,
+      "answer": "BURNHAM",
+      "clue": "Greater Manchester mayor focusing on cost of living relief to start 2027",
       "topic": "current_affairs",
       "source": {
-        "title": "What to expect in Andy Burnham’s 10-year plan",
-        "url": "https://www.theguardian.com/politics/2026/dec/16/what-to-expect-in-andy-burnhams-10-year-plan",
-        "published_date": "2026-12-16"
+        "title": "Tackling cost of living crisis at heart of plans for 2027, says Burnham",
+        "url": "https://www.theguardian.com/politics/2026/dec/31/cost-of-living-plans-2027-andy-burnham-new-year-message",
+        "published_date": "2026-12-31"
       }
     },
     {
       "id": "2D",
       "direction": "down",
       "row": 1,
-      "col": 6,
-      "answer": "RUSSO",
-      "clue": "Arsenal forward delighted to return to action on Italian turf",
-      "topic": "sports",
-      "source": {
-        "title": "Chelsea seal top-four spot, City and Arsenal in playoffs, Bayern stun Barça: WCL league phase finale – as it happened",
-        "url": "https://www.theguardian.com/football/live/2026/dec/16/inter-v-arsenal-leuven-v-chelsea-and-more-womens-champions-league-live",
-        "published_date": "2026-12-16"
-      }
-    },
-    {
-      "id": "3D",
-      "direction": "down",
-      "row": 2,
-      "col": 8,
-      "answer": "KALLAS",
-      "clue": "Top EU diplomatic official visiting Tel Aviv for high-level talks",
-      "topic": "current_affairs",
-      "source": {
-        "title": "Israel approves new settlement expansion in occupied West Bank",
-        "url": "https://www.theguardian.com/world/2026/dec/16/israel-settlement-expansion-west-bank-eisenkot-government",
-        "published_date": "2026-12-16"
-      }
-    },
-    {
-      "id": "4A",
-      "direction": "across",
-      "row": 4,
-      "col": 1,
-      "answer": "GATISS",
-      "clue": "Co-creator of Sherlock who penned a festive 1940-set mystery",
+      "col": 7,
+      "answer": "HASFORD",
+      "clue": "Vietnam veteran whose novel provided the groundwork for Full Metal Jacket",
       "topic": "entertainment",
       "source": {
-        "title": "Bookish: The Crown of Destiny review – silly crime-solving fun with crypts, codes … and a fatal crossword feud",
-        "url": "https://www.theguardian.com/tv-and-radio/2026/dec/16/bookish-the-crown-of-destiny-review-mark-gatiss",
-        "published_date": "2026-12-16"
+        "title": "Letters reveal feud between Stanley Kubrick and Full Metal Jacket writer",
+        "url": "https://www.theguardian.com/film/2026/dec/31/stanley-kubrick-feud-full-metal-jacket-writer-gustav-hasford-letters",
+        "published_date": "2026-12-31"
+      }
+    },
+    {
+      "id": "3A",
+      "direction": "across",
+      "row": 2,
+      "col": 2,
+      "answer": "CUESTA",
+      "clue": "Manuel who was fined and placed under house arrest in Havana",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Cuba releases dissident arrested shortly after US attack on Havana base",
+        "url": "https://www.theguardian.com/world/2026/dec/31/cuban-authorities-release-activist-manuel-cuesta-morua",
+        "published_date": "2026-12-31"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 3,
+      "col": 9,
+      "answer": "DONOHUE",
+      "clue": "Video assistant referee Matt who recommended a costly pitchside review",
+      "topic": "sports",
+      "source": {
+        "title": "Aston Villa launch appeal against Tyrone Mings\u2019 red card in Liverpool game",
+        "url": "https://www.theguardian.com/football/2026/dec/31/aston-villa-appeal-tyrone-mings-red-card-liverpool-premier-league",
+        "published_date": "2026-12-31"
       }
     },
     {
       "id": "5D",
       "direction": "down",
-      "row": 4,
-      "col": 4,
-      "answer": "IRAOLA",
-      "clue": "Bournemouth boss whose squad faltered in a six-goal cup clash",
+      "row": 5,
+      "col": 1,
+      "answer": "IBROX",
+      "clue": "Glasgow stadium that hosted a 1972 Cup Winners' Cup semi-final",
       "topic": "sports",
       "source": {
-        "title": "Muñoz at the double as Liverpool sweep aside Bournemouth to reach Carabao Cup semis",
-        "url": "https://www.theguardian.com/football/2026/dec/16/liverpool-bournemouth-carabao-cup-quarter-final-match-report",
-        "published_date": "2026-12-16"
+        "title": "Letter: Willie Johnston obituary",
+        "url": "https://www.theguardian.com/football/2026/dec/31/letter-willie-johnston-obituary",
+        "published_date": "2026-12-31"
       }
     },
     {
       "id": "6A",
       "direction": "across",
-      "row": 7,
-      "col": 3,
-      "answer": "ROGERS",
-      "clue": "Canadian intelligence chief sounding the alarm on state-sponsored threats",
-      "topic": "current_affairs",
+      "row": 5,
+      "col": 6,
+      "answer": "COHN",
+      "clue": "Notorious McCarthy-era attorney featured in a recent political biography",
+      "topic": "other",
       "source": {
-        "title": "Canada spy chief says Iran probably behind attacks on synagogues and US consulate",
-        "url": "https://www.theguardian.com/world/2026/dec/16/canada-spy-chief-iran-russia-china",
-        "published_date": "2026-12-16"
+        "title": "What we\u2019re reading: writers and readers on the books they enjoyed in December",
+        "url": "https://www.theguardian.com/books/2026/dec/31/what-were-reading-writers-and-readers-on-the-books-they-enjoyed-in-december",
+        "published_date": "2026-12-31"
       }
     },
     {
       "id": "7A",
       "direction": "across",
-      "row": 9,
-      "col": 3,
-      "answer": "TAMIFLU",
-      "clue": "Common influenza remedy shown to fall short in intensive care",
+      "row": 6,
+      "col": 1,
+      "answer": "BEALE",
+      "clue": "Acclaimed stage actor Simon who penned the memoir A Piece of Work",
       "topic": "other",
       "source": {
-        "title": "Popular anti-flu drug does not improve survival of critically ill patients, study finds",
-        "url": "https://www.theguardian.com/science/2026/dec/16/tamiflu-influenza-flu-critically-ill-patients-study",
-        "published_date": "2026-12-16"
+        "title": "What we\u2019re reading: writers and readers on the books they enjoyed in December",
+        "url": "https://www.theguardian.com/books/2026/dec/31/what-were-reading-writers-and-readers-on-the-books-they-enjoyed-in-december",
+        "published_date": "2026-12-31"
+      }
+    },
+    {
+      "id": "8A",
+      "direction": "across",
+      "row": 9,
+      "col": 5,
+      "answer": "FARKE",
+      "clue": "Leeds United manager Daniel who offered an unattached striker a lifeline",
+      "topic": "sports",
+      "source": {
+        "title": "Dominic Calvert-Lewin finds his \u2018flow state\u2019 to continue Leeds renaissance",
+        "url": "https://www.theguardian.com/football/2026/dec/31/dominic-calvert-lewin-id-like-everyone-on-the-planet-to-feel-the-way-im-feeling-now",
+        "published_date": "2026-12-31"
       }
     }
   ],
@@ -131,114 +131,114 @@
       "persona": "sports_fan",
       "attempts": [
         {
-          "word": "2D",
-          "guess": "RUSSO"
-        },
-        {
           "word": "5D",
-          "guess": "IRAOLA"
+          "guess": "IBROX"
         },
         {
-          "word": "4A",
-          "guess": "GATISS"
+          "word": "8A",
+          "guess": "FARKE"
         },
         {
-          "word": "1D",
-          "guess": "HAIGH"
-        },
-        {
-          "word": "1A",
-          "guess": "HARVARD"
+          "word": "4D",
+          "guess": "DONOHUE"
         },
         {
           "word": "6A",
-          "guess": "DROUIN"
+          "guess": "COHN"
         },
         {
           "word": "7A",
-          "guess": "TAMIFLU"
+          "guess": "ALLOW"
         },
         {
-          "word": "3D",
-          "guess": ""
+          "word": "2D",
+          "guess": "HASFORD"
+        },
+        {
+          "word": "3A",
+          "guess": "CUESTA"
+        },
+        {
+          "word": "1D",
+          "guess": "BURNHAM"
         }
       ],
       "gave_up": false,
-      "words_solved": 6
+      "words_solved": 7
     },
     {
       "persona": "entertainment_fan",
       "attempts": [
         {
-          "word": "4A",
-          "guess": "GATISS"
-        },
-        {
-          "word": "1D",
-          "guess": "HAIGH"
-        },
-        {
           "word": "2D",
-          "guess": "PARIS"
-        },
-        {
-          "word": "5D",
-          "guess": "IRAOLA"
+          "guess": "HASFORD"
         },
         {
           "word": "6A",
-          "guess": "ROUBLE"
+          "guess": "COHN"
         },
         {
-          "word": "1A",
-          "guess": "HARVARD"
+          "word": "3A",
+          "guess": "CUESTA"
+        },
+        {
+          "word": "1D",
+          "guess": "BURNHAM"
         },
         {
           "word": "7A",
-          "guess": "TAMIFLU"
+          "guess": ""
         },
         {
-          "word": "3D",
-          "guess": ""
+          "word": "4D",
+          "guess": "DONOHUE"
+        },
+        {
+          "word": "8A",
+          "guess": "FARKE"
+        },
+        {
+          "word": "5D",
+          "guess": "IBROX"
         }
       ],
       "gave_up": false,
-      "words_solved": 5
+      "words_solved": 7
     },
     {
       "persona": "current_affairs_fan",
       "attempts": [
         {
+          "word": "3A",
+          "guess": "CUESTA"
+        },
+        {
           "word": "1D",
-          "guess": "HAIGH"
-        },
-        {
-          "word": "3D",
-          "guess": "KALLAS"
-        },
-        {
-          "word": "6A",
-          "guess": "ROGERS"
-        },
-        {
-          "word": "4A",
-          "guess": "GATISS"
-        },
-        {
-          "word": "5D",
-          "guess": "IRAOLA"
-        },
-        {
-          "word": "2D",
-          "guess": "JESUS"
-        },
-        {
-          "word": "1A",
-          "guess": "HARVARD"
+          "guess": "BURNHAM"
         },
         {
           "word": "7A",
-          "guess": "TAMIFLU"
+          "guess": "ALLOW"
+        },
+        {
+          "word": "2D",
+          "guess": "HASFORD"
+        },
+        {
+          "word": "6A",
+          "guess": "COHN"
+        },
+        {
+          "word": "4D",
+          "guess": "DONOHUE"
+        },
+        {
+          "word": "8A",
+          "guess": "FARKE"
+        },
+        {
+          "word": "5D",
+          "guess": "IBROX"
         }
       ],
       "gave_up": false,
