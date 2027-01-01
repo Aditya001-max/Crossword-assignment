@@ -119,6 +119,13 @@ def test_vercel_handler_imports_and_serves_health() -> None:
         code2, raw2 = _req(f"http://127.0.0.1:{port}", "/api/index.py?__path=/api/health")
         assert code2 == 200
         assert json.loads(raw2)["ok"] is True
+
+        code_dl, raw_dl = _req(f"http://127.0.0.1:{port}", "/api/download/improvement_log.json?inline=1")
+        assert code_dl == 200
+        assert len(json.loads(raw_dl)) == 5
+
+        code_bad, _ = _req(f"http://127.0.0.1:{port}", "/api/download/../../.env")
+        assert code_bad == 404
     finally:
         srv.shutdown()
         srv.server_close()

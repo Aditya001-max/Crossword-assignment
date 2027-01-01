@@ -610,6 +610,36 @@ class DashboardHandler(BaseHTTPRequestHandler):
             self._send_json(_load_news_summary(news_date))
             return
 
+        if path.startswith("/api/download/"):
+            fname = path[len("/api/download/"):]
+            allowlist = {
+                "final-1.json": (SUBMISSION_DIR / "final-1.json", "application/json; charset=utf-8"),
+                "final-2.json": (SUBMISSION_DIR / "final-2.json", "application/json; charset=utf-8"),
+                "final-3.json": (SUBMISSION_DIR / "final-3.json", "application/json; charset=utf-8"),
+                "supplementary_day_before_2026-12-30.json": (SUBMISSION_DIR / "supplementary_day_before_2026-12-30.json", "application/json; charset=utf-8"),
+                "improvement_log.json": (SUBMISSION_DIR / "improvement_log.json", "application/json; charset=utf-8"),
+                "improvement_log.md": (SUBMISSION_DIR / "improvement_log.md", "text/markdown; charset=utf-8"),
+                "validation_report.md": (SUBMISSION_DIR / "validation_report.md", "text/markdown; charset=utf-8"),
+                "technical_report.pdf": (SUBMISSION_DIR / "technical_report.pdf", "application/pdf"),
+                "ablation_v0_vs_v5.json": (EXPERIMENTS_DIR / "official-v2" / "ablation_v0_vs_v5.json", "application/json; charset=utf-8"),
+            }
+            item = allowlist.get(fname)
+            if item is None or not item[0].is_file():
+                self._send_json({"error": "Artifact not found"}, HTTPStatus.NOT_FOUND)
+                return
+            fpath, ctype = item
+            data = fpath.read_bytes()
+            qs = parse_qs(urlparse(self.path).query)
+            disp = "inline" if qs.get("inline") == ["1"] else f'attachment; filename="{fname}"'
+            self.send_response(HTTPStatus.OK)
+            self.send_header("Content-Type", ctype)
+            self.send_header("Content-Disposition", disp)
+            self.send_header("Cache-Control", "no-store")
+            self.send_header("Content-Length", str(len(data)))
+            self.end_headers()
+            self.wfile.write(data)
+            return
+
         if path == "/api/submission":
             self._send_json(_load_submission_payload())
             return

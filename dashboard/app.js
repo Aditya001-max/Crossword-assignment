@@ -27,7 +27,8 @@
     overview: "Discover",
     arena: "Agent Arena",
     creator: "Creator Workshop",
-    learning: "Learning Lab",
+    learning: "Self-Improvement Loop",
+    tech: "Tech & Algorithms",
     proof: "Evidence",
     play: "Play Crossword",
     live: "Live Studio",
@@ -56,6 +57,9 @@
   let replayTimer = null;
   let creatorWord = 0;
   let roundIndex = 3; // Default Round 4 — downward correction!
+  let loopStep = 3; // Highlight active node in the 5-node feedback loop
+  let loopPlaying = false;
+  let loopTimer = null;
   let toastTimer = null;
   let modalAction = null;
   let game = { letters: {}, word: 0, cell: null, checked: false, start: null, finished: false, reveals: 0, submittedScore: false };
@@ -143,6 +147,7 @@
   function choosePage(name) {
     if (!$(`#page-${name}`)) return;
     if (name !== "arena") stopReplay();
+    if (name !== "learning") stopLoopAuto();
     page = name;
     $$(".page").forEach((n) => n.classList.toggle("active", n.id === `page-${name}`));
     $$(".nav-button").forEach((n) => n.classList.toggle("active", n.dataset.page === name));
@@ -150,6 +155,7 @@
     if (name === "arena") renderArena();
     if (name === "creator") renderCreator();
     if (name === "learning") renderLearning();
+    if (name === "tech") renderTech();
     if (name === "proof") renderProof();
     if (name === "play") renderGame();
     window.scrollTo({ top: 0, behavior: "instant" });
@@ -325,16 +331,26 @@
     }
     events.push({ tag: "Player · firewall", title: `${pr.name} gets ready`, desc: `${pr.access}. Stops after ${pr.limit} consecutive misses.`, stage: 2 });
     let streak = 0, success = 0;
+    const solvedWordsSoFar = [];
     for (const a of pl.attempts || []) {
       const w = map[a.word];
       if (!w) continue;
+      const wCells = new Set(positions(w).map(([r, c]) => key(r, c)));
+      let crossingsVisible = 0;
+      if (typeof a.revealed_crossings_at_attempt === "number") {
+        crossingsVisible = a.revealed_crossings_at_attempt;
+      } else {
+        const covered = new Set();
+        solvedWordsSoFar.forEach((sw) => positions(sw).forEach(([r, c]) => { if (wCells.has(key(r, c))) covered.add(key(r, c)); }));
+        crossingsVisible = covered.size;
+      }
       const ok = a.guess === w.answer;
-      if (ok) { streak = 0; success++; } else streak++;
+      if (ok) { streak = 0; success++; solvedWordsSoFar.push(w); } else streak++;
       events.push({
-        tag: `Player · ${w.topic.replace("_", " ")}`,
+        tag: `Player · ${w.topic.replace("_", " ")} · ${crossingsVisible} crossing${crossingsVisible === 1 ? "" : "s"}`,
         title: ok ? "Correct answer!" : (a.guess ? "Incorrect guess" : "Passed (blank)"),
-        desc: `${w.id} · ${w.clue}`,
-        word: w, guess: a.guess || "", ok, streak, success, stage: 3,
+        desc: `${w.id} · ${w.clue} (${crossingsVisible} crossing letter${crossingsVisible === 1 ? "" : "s"} revealed before attempt)`,
+        word: w, guess: a.guess || "", ok, streak, success, crossingsVisible, stage: 3,
       });
     }
     const band = pl.words_solved < 5 ? "too difficult" : (pl.words_solved > 6 ? "too easy" : "right on target");
@@ -494,6 +510,20 @@
     if (!p) return;
     const w = p.words[creatorWord] || p.words[0];
     $("#creatorDate").textContent = p.news_date;
+    const cm = p.craft_metrics;
+    const strip = $("#creatorCraftStrip");
+    if (strip) {
+      const pills = [
+        ["Creator", p.creator_version != null ? `v${p.creator_version}` : "Frozen V5"],
+        ["Grid", cm ? `9×9 · ${cm.crossings_count} crossings` : "9×9 connected"],
+        ["Headline-visible", cm ? `${cm.headline_visible_count}/8` : "Verified"],
+        ["Specificity", cm ? (cm.news_specificity_avg ?? 0).toFixed(2) : "—"],
+        ["Generic warnings", cm ? String((cm.generic_answer_warnings || []).length) : "0"],
+        ["Sources", cm ? `${cm.unique_sources} unique` : "8 verified"],
+        ["Avg clue len", cm ? `${cm.avg_clue_words} words` : "—"],
+      ];
+      strip.innerHTML = pills.map(([k, v]) => `<span class="craft-pill">${esc(k)}: <strong>${esc(v)}</strong></span>`).join("");
+    }
     renderGrid("#creatorBoard", p, {
       solution: true, word: w,
       click: (r, c) => {
@@ -533,7 +563,64 @@
     });
   }
 
-  // ---------- 4. LEARNING LAB ----------
+  // ---------- 4. SELF-IMPROVEMENT LOOP (V0 -> V5) ----------
+  function stopLoopAuto() {
+    loopPlaying = false;
+    clearInterval(loopTimer);
+    loopTimer = null;
+    if ($("#loopPlayBtn")) $("#loopPlayBtn").textContent = "▶ Animate V0 → V5";
+  }
+
+  function toggleLoopAuto() {
+    const log = runData?.improvement_log || [];
+    if (!log.length) return;
+    if (loopPlaying) {
+      stopLoopAuto();
+      $("#loopStatusText").textContent = `Paused at Round ${log[roundIndex].round_num} · Stage ${loopStep + 1}/5`;
+      return;
+    }
+    if (roundIndex >= log.length - 1 && loopStep >= 4) { roundIndex = 0; loopStep = 0; }
+    loopPlaying = true;
+    $("#loopPlayBtn").textContent = "Ⅱ Pause loop";
+    renderLearning();
+    const tick = () => {
+      loopStep++;
+      if (loopStep > 4) {
+        loopStep = 0;
+        if (roundIndex < log.length - 1) {
+          roundIndex++;
+        } else {
+          stopLoopAuto();
+          loopStep = 4;
+          $("#loopStatusText").textContent = "Finished full V0 → V5 autonomous evolution!";
+          renderLearning();
+          return;
+        }
+      }
+      renderLearning();
+    };
+    loopTimer = setInterval(tick, Number($("#loopSpeed")?.value || 1400));
+  }
+
+  function _verdictForRound(r) {
+    const scores = r.plays.map((p) => p.words_solved);
+    const low = scores.some((s) => s < 5);
+    const high = scores.some((s) => s > 6);
+    if (!low && !high) return ["On target (all 5–6)", "good"];
+    if (low && high) return ["Mixed (some hard, some easy)", "warn"];
+    if (low) return ["Too difficult", "bad"];
+    return ["Too easy", "warn"];
+  }
+
+  function _fmtVal(v) {
+    if (v && typeof v === "object" && !Array.isArray(v)) {
+      return Object.entries(v).map(([k, val]) => `${k.replace("_fan", "").replace("_", " ")}:${typeof val === "number" ? (Number.isInteger(val) ? val : val.toFixed(2)) : val}`).join(" · ");
+    }
+    if (typeof v === "number") return Number.isInteger(v) ? String(v) : v.toFixed(3);
+    if (Array.isArray(v)) return `${v.length} items`;
+    return String(v ?? "—");
+  }
+
   function renderLearning() {
     const log = runData?.improvement_log || [];
     if (!log.length) {
@@ -542,23 +629,75 @@
     }
     roundIndex = Math.min(roundIndex, log.length - 1);
     const r = log[roundIndex];
+    const nextR = log[roundIndex + 1] || null;
     const sb = r.creator_state_before;
     const sa = r.creator_state_after;
     const isDown = sa.clue_difficulty_target < sb.clue_difficulty_target;
 
+    // Header proof badges
+    const hash = r.player_prompt_sha256 || "";
+    if ($("#learningHashPill")) $("#learningHashPill").textContent = hash ? `Player locked · ${hash.slice(0, 10)}…` : "Player locked";
+    if ($("#loopStatusText") && !loopPlaying) {
+      $("#loopStatusText").textContent = `Viewing Round ${r.round_num}/5 (${r.news_date}) · V${r.creator_version_before} → V${r.creator_version_after} · ${r.duration_s ? `${r.duration_s.toFixed(0)}s` : "auto"}`;
+    }
+
+    // Animated 5-node feedback loop highlight
+    $$("#loopNodes .lnode").forEach((node, i) => {
+      node.classList.toggle("active", i === loopStep);
+      node.classList.toggle("done", i < loopStep);
+      node.onclick = () => { stopLoopAuto(); loopStep = i; renderLearning(); };
+    });
+
+    // R1-R5 selector tiles
     const rr = $("#roundsRow");
     rr.replaceChildren();
     log.forEach((item, i) => {
       const down = item.creator_state_after.clue_difficulty_target < item.creator_state_before.clue_difficulty_target;
       const b = el("button", `round-button ${i === roundIndex ? "active" : ""}`);
       b.type = "button";
-      b.append(el("span", "", `Round ${item.round_num}`), el("strong", "", `V${item.creator_version_before} → V${item.creator_version_after}`), el("span", "", `Loss ${item.total_loss}`));
+      b.append(
+        el("span", "", `R${item.round_num} · ${item.news_date.slice(5)}`),
+        el("strong", "", `V${item.creator_version_before} → V${item.creator_version_after}`),
+        el("span", "", `Loss ${item.total_loss} · ${item.personas_in_band}/3 in band`)
+      );
       if (down) b.append(el("span", "rev-tag", "↓ Reversal"));
-      b.onclick = () => { roundIndex = i; renderLearning(); };
+      b.onclick = () => { stopLoopAuto(); roundIndex = i; loopStep = 3; renderLearning(); };
       rr.append(b);
     });
 
-    $("#roundLabel").textContent = `Round ${r.round_num} (${r.news_date}) · V${r.creator_version_before} to V${r.creator_version_after}`;
+    // Column 1: Real round crossword mini grid!
+    const roundLabel = `round_${r.round_num}`;
+    const roundEntry = (runData?.puzzles || []).find((x) => x.label === roundLabel && x.submission);
+    $("#loopPuzzleLabel").textContent = `Round ${r.round_num} · ${r.news_date}`;
+    $("#loopPuzzleMeta").textContent = `${r.craft_metrics?.crossings_count ?? 7} crossings`;
+    if (roundEntry) {
+      const pObj = { grid: getGridRows(roundEntry.submission), words: roundEntry.submission.words || [] };
+      renderGrid("#loopMiniBoard", pObj, { solution: true });
+      $("#loopOpenArena").disabled = false;
+      $("#loopOpenCreator").disabled = false;
+      const jumpToRound = (dest) => {
+        const idx = puzzlesList().findIndex((p) => !p.isDaily && p.label === roundLabel);
+        if (idx >= 0) { pIndex = idx; stopLoopAuto(); stopReplay(); step = 0; creatorWord = 0; renderSelects(); choosePage(dest); }
+      };
+      $("#loopOpenArena").onclick = () => jumpToRound("arena");
+      $("#loopOpenCreator").onclick = () => jumpToRound("creator");
+    } else {
+      $("#loopMiniBoard").innerHTML = '<div class="empty" style="grid-column:1/-1;color:#fff">Grid unavailable</div>';
+      $("#loopOpenArena").disabled = true;
+      $("#loopOpenCreator").disabled = true;
+    }
+    const cm = r.craft_metrics || {};
+    $("#loopCraftStats").innerHTML = [
+      `Headline-vis: ${cm.headline_visible_count ?? "—"}/8`,
+      `Specificity: ${(cm.news_specificity_avg ?? 0).toFixed(2)}`,
+      `Generic: ${(cm.generic_answer_warnings || []).length}`,
+    ].map((txt) => `<span class="pill">${esc(txt)}</span>`).join("");
+
+    // Column 2: Persona scores + verdict + feedback received by Creator
+    $("#roundLabel").textContent = `Round ${r.round_num} · ${r.news_date}`;
+    const [verdictText, verdictCls] = _verdictForRound(r);
+    $("#roundVerdictPill").textContent = verdictText;
+    $("#roundVerdictPill").className = `pill ${verdictCls}`;
     const sc = $("#roundScores");
     sc.replaceChildren();
     PERSONAS.forEach((pr) => {
@@ -572,19 +711,88 @@
       row.append(el("span", "", pr.short), bar, el("strong", "", `${val}/8${play?.gave_up ? "*" : ""}`));
       sc.append(row);
     });
-    $("#roundReason").textContent = r.strategy_update.expected_effect || r.strategy_update.evidence_summary;
+    const upd = r.strategy_update || {};
+    $("#roundReason").textContent = upd.evidence_summary || "No evidence summary recorded.";
+    $("#roundFailureChips").innerHTML = (upd.failure_patterns || []).map((fp) => `<span class="fail-chip">${esc(fp)}</span>`).join("");
+    $("#roundUncertainty").textContent = [
+      upd.uncertainty_note ? `Uncertainty: ${upd.uncertainty_note}` : "",
+      upd.rejection_reason ? `Guardrail rejected: ${upd.rejection_reason}` : "",
+    ].filter(Boolean).join(" · ");
 
+    // Column 3: Before -> After parameters
     $("#difficultyDelta").innerHTML = `
-      <div class="value"><small>Before</small><strong>${sb.clue_difficulty_target.toFixed(3)}</strong></div>
+      <div class="value"><small>Difficulty before (V${r.creator_version_before})</small><strong>${sb.clue_difficulty_target.toFixed(3)}</strong></div>
       <span style="font-size:22px;color:${isDown ? "var(--ochre)" : "var(--green)"}">→</span>
-      <div class="value"><small>After</small><strong>${sa.clue_difficulty_target.toFixed(3)}</strong></div>`;
+      <div class="value"><small>After (V${r.creator_version_after})</small><strong>${sa.clue_difficulty_target.toFixed(3)}</strong></div>`;
     const fill = $("#difficultyFill");
     fill.className = isDown ? "down" : "good";
     fill.style.width = `${sa.clue_difficulty_target * 100}%`;
     const delta = sa.clue_difficulty_target - sb.clue_difficulty_target;
-    $("#learningNote").textContent = `${isDown ? "↓ Easier" : "↑ Harder"} (${delta >= 0 ? "+" : ""}${delta.toFixed(3)}) · Loss ${r.total_loss}. ${isDown ? "Recorded downward correction — bidirectional calibration in action!" : "Player policy stayed strictly fixed."}`;
+    $("#learningNote").textContent = `${isDown ? "↓ Easier" : "↑ Harder"} (${delta >= 0 ? "+" : ""}${delta.toFixed(3)}) · Expected effect: ${upd.expected_effect || "—"}`;
 
-    // Clickable interactive SVG trajectory (generous left padding so V0 label never touches Y ticks!)
+    $("#paramCompareList").innerHTML = [
+      ["Headline visibility", `${sb.headline_solvable_ratio.toFixed(3)} → ${sa.headline_solvable_ratio.toFixed(3)}`],
+      ["Familiarity bias", `${sb.familiarity_bias.toFixed(3)} → ${sa.familiarity_bias.toFixed(3)}`],
+      ["Topic quotas", ["sports", "entertainment", "current_affairs", "other"].map((t) => `${t[0].toUpperCase()}:${sb.topic_quotas[t]}→${sa.topic_quotas[t]}`).join(" · ")],
+      ["Persona bias", Object.entries(sa.persona_difficulty_bias || {}).map(([k, v]) => `${k.replace("_fan", "")}: ${v >= 0 ? "+" : ""}${Number(v).toFixed(2)}`).join(" · ")],
+    ].map(([k, v]) => `<div class="diff-row"><strong>${esc(k)}</strong><code>${esc(v)}</code></div>`).join("");
+
+    // Exact applied changes audit list
+    const changes = upd.applied_changes || [];
+    $("#appliedChangesList").innerHTML = changes.length
+      ? changes.map((c) => {
+          const downC = typeof c.before === "number" && typeof c.after === "number" && c.after < c.before;
+          return `<div class="change-card ${downC ? "down" : ""}">
+            <div class="chg-head"><span><code>${esc(c.field)}</code></span><span>${esc(_fmtVal(c.before))} → <strong>${esc(_fmtVal(c.after))}</strong></span></div>
+            <div class="small muted">${esc(c.rationale || "")}</div>
+          </div>`;
+        }).join("")
+      : '<div class="muted small">No numeric changes applied in this round.</div>';
+
+    // Causal Effect on Next Puzzle!
+    if (nextR) {
+      const hvB = r.craft_metrics?.headline_visible_count ?? 0;
+      const hvA = nextR.craft_metrics?.headline_visible_count ?? 0;
+      const spB = r.craft_metrics?.news_specificity_avg ?? 0;
+      const spA = nextR.craft_metrics?.news_specificity_avg ?? 0;
+      const scoresA = nextR.plays.map((p) => `${p.words_solved}/8`).join(" · ");
+      $("#nextRoundImpact").innerHTML = `
+        <div class="impact-grid">
+          <div class="impact-box"><small>Next puzzle date</small><strong>R${nextR.round_num} (${esc(nextR.news_date.slice(5))})</strong></div>
+          <div class="impact-box"><small>Strategy used</small><strong>V${nextR.creator_version_before} (diff ${nextR.creator_state_before.clue_difficulty_target.toFixed(3)})</strong></div>
+          <div class="impact-box"><small>Headline-visible words</small><strong>${hvB}/8 → ${hvA}/8</strong></div>
+          <div class="impact-box"><small>News specificity</small><strong>${spB.toFixed(2)} → ${spA.toFixed(2)}</strong></div>
+          <div class="impact-box"><small>Next round scores</small><strong>${scoresA}</strong></div>
+          <div class="impact-box"><small>Loss change</small><strong>${r.total_loss} → ${nextR.total_loss}</strong></div>
+        </div>
+        <div class="note">V${r.creator_version_after} was loaded automatically to build Round ${nextR.round_num} (${esc(nextR.news_date)}) with zero manual edits. Remember: daily news topics vary, so held-out V0 vs V5 on identical unseen dates (Evidence tab) is the unbiased test.</div>`;
+    } else if (runData?.ablation) {
+      const ab = runData.ablation;
+      $("#nextRoundImpact").innerHTML = `
+        <div class="impact-grid">
+          <div class="impact-box"><small>Final frozen state</small><strong>V${r.creator_version_after} (${sa.clue_difficulty_target.toFixed(3)})</strong></div>
+          <div class="impact-box"><small>Unseen V0 → V5 loss</small><strong>${ab.mean_loss_v0.toFixed(2)} → ${ab.mean_loss_v5.toFixed(2)}</strong></div>
+          <div class="impact-box"><small>Target band [5–6]</small><strong>${ab.in_band_v0} → ${ab.in_band_v5}/${ab.total_persona_slots}</strong></div>
+          <div class="impact-box"><small>Day record</small><strong>${esc(ab.win_tie_loss_days || "—")}</strong></div>
+        </div>
+        <div class="note">Training finished at V${r.creator_version_after}. Creator was then <strong>frozen</strong> (zero learning) and tested head-to-head against V0 on ${ab.paired.length} unseen dates. <button class="btn primary" style="margin-left:6px;padding:4px 9px;font-size:11px" type="button" onclick="document.querySelector('[data-page=proof]').click()">Open Evidence →</button></div>`;
+    } else {
+      $("#nextRoundImpact").innerHTML = '<div class="muted small">Final training round reached.</div>';
+    }
+
+    // Active clue rules & avoided patterns directly visible
+    $("#activeRulesVer").textContent = `Creator V${sa.version} (after Round ${r.round_num})`;
+    $("#learningRulesGrid").innerHTML = `
+      <div>
+        <div class="field-label">Active clue style rules (${(sa.clue_style_rules || []).length})</div>
+        ${(sa.clue_style_rules || []).map((x) => `<div class="mini-rule">${esc(x)}</div>`).join("") || '<div class="small muted">None yet</div>'}
+      </div>
+      <div>
+        <div class="field-label">Avoided failure patterns (${(sa.avoid_patterns || []).length})</div>
+        ${(sa.avoid_patterns || []).map((x) => `<div class="mini-rule avoid">${esc(x)}</div>`).join("") || '<div class="small muted">None yet</div>'}
+      </div>`;
+
+    // Interactive Clickable Difficulty SVG
     const vals = [log[0].creator_state_before.clue_difficulty_target, ...log.map((x) => x.creator_state_after.clue_difficulty_target)];
     const minV = Math.min(0.45, ...vals) - 0.03;
     const maxV = Math.max(0.75, ...vals) + 0.03;
@@ -608,30 +816,116 @@
     svg += `</svg>`;
     $("#learningChart").innerHTML = svg;
     $$("#learningChart [data-dot]").forEach((dot) => {
-      dot.onclick = () => {
-        const idx = Number(dot.getAttribute("data-dot"));
-        roundIndex = Math.max(0, idx - 1);
-        renderLearning();
-      };
+      dot.onclick = () => { stopLoopAuto(); roundIndex = Math.max(0, Number(dot.getAttribute("data-dot")) - 1); loopStep = 3; renderLearning(); };
     });
 
-    // Optional expandable technical deep dive
-    $("#learningDeepDive").innerHTML = `
-      <div>
-        <div class="field-label">Topic quotas (V${r.creator_version_before} → V${r.creator_version_after})</div>
-        ${["sports", "entertainment", "current_affairs", "other"].map((t) => `<div class="small" style="margin:4px 0"><strong>${t.replace("_", " ")}</strong>: ${sb.topic_quotas[t]} → ${sa.topic_quotas[t]}</div>`).join("")}
-        <div class="field-label" style="margin-top:12px">Other shifts</div>
-        <div class="small">Headline visibility: ${sb.headline_solvable_ratio.toFixed(3)} → <strong>${sa.headline_solvable_ratio.toFixed(3)}</strong></div>
-        <div class="small">Familiarity bias: ${sb.familiarity_bias.toFixed(3)} → <strong>${sa.familiarity_bias.toFixed(3)}</strong></div>
-      </div>
-      <div>
-        <div class="field-label">Active clue rules (${(sa.clue_style_rules || []).length})</div>
-        ${(sa.clue_style_rules || []).map((x) => `<div class="mini-rule">${esc(x)}</div>`).join("") || '<div class="small muted">None</div>'}
-      </div>
-      <div>
-        <div class="field-label">Avoided patterns (${(sa.avoid_patterns || []).length})</div>
-        ${(sa.avoid_patterns || []).map((x) => `<div class="mini-rule avoid">${esc(x)}</div>`).join("") || '<div class="small muted">None</div>'}
-      </div>`;
+    // Interactive Clickable Total Loss SVG
+    const maxL = Math.max(6, ...log.map((x) => x.total_loss));
+    const lxs = log.map((_, i) => 88 + (i * 482) / Math.max(1, log.length - 1));
+    const lys = log.map((x) => 190 - (x.total_loss / maxL) * 145);
+    let lsvg = `<svg viewBox="0 0 620 225" class="chart" role="img" aria-label="Total loss per training round">`;
+    [0, 2, 4, maxL].forEach((v) => {
+      const y = 190 - (v / maxL) * 145;
+      lsvg += `<line x1="62" y1="${y}" x2="588" y2="${y}" stroke="var(--line)" stroke-dasharray="4 3"/><text x="52" y="${y + 4}" font-size="10.5" fill="var(--muted)" text-anchor="end">${v}</text>`;
+    });
+    lsvg += `<path d="M ${lxs.map((x, i) => `${x} ${lys[i]}`).join(" L ")}" fill="none" stroke="#486b8a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`;
+    log.forEach((item, i) => {
+      const active = i === roundIndex;
+      lsvg += `<circle data-ldot="${i}" cx="${lxs[i]}" cy="${lys[i]}" r="${active ? 8 : 5.5}" fill="${active ? "#225840" : "#486b8a"}" stroke="var(--surface)" stroke-width="2"><title>Round ${item.round_num}: loss ${item.total_loss}</title></circle>
+               <text x="${lxs[i]}" y="${lys[i] - 13}" text-anchor="middle" fill="var(--ink)" font-size="11" font-weight="${active ? "700" : "500"}">${item.total_loss}</text>
+               <text x="${lxs[i]}" y="213" text-anchor="middle" fill="var(--muted)" font-size="11">R${item.round_num}</text>`;
+    });
+    lsvg += `</svg>`;
+    $("#learningLossChart").innerHTML = lsvg;
+    $$("#learningLossChart [data-ldot]").forEach((dot) => {
+      dot.onclick = () => { stopLoopAuto(); roundIndex = Number(dot.getAttribute("data-ldot")); loopStep = 2; renderLearning(); };
+    });
+  }
+
+  // ---------- 4B. TECHNOLOGY & ALGORITHM EXPLORER ----------
+  function renderTech() {
+    // Real empirical Phase 1 benchmark from docs/FEASIBILITY_REPORT.md (30 random trials each)
+    const benches = [
+      { label: "Fixed-8 subset", pct: 0.0, ok: "0/30", ms: "33ms", chosen: false },
+      { label: "Center-row DFS", pct: 10.0, ok: "3/30", ms: "502ms", chosen: false },
+      { label: "Beam search (w=12)", pct: 13.3, ok: "4/30", ms: "253ms", chosen: false },
+      { label: "Random greedy", pct: 86.7, ok: "26/30", ms: "241ms", chosen: false },
+      { label: "Joint DFS (free/edge)", pct: 96.7, ok: "29/30", ms: "158ms", chosen: true },
+    ];
+    let svg = `<svg viewBox="0 0 680 230" class="chart" role="img" aria-label="Crossword solver feasibility benchmark">`;
+    benches.forEach((b, i) => {
+      const y = 20 + i * 40;
+      const w = Math.max(4, (b.pct / 100) * 355);
+      svg += `<text x="175" y="${y + 18}" text-anchor="end" font-size="12.5" font-weight="${b.chosen ? "700" : "500"}" fill="var(--ink)">${b.label}</text>
+              <rect x="190" y="${y + 4}" width="355" height="22" rx="6" fill="var(--surface2)"/>
+              <rect x="190" y="${y + 4}" width="${w}" height="22" rx="6" fill="${b.chosen ? "#225840" : "#9bb0a2"}"/>
+              <text x="556" y="${y + 19}" font-size="12" font-weight="${b.chosen ? "700" : "500"}" fill="${b.chosen ? "var(--green)" : "var(--muted)"}">${b.ok} (${b.pct.toFixed(1)}%) · p50 ${b.ms}</text>`;
+    });
+    svg += `</svg>`;
+    $("#gridBenchChart").innerHTML = svg;
+
+    const cards = [
+      {
+        tag: "LLM Model",
+        title: "gemini-3.5-flash",
+        summary: "Fast structured JSON via header auth + thinkingBudget: 0.",
+        why: "Reliable schema adherence, low latency, free-tier accessibility, and direct httpx REST adapter with Retry-After + empty-candidate recovery.",
+        rejected: "gemini-2.5-flash (404 deprecated on new keys), fine-tuning (impossible with only 5 training rounds), heavy SDK wrappers.",
+        evidence: "Verified live across official-v2 training (6m33s), held-out repeated eval (11m43s), and live daily generation (66.9s, 0 retries).",
+      },
+      {
+        tag: "News Grounding",
+        title: "Guardian Open Platform",
+        summary: "Strict UTC publication dates + verbatim quote verification.",
+        why: "Original use-date=published prevents stale/updated articles; full bodies allow persona-gated access and deterministic anti-hallucination quote matching.",
+        rejected: "Scraping paywalled sites, RSS feeds (no historical date archive), unverified search snippets.",
+        evidence: "18 real UTC dates fetched (576 verified articles); honest insufficient_news gate caught early-UTC 2027-01-01 (only 5 articles).",
+      },
+      {
+        tag: "Crossword Engine",
+        title: "Joint Selection + DFS",
+        summary: "Free/edge-biased multi-restart search with letter indexing.",
+        why: "Selecting 8 words first fails 100% of the time on tight 9×9 grids. Joint DFS with edge anchors solves 29/30 (96.7%) in 158ms median — zero stray 2+ letter runs.",
+        rejected: "LLM letter placement (hallucinates coordinates), fixed-8 backtrack (0/30), OR-Tools CP-SAT (unnecessary heavy dependency).",
+        evidence: "100% pass rate on unmodified official check_puzzle.py across official-v2, supplementary, and daily puzzles.",
+      },
+      {
+        tag: "Learning Algorithm",
+        title: "Feedback-Driven Calibration",
+        summary: "Damped bidirectional online control + bounded LLM reflection.",
+        why: "With only 5 rounds, RL/fine-tuning overfits or diverges. Damped updates move parameters smoothly up AND down (Round 4 reversal 0.648 → 0.608) with zero saturation wall.",
+        rejected: "RL / policy gradient (sample-inefficient for n=5), uncontrolled prompt rewriting (loses auditability), unidirectional rules (hits ceiling).",
+        evidence: "Mean unseen loss dropped 3.33 → 1.83 (−45.0%); target-band hits doubled 4/18 → 9/18.",
+      },
+      {
+        tag: "Player Isolation",
+        title: "DTO Firewall + SHA-256 Lock",
+        summary: "PublicPuzzle hides answers; PersonaNewsView strips off-topic bodies.",
+        why: "Prompt rules alone cannot guarantee zero leakage. Separate Pydantic schemas enforce strict information isolation structurally, and SHA-256 hashing proves Player never changed.",
+        rejected: "Sharing full puzzle JSON with prompt instruction 'don't peek', letting Player access Creator memory or past rounds.",
+        evidence: "5 isolation tests in tests/test_player_isolation.py + constant hash 661c4e0ebbf5… across every training & eval round.",
+      },
+      {
+        tag: "Validation & Runtime",
+        title: "Plain Python + Pydantic v2",
+        summary: "Unmodified official check_puzzle.py + zero-framework runtime.",
+        why: "Exactly 2 runtime agents (Creator + fixed Player). Deterministic modules handle news, grids, scoring, and updates cleanly with zero LangGraph overhead.",
+        rejected: "Multi-agent frameworks for deterministic tasks, custom relaxed validators.",
+        evidence: "36/36 pytest passing, ruff clean, live Verify All 4 Puzzles running unmodified check_puzzle.py on Vercel.",
+      },
+    ];
+    $("#techGrid").innerHTML = cards.map((c, idx) => `
+      <details class="tech-card" ${idx < 2 ? "open" : ""}>
+        <summary>
+          <div class="tech-card-head"><h3>${esc(c.title)}</h3><span class="pill good">${esc(c.tag)}</span></div>
+          <p class="small muted" style="margin:0">${esc(c.summary)}</p>
+        </summary>
+        <div class="tech-body">
+          <div><strong>Why chosen:</strong> ${esc(c.why)}</div>
+          <div><strong>Alternatives rejected:</strong> ${esc(c.rejected)}</div>
+          <div><strong>Evidence:</strong> ${esc(c.evidence)}</div>
+        </div>
+      </details>`).join("");
   }
 
   // ---------- 5. EVIDENCE (ANALYTICS) ----------
@@ -710,6 +1004,68 @@
       const pill = l5 < l0 ? '<span class="pill good">Improved</span>' : (l5 === l0 ? '<span class="pill">Tie</span>' : '<span class="pill warn">Regressed</span>');
       return `<tr><td>${esc(p.news_date)}</td><td><code>${esc(p.puzzle_id)}</code></td><td>${l0.toFixed(2)} ± ${(p.v0_std_loss ?? 0).toFixed(2)}</td><td><strong>${l5.toFixed(2)} ± ${(p.v5_std_loss ?? 0).toFixed(2)}</strong></td><td>${p.v0_generic_warnings ?? 0} → ${p.v5_generic_warnings ?? 0}</td><td>${pill}</td></tr>`;
     }).join("") + `</tbody></table>`;
+
+    // Persona-by-persona breakdown (V0 -> V5 across held-out dates)
+    const pGrid = $("#personaBreakdownGrid");
+    if (pGrid) {
+      pGrid.innerHTML = PERSONAS.map((pr) => {
+        const v0s = ab.paired.map((p) => p.v0_scores[pr.id]);
+        const v5s = ab.paired.map((p) => p.v5_scores[pr.id]);
+        const avg = (arr) => (arr.reduce((a, b) => a + b, 0) / Math.max(1, arr.length)).toFixed(2);
+        const inB = (arr) => arr.filter((x) => x >= 5 && x <= 6).length;
+        return `<div class="pbreak-card">
+          <h3>${esc(pr.name)}</h3>
+          <div class="small muted">Miss limit: ${pr.limit}</div>
+          <div class="diff-row" style="margin-top:8px"><span>Avg solved</span><strong>${avg(v0s)} → ${avg(v5s)} / 8</strong></div>
+          <div class="diff-row"><span>Pass-1 in [5–6]</span><strong>${inB(v0s)}/3 → ${inB(v5s)}/3</strong></div>
+          <div class="small muted">V5 scores: ${v5s.join(" · ")}</div>
+        </div>`;
+      }).join("");
+    }
+    renderDownloadCards();
+  }
+
+  function renderDownloadCards() {
+    const grid = $("#downloadGrid");
+    if (!grid) return;
+    const files = [
+      ["final-1.json", "Unseen F1 puzzle + plays", "json"],
+      ["final-2.json", "Unseen F2 puzzle + plays", "json"],
+      ["final-3.json", "Unseen F3 puzzle + plays", "json"],
+      ["supplementary_day_before_2026-12-30.json", "Frozen V5 day-before puzzle", "json"],
+      ["improvement_log.json", "Full 5-round machine log", "json"],
+      ["improvement_log.md", "Readable 5-round summary", "text"],
+      ["ablation_v0_vs_v5.json", "Repeated V0 vs V5 stats", "json"],
+      ["validation_report.md", "Official checker output", "text"],
+      ["technical_report.pdf", "1-page technical report", "pdf"],
+    ];
+    grid.innerHTML = files.map(([name, desc, kind]) => `
+      <div class="dl-card">
+        <strong>${esc(name)}</strong>
+        <span class="small muted">${esc(desc)}</span>
+        <div class="actions" style="margin-top:auto">
+          ${kind === "pdf"
+            ? `<a class="btn" href="/api/download/${encodeURIComponent(name)}?inline=1" target="_blank" rel="noopener">Open PDF</a>`
+            : `<button class="btn" type="button" data-preview-file="${esc(name)}">Inspect</button>`}
+          <a class="btn primary" href="/api/download/${encodeURIComponent(name)}" download>↓ Download</a>
+        </div>
+      </div>`).join("");
+    $$("[data-preview-file]").forEach((btn) => {
+      btn.onclick = async () => {
+        const name = btn.dataset.previewFile;
+        $("#previewTitle").textContent = name;
+        $("#previewDownloadLink").href = `/api/download/${encodeURIComponent(name)}`;
+        $("#previewBody").textContent = "Loading…";
+        $("#previewModal").classList.add("open");
+        try {
+          const res = await fetch(`/api/download/${encodeURIComponent(name)}?inline=1`);
+          const txt = await res.text();
+          $("#previewBody").textContent = txt.length > 22000 ? `${txt.slice(0, 22000)}\n\n… (truncated preview — click Download for full file)` : txt;
+        } catch (e) {
+          $("#previewBody").textContent = `Error: ${e.message}`;
+        }
+      };
+    });
   }
 
   function renderValidatorCards(checking) {
@@ -1305,6 +1661,12 @@
     $("#replayReset").onclick = () => { stopReplay(); step = 0; renderArena(); };
     $("#replayScrub").oninput = (e) => { stopReplay(); step = Number(e.target.value); renderArena(); };
     $("#replaySpeed").onchange = () => { if (playing) { stopReplay(); toggleReplay(); } };
+    $("#loopPlayBtn").onclick = toggleLoopAuto;
+    $("#loopPrevBtn").onclick = () => { stopLoopAuto(); roundIndex = Math.max(0, roundIndex - 1); loopStep = 3; renderLearning(); };
+    $("#loopNextBtn").onclick = () => { stopLoopAuto(); roundIndex = Math.min(Math.max(0, (runData?.improvement_log || []).length - 1), roundIndex + 1); loopStep = 3; renderLearning(); };
+    $("#loopSpeed").onchange = () => { if (loopPlaying) { stopLoopAuto(); toggleLoopAuto(); } };
+    $("#previewCloseBtn").onclick = () => $("#previewModal").classList.remove("open");
+    $("#previewModal").onclick = (e) => { if (e.target === $("#previewModal")) $("#previewModal").classList.remove("open"); };
 
     $("#validateAllBtn").onclick = verifyAllSubmissions;
     $("#checkGame").onclick = () => {

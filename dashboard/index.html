@@ -23,6 +23,7 @@
     <button class="nav-button" data-page="arena" type="button"><span class="nav-icon">◎</span><span class="nav-text">Agent Arena</span></button>
     <button class="nav-button" data-page="creator" type="button"><span class="nav-icon">▦</span><span class="nav-text">Creator</span></button>
     <button class="nav-button" data-page="learning" type="button"><span class="nav-icon">↗</span><span class="nav-text">Learning Lab</span></button>
+    <button class="nav-button" data-page="tech" type="button"><span class="nav-icon">⌘</span><span class="nav-text">Tech &amp; Algos</span></button>
     <button class="nav-button" data-page="proof" type="button"><span class="nav-icon">▥</span><span class="nav-text">Evidence</span></button>
     <button class="nav-button" data-page="play" type="button"><span class="nav-icon">▧</span><span class="nav-text">Play</span></button>
 
@@ -222,6 +223,8 @@
           <select class="select" id="creatorPuzzleSelect" aria-label="Choose crossword"></select>
         </div>
 
+        <div class="craft-strip" id="creatorCraftStrip"></div>
+
         <div class="split">
           <div class="panel board-panel">
             <div class="board-top">
@@ -241,51 +244,137 @@
         <div class="two" id="validationList"></div>
       </section>
 
-      <!-- 4. LEARNING LAB -->
+      <!-- 4. SELF-IMPROVEMENT LEARNING LAB -->
       <section class="page" id="page-learning">
         <div class="page-head">
           <div>
-            <div class="eyebrow">Five rounds of feedback</div>
-            <h1>Learning Lab</h1>
-            <p>Click any round to see why difficulty moved up — or reversed downward.</p>
+            <div class="eyebrow">Autonomous closed loop · zero manual edits</div>
+            <h1>Self-Improvement Loop</h1>
+            <p>Watch how gameplay feedback automatically updates the Creator’s strategy from <strong>V0 → V5</strong> while the Player stays strictly frozen.</p>
           </div>
-          <span class="pill good" id="learningRunPill">official-v2</span>
+          <div class="actions">
+            <span class="pill good" id="learningRunPill">official-v2</span>
+            <span class="pill" id="learningHashPill" title="Constant Player prompt + persona SHA-256">Player locked</span>
+          </div>
         </div>
 
-        <div class="rounds" id="roundsRow"></div>
-
-        <div class="split" style="margin-top:14px">
-          <div class="panel pad">
-            <div class="eyebrow" id="roundLabel"></div>
-            <h2 class="card-h2">Player performance</h2>
-            <div class="small muted">Green band = target 5–6 words out of 8</div>
-            <div id="roundScores"></div>
-            <div class="note" id="roundReason"></div>
+        <!-- Animated 5-Node Feedback Loop Controller -->
+        <div class="panel loop-card">
+          <div class="loop-controls">
+            <div class="actions">
+              <button class="btn lime" id="loopPlayBtn" type="button">▶ Animate V0 → V5</button>
+              <button class="btn icon" id="loopPrevBtn" type="button" title="Previous round">‹</button>
+              <button class="btn icon" id="loopNextBtn" type="button" title="Next round">›</button>
+              <select class="select" id="loopSpeed" aria-label="Loop animation speed">
+                <option value="2200">0.75×</option>
+                <option value="1400" selected>1×</option>
+                <option value="750">2×</option>
+              </select>
+            </div>
+            <span class="small muted" id="loopStatusText">Click Play to watch all 5 rounds adapt automatically</span>
           </div>
+          <div class="loop-nodes" id="loopNodes">
+            <div class="lnode" data-lstep="0"><b>1</b><span>News &amp; Puzzle</span><small>Creator builds</small></div>
+            <div class="lnode" data-lstep="1"><b>2</b><span>3 Personas Play</span><small>Frozen Player</small></div>
+            <div class="lnode" data-lstep="2"><b>3</b><span>Feedback &amp; Verdict</span><small>Target: 5–6/8</small></div>
+            <div class="lnode" data-lstep="3"><b>4</b><span>Strategy Update</span><small>Vₙ → Vₙ₊₁</small></div>
+            <div class="lnode" data-lstep="4"><b>5</b><span>Next Round Impact</span><small>Causal effect</small></div>
+          </div>
+          <div class="loop-return">↺ feedback feeds next day’s Creator automatically — zero LLM weight retraining</div>
+        </div>
+
+        <div class="rounds" id="roundsRow" style="margin-top:14px"></div>
+
+        <!-- 3-Column Complete Round Story -->
+        <div class="loop-story-grid" style="margin-top:14px">
+          <!-- Column 1: Real Round Crossword -->
+          <div class="panel board-panel">
+            <div class="board-top">
+              <span class="eyebrow" style="margin:0" id="loopPuzzleLabel">Round puzzle</span>
+              <span class="pill" id="loopPuzzleMeta">9×9</span>
+            </div>
+            <div class="board mini-round-board" id="loopMiniBoard" aria-label="Generated round crossword"></div>
+            <div class="loop-craft-row" id="loopCraftStats"></div>
+            <div class="actions" style="width:100%;justify-content:center">
+              <button class="btn" id="loopOpenArena" type="button">Replay in Arena →</button>
+              <button class="btn" id="loopOpenCreator" type="button">Inspect clues</button>
+            </div>
+          </div>
+
+          <!-- Column 2: Persona Scores + Gameplay Feedback -->
           <div class="panel pad">
-            <div class="eyebrow">Creator strategy</div>
-            <h2 class="card-h2">Difficulty calibration</h2>
+            <div class="board-top" style="margin-bottom:6px">
+              <div class="eyebrow" style="margin:0" id="roundLabel"></div>
+              <span class="pill" id="roundVerdictPill">—</span>
+            </div>
+            <h2 class="card-h2">3 Personas &amp; Feedback</h2>
+            <div class="small muted">Green band = target 5–6 solved out of 8 (* = gave up)</div>
+            <div id="roundScores"></div>
+            <div class="field-label" style="margin-top:12px">Gameplay feedback received by Creator</div>
+            <div class="note" id="roundReason"></div>
+            <div class="chip-row" id="roundFailureChips" style="margin-top:8px"></div>
+            <p class="small muted" id="roundUncertainty" style="margin:8px 0 0"></p>
+          </div>
+
+          <!-- Column 3: Before -> After Strategy Update -->
+          <div class="panel pad">
+            <div class="eyebrow">What changed &amp; why</div>
+            <h2 class="card-h2">Strategy Update</h2>
             <div class="delta" id="difficultyDelta"></div>
             <div class="diff-bar-wrap">
-              <div class="score-bar" style="height:14px"><i id="difficultyFill" class="good"></i></div>
-              <div class="small muted diff-labels"><span>Easier</span><span>Harder</span></div>
+              <div class="score-bar no-band" style="height:12px"><i id="difficultyFill" class="good"></i></div>
+              <div class="small muted diff-labels"><span>Easier (0.0)</span><span>Harder (1.0)</span></div>
             </div>
-            <div class="note" id="learningNote" style="margin-top:14px"></div>
+            <div id="paramCompareList" style="margin-top:12px"></div>
+            <div class="note" id="learningNote" style="margin-top:10px"></div>
           </div>
         </div>
 
-        <div class="section-title"><h2>The learning trajectory</h2><p>Click any dot to jump to that round</p></div>
-        <div class="panel pad"><div id="learningChart"></div></div>
+        <!-- Exact Applied Changes + Causal Effect on Next Round -->
+        <div class="split" style="margin-top:14px">
+          <div class="panel pad">
+            <div class="eyebrow">Audit log · exact diffs</div>
+            <h2 class="card-h2">Applied Strategy Changes</h2>
+            <div id="appliedChangesList"></div>
+          </div>
+          <div class="panel pad">
+            <div class="eyebrow">Causal check</div>
+            <h2 class="card-h2">Effect on Next Puzzle</h2>
+            <div id="nextRoundImpact"></div>
+          </div>
+        </div>
 
-        <details class="panel pad detail-toggle" style="margin-top:16px">
-          <summary>Inspect strategy rules, topic quotas &amp; parameter shifts</summary>
-          <div class="detail-body" id="learningDeepDive"></div>
-        </details>
+        <div class="section-title"><h2>Evolution from V0 to V5</h2><p>Click any dot to jump directly to that round</p></div>
+        <div class="split">
+          <div class="panel pad"><div class="small muted" style="margin-bottom:6px"><strong>Difficulty target (V0 → V5)</strong> · amber dot = downward reversal</div><div id="learningChart"></div></div>
+          <div class="panel pad"><div class="small muted" style="margin-bottom:6px"><strong>Total target-deviation loss (R1 → R5)</strong> · 0 = perfect</div><div id="learningLossChart"></div></div>
+        </div>
+
+        <div class="section-title"><h2>Active strategy rules &amp; avoided patterns</h2><p id="activeRulesVer">Updated automatically</p></div>
+        <div class="panel pad"><div class="two" id="learningRulesGrid"></div></div>
 
         <div class="two" style="margin-top:14px">
-          <div class="panel pad"><strong>Creator changes</strong><p class="muted" style="margin:6px 0 0">Updates its persistent strategy file — never the LLM weights.</p></div>
-          <div class="panel pad"><strong>Player never changes</strong><p class="muted" style="margin:6px 0 0">Fixed persona rules, info firewall, and miss limits across all rounds.</p></div>
+          <div class="panel pad"><strong>Creator changes</strong><p class="muted" style="margin:6px 0 0">Updates its bounded, auditable <code>CreatorState</code> strategy file — never the underlying LLM weights.</p></div>
+          <div class="panel pad"><strong>Player never changes</strong><p class="muted" style="margin:6px 0 0">Fixed persona rules, topic-gated info firewall, and miss limits across all 5 rounds.</p></div>
         </div>
+      </section>
+
+      <!-- 4B. TECHNOLOGY & ALGORITHM EXPLORER -->
+      <section class="page" id="page-tech">
+        <div class="page-head">
+          <div>
+            <div class="eyebrow">Engineering decisions</div>
+            <h1>Tech &amp; Algorithms.</h1>
+            <p>Which tools, models, and algorithms power this engine — what we tested, rejected, and why.</p>
+          </div>
+          <span class="pill good">Evidence-backed choices</span>
+        </div>
+
+        <div class="section-title" style="margin-top:0"><h2>Why this crossword solver?</h2><p>Phase 1 benchmark · 30 random trials per algorithm · check_puzzle.py verified</p></div>
+        <div class="panel pad" id="gridBenchChart"></div>
+
+        <div class="section-title"><h2>Architecture &amp; Model Choices</h2><p>Click any card to inspect rationale &amp; rejected alternatives</p></div>
+        <div class="tech-grid" id="techGrid"></div>
       </section>
 
       <!-- 5. EVIDENCE (ANALYTICS) -->
@@ -307,6 +396,9 @@
           <div class="panel pad"><div id="personaBandChart"></div></div>
         </div>
 
+        <div class="section-title"><h2>Persona breakdown (V0 → V5)</h2><p>Mean solves across held-out unseen dates</p></div>
+        <div class="panel pad"><div id="personaBreakdownGrid" class="persona-break-grid"></div></div>
+
         <div class="section-title"><h2>Paired unseen-date results</h2><p>Repeated player passes (μ±σ)</p></div>
         <div class="panel table-wrap" id="proofTableWrap"></div>
 
@@ -315,6 +407,19 @@
           <button class="btn primary" id="validateAllBtn" type="button">Verify All 4 Puzzles</button>
         </div>
         <div class="validator-grid" id="validatorGrid"></div>
+
+        <div class="section-title"><h2>Inspect &amp; download real artifacts</h2><p>Verify every metric yourself from the raw files</p></div>
+        <div class="download-grid" id="downloadGrid"></div>
+
+        <div class="section-title"><h2>Honest limitations</h2></div>
+        <div class="panel pad">
+          <div class="limits-grid">
+            <div><strong>Small sample (n=3 unseen dates)</strong><p class="small muted" style="margin:3px 0 0">Repeated passes (18 persona-slots/creator) show variance per puzzle, not formal statistical significance.</p></div>
+            <div><strong>LLM player ≠ real human reader</strong><p class="small muted" style="margin:3px 0 0">Pretraining encodes world knowledge beyond headline-only text, and single-pass ordering cannot skip &amp; revisit clues.</p></div>
+            <div><strong>Single news source</strong><p class="small muted" style="margin:3px 0 0">Guardian Open Platform skews slightly UK/international, though strong on sport, culture, politics, and tech.</p></div>
+            <div><strong>Minor nondeterminism</strong><p class="small muted" style="margin:3px 0 0">LLM decoding retains slight run-to-run variation even at temperature=0.</p></div>
+          </div>
+        </div>
       </section>
 
       <!-- 6. PLAY CROSSWORD -->
@@ -461,6 +566,19 @@
       <button class="btn" id="calTodayBtn" type="button">Today (UTC)</button>
       <button class="btn primary" id="calLatestBtn" type="button">Latest ready puzzle</button>
     </div>
+  </div>
+</div>
+
+<div id="previewModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="previewTitle">
+  <div class="modal-box preview-modal-box">
+    <div class="cal-head">
+      <h2 id="previewTitle" style="margin:0;font-size:20px">Artifact Preview</h2>
+      <div class="actions">
+        <a class="btn primary" id="previewDownloadLink" href="#" download>↓ Download</a>
+        <button class="btn icon" id="previewCloseBtn" type="button" aria-label="Close preview">×</button>
+      </div>
+    </div>
+    <pre class="artifact-pre" id="previewBody"></pre>
   </div>
 </div>
 
