@@ -3,8 +3,10 @@
 .env.*
 !.env.example
 
-# Copyrighted fetched news article caches (regenerate locally via `python main.py fetch-news`)
+# Copyrighted fetched news article caches & runtime daily puzzle caches
 data/news/
+data/daily/
+data/daily_human_stats.json
 
 # Python / tool caches
 __pycache__/

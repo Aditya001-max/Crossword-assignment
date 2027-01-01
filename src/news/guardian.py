@@ -25,6 +25,11 @@ TOPIC_SECTIONS: dict[Topic, str] = {
     "other": "science|environment|travel|lifeandstyle|books",
 }
 
+TOPIC_FALLBACK_SECTIONS: dict[Topic, str] = {
+    "entertainment": "artanddesign|games|books|media|fashion",
+    "current_affairs": "uk-news|us-news|money|society",
+}
+
 
 class NewsProvider(Protocol):
     def fetch_day(self, news_date: str, per_topic: int = 8) -> NewsCorpus: ...
@@ -120,15 +125,18 @@ class GuardianNewsClient:
             "show-fields": "headline,standfirst,bodyText",
         }
         headers = {"api-key": self._api_key}
-        for backoff in (0.0, 2.0, 5.0):
+        last_err: str = "unknown"
+        for backoff in (0.0, 2.0, 5.0, 10.0):
             if backoff:
                 time.sleep(backoff)
             self._throttle()
             try:
                 resp = client.get(GUARDIAN_SEARCH_URL, params=params, headers=headers)
-            except httpx.TransportError:
+            except httpx.TransportError as exc:
+                last_err = str(exc)[:120]
                 continue
             if resp.status_code in (429, 500, 502, 503, 504):
+                last_err = f"HTTP {resp.status_code}"
                 continue
             if resp.status_code >= 400:
                 raise RuntimeError(
@@ -136,7 +144,7 @@ class GuardianNewsClient:
                     f"{redact_secret(resp.text[:250], self._api_key)}"
                 )
             return resp.json().get("response", {}).get("results", [])
-        raise RuntimeError(f"Guardian API retries exhausted for {news_date} ({sections})")
+        raise RuntimeError(f"Guardian API retries exhausted for {news_date} ({sections}): {last_err}")
 
     def fetch_day(
         self, news_date: str, per_topic: int = 8, force_refresh: bool = False
@@ -194,12 +202,51 @@ class GuardianNewsClient:
         if not articles:
             raise RuntimeError(f"No verified Guardian articles found for {news_date}.")
 
-        # Confirm coverage for all 3 persona topics
+        # Fallback section check strictly for same UTC date if a required persona topic came up empty
         present = {a.topic for a in articles}
         missing = {"sports", "entertainment", "current_affairs"} - present
         if missing:
+            with httpx.Client(timeout=self._timeout) as client:
+                for mtopic in sorted(missing):
+                    fb_sec = TOPIC_FALLBACK_SECTIONS.get(mtopic)  # type: ignore[arg-type]
+                    if not fb_sec:
+                        continue
+                    for item in self._request_section(client, news_date, fb_sec, page_size=per_topic * 2):
+                        pub_date = str(item.get("webPublicationDate", ""))[:10]
+                        if pub_date != news_date:
+                            continue
+                        url = str(item.get("webUrl", "")).strip()
+                        if not url.startswith("http") or url in seen_urls:
+                            continue
+                        fields = item.get("fields", {}) or {}
+                        title = sanitize_text(str(fields.get("headline") or item.get("webTitle", "")), max_chars=240)
+                        if not title or title.lower() in seen_titles:
+                            continue
+                        body = sanitize_text(str(fields.get("bodyText") or fields.get("standfirst") or ""), max_chars=1600)
+                        if len(body) < 80:
+                            continue
+                        seen_urls.add(url)
+                        seen_titles.add(title.lower())
+                        articles.append(
+                            NewsArticle(
+                                article_id=f"art-{len(articles) + 1:03d}",
+                                topic=mtopic,  # type: ignore[arg-type]
+                                title=title,
+                                url=url,
+                                published_date=pub_date,
+                                section=str(item.get("sectionId", "")),
+                                body_text=body,
+                                source_provider="guardian_api",
+                            )
+                        )
+                        if sum(1 for a in articles if a.topic == mtopic) >= 3:
+                            break
+            present = {a.topic for a in articles}
+            missing = {"sports", "entertainment", "current_affairs"} - present
+        if missing:
+            counts = {t: sum(1 for a in articles if a.topic == t) for t in ("sports", "entertainment", "current_affairs", "other")}
             raise RuntimeError(
-                f"Guardian corpus for {news_date} missing required persona topics: {sorted(missing)}"
+                f"Guardian corpus for {news_date} missing required persona topics: {sorted(missing)} (counts={counts})"
             )
 
         corpus = NewsCorpus(

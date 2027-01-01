@@ -15,6 +15,7 @@ from __future__ import annotations
 import argparse
 import json
 import mimetypes
+import os
 import re
 import sys
 import threading
@@ -34,6 +35,7 @@ if str(PROJECT_ROOT) not in sys.path:
 from src.agents import CreatorAgent, FixedPlayerAgent  # noqa: E402
 from src.config import (  # noqa: E402
     CONFIG_DIR,
+    DATA_DAILY_DIR,
     DATA_NEWS_DIR,
     EXPERIMENTS_DIR,
     STATE_DIR,
@@ -41,10 +43,21 @@ from src.config import (  # noqa: E402
     Settings,
 )
 from src.crossword import check_submission_with_official, run_official_check_puzzle  # noqa: E402
+from src.daily import (  # noqa: E402
+    current_utc_date,
+    generate_or_load_daily_puzzle,
+    get_generation_status,
+    list_daily_archive,
+    load_daily_record,
+    record_human_score,
+    resolve_frozen_creator_state_path,
+)
 from src.evaluation import summarize_round_losses, to_submission_puzzle  # noqa: E402
 from src.learning import CreatorLearner, load_creator_state, save_creator_state  # noqa: E402
 from src.llm import build_llm_client  # noqa: E402
 from src.news import load_corpus  # noqa: E402
+
+DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 DASHBOARD_DIR = Path(__file__).resolve().parent
 INDEX_HTML = DASHBOARD_DIR / "index.html"
@@ -83,6 +96,42 @@ def _resolve_run_dirs(run_id: str) -> tuple[Path, Path] | None:
     if not SAFE_ID_RE.fullmatch(run_id):
         return None
     return EXPERIMENTS_DIR / run_id, STATE_DIR / "runs" / run_id
+
+
+def _load_news_summary(news_date: str) -> dict[str, Any]:
+    """Return safe headline-only summary + topic distribution (no copyrighted full article bodies)."""
+    if not DATE_RE.fullmatch(news_date):
+        return {"available": False, "news_date": news_date, "error": "Invalid date format"}
+    corpus_path = DATA_NEWS_DIR / f"{news_date}.json"
+    if not corpus_path.is_file():
+        return {
+            "available": False,
+            "news_date": news_date,
+            "note": "Local news cache not present (regenerate via python main.py fetch-news).",
+            "topic_counts": {},
+            "headlines": [],
+        }
+    data = json.loads(corpus_path.read_text(encoding="utf-8"))
+    counts: dict[str, int] = {}
+    headlines: list[dict[str, str]] = []
+    for art in data.get("articles", []):
+        t = str(art.get("topic", "other"))
+        counts[t] = counts.get(t, 0) + 1
+        headlines.append({
+            "article_id": str(art.get("article_id", "")),
+            "topic": t,
+            "title": str(art.get("title", "")),
+            "url": str(art.get("url", "")),
+            "published_date": str(art.get("published_date", news_date)),
+        })
+    return {
+        "available": True,
+        "news_date": news_date,
+        "total_articles": len(headlines),
+        "topic_counts": counts,
+        "headlines": headlines,
+        "source_provider": str(data.get("source_provider", "guardian_api")),
+    }
 
 
 def _load_run_payload(run_id: str) -> dict[str, Any] | None:
@@ -130,6 +179,14 @@ def _load_run_payload(run_id: str) -> dict[str, Any] | None:
         "ablation": _safe_json(exp_dir / "ablation_v0_vs_v5.json"),
         "states": states,
         "puzzles": puzzles,
+        "personas": _safe_json(CONFIG_DIR / "personas.json") or [],
+        "news_summaries": {
+            d: _load_news_summary(d)
+            for d in sorted({
+                *((p.get("submission") or p.get("private") or {}).get("news_date", "") for p in puzzles),
+            })
+            if DATE_RE.fullmatch(d)
+        },
     }
 
 
@@ -302,6 +359,7 @@ class LiveExperimentManager:
                     corpus=corpus,
                     state=state,
                     seed_offset=idx * 31,
+                    on_event=lambda stg, msg, det: self._emit(f"creator:{stg}", msg, det),
                 )
                 self._emit(
                     "creator",
@@ -418,6 +476,11 @@ class DashboardHandler(BaseHTTPRequestHandler):
         parsed = urlparse(self.path)
         path = parsed.path
 
+        if path == "/favicon.ico":
+            self.send_response(HTTPStatus.NO_CONTENT)
+            self.end_headers()
+            return
+
         if path == "/" or path == "/index.html":
             data = INDEX_HTML.read_bytes()
             ctype = mimetypes.guess_type(str(INDEX_HTML))[0] or "text/html"
@@ -426,6 +489,73 @@ class DashboardHandler(BaseHTTPRequestHandler):
             self.send_header("Content-Length", str(len(data)))
             self.end_headers()
             self.wfile.write(data)
+            return
+
+        if path in {"/styles.css", "/app.js"}:
+            asset = DASHBOARD_DIR / path.lstrip("/")
+            if not asset.is_file():
+                self._send_json({"error": "Not found"}, HTTPStatus.NOT_FOUND)
+                return
+            data = asset.read_bytes()
+            ctype = "text/css" if path.endswith(".css") else "application/javascript"
+            self.send_response(HTTPStatus.OK)
+            self.send_header("Content-Type", f"{ctype}; charset=utf-8")
+            self.send_header("Content-Length", str(len(data)))
+            self.end_headers()
+            self.wfile.write(data)
+            return
+
+        if path == "/api/health":
+            settings = Settings()
+            v5_path = resolve_frozen_creator_state_path()
+            self._send_json({
+                "ok": True,
+                "utc_date": current_utc_date(),
+                "has_guardian_key": bool(settings.guardian_api_key),
+                "has_llm_key": bool(settings.require_llm_key()) and settings.llm_provider != "mock",
+                "llm_provider": settings.llm_provider,
+                "llm_model": settings.llm_model,
+                "trained_v5_available": v5_path.name == "creator_state_v5.json",
+                "cached_daily_count": len(list_daily_archive(DATA_DAILY_DIR)),
+            })
+            return
+
+        if path == "/api/daily/today":
+            today = current_utc_date()
+            rec = load_daily_record(today, DATA_DAILY_DIR)
+            archive = list_daily_archive(DATA_DAILY_DIR)
+            settings = Settings()
+            self._send_json({
+                "utc_date": today,
+                "available": rec is not None,
+                "daily": rec,
+                "latest_daily_date": archive[0]["date"] if archive else None,
+                "has_keys": bool(settings.guardian_api_key) and bool(settings.require_llm_key()) and settings.llm_provider != "mock",
+                "generation": get_generation_status(today),
+            })
+            return
+
+        if path == "/api/daily/archive":
+            cached_news = sorted((p.stem for p in DATA_NEWS_DIR.glob("*.json")), reverse=True) if DATA_NEWS_DIR.is_dir() else []
+            self._send_json({
+                "utc_date": current_utc_date(),
+                "daily": list_daily_archive(DATA_DAILY_DIR),
+                "cached_news_dates": cached_news,
+            })
+            return
+
+        if path.startswith("/api/daily/generation-status/"):
+            d = path[len("/api/daily/generation-status/"):]
+            self._send_json(get_generation_status(d))
+            return
+
+        if path.startswith("/api/daily/"):
+            d = path[len("/api/daily/"):]
+            rec = load_daily_record(d, DATA_DAILY_DIR)
+            if rec is None:
+                self._send_json({"error": f"No cached daily puzzle for {d}"}, HTTPStatus.NOT_FOUND)
+                return
+            self._send_json(rec)
             return
 
         if path == "/api/runs":
@@ -452,6 +582,11 @@ class DashboardHandler(BaseHTTPRequestHandler):
             self._send_json(payload)
             return
 
+        if path.startswith("/api/news-summary/"):
+            news_date = path[len("/api/news-summary/"):]
+            self._send_json(_load_news_summary(news_date))
+            return
+
         if path == "/api/submission":
             self._send_json(_load_submission_payload())
             return
@@ -465,6 +600,29 @@ class DashboardHandler(BaseHTTPRequestHandler):
     def do_POST(self) -> None:  # noqa: N802
         path = urlparse(self.path).path
         body = self._read_json_body()
+
+        if path == "/api/daily/generate":
+            target_date = str(body.get("date") or current_utc_date()).strip()
+            result = generate_or_load_daily_puzzle(target_date, Settings())
+            status_code = HTTPStatus.OK if result.get("ok") else (
+                HTTPStatus.BAD_REQUEST if result.get("status") in {"invalid_date", "future_date"} else HTTPStatus.UNPROCESSABLE_ENTITY
+            )
+            self._send_json(result, status_code)
+            return
+
+        if path.startswith("/api/daily/") and path.endswith("/human-score"):
+            d = path[len("/api/daily/"):-len("/human-score")]
+            try:
+                stats = record_human_score(
+                    d,
+                    solved=int(body.get("solved", 0)),
+                    elapsed_s=int(body.get("elapsed_s", 0)),
+                    reveals=int(body.get("reveals", 0)),
+                )
+                self._send_json({"ok": True, "human_stats": stats})
+            except Exception as exc:
+                self._send_json({"ok": False, "error": str(exc)}, HTTPStatus.BAD_REQUEST)
+            return
 
         if path == "/api/live/start":
             ok, msg = LIVE_MGR.start(str(body.get("run_id", "")), list(body.get("dates", [])))
@@ -503,15 +661,16 @@ def create_server(host: str = "127.0.0.1", port: int = 8765) -> ThreadingHTTPSer
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Local interactive dashboard for News Crossword Engine")
-    parser.add_argument("--port", type=int, default=8765)
+    parser = argparse.ArgumentParser(description="Crossword AI Studio server")
+    parser.add_argument("--host", type=str, default=os.environ.get("HOST", "127.0.0.1"))
+    parser.add_argument("--port", type=int, default=int(os.environ.get("PORT", "8765")))
     parser.add_argument("--no-open", action="store_true")
     args = parser.parse_args()
 
-    server = create_server("127.0.0.1", args.port)
-    url = f"http://127.0.0.1:{args.port}"
-    print(f"Crossword Engine Dashboard running at {url} (Ctrl+C to stop)")
-    if not args.no_open:
+    server = create_server(args.host, args.port)
+    url = f"http://{args.host}:{args.port}"
+    print(f"Crossword AI Studio running at {url} (Ctrl+C to stop)")
+    if not args.no_open and args.host in {"127.0.0.1", "localhost"}:
         threading.Timer(0.6, lambda: webbrowser.open(url)).start()
     try:
         server.serve_forever()

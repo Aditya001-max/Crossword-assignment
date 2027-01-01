@@ -11,6 +11,8 @@ from __future__ import annotations
 
 import re
 from collections import Counter
+from collections.abc import Callable
+from typing import Any
 
 from pydantic import BaseModel, Field
 
@@ -190,21 +192,29 @@ class CreatorAgent:
 
     def _filter_raw_candidates(
         self, raw: _CandidateBatch, corpus: NewsCorpus
-    ) -> list[WordCandidate]:
+    ) -> tuple[list[WordCandidate], dict[str, int]]:
         art_by_id = {a.article_id: a for a in corpus.articles}
         valid: list[WordCandidate] = []
         seen_answers: set[str] = set()
+        drops: Counter[str] = Counter()
         for rc in raw.candidates:
             ans = rc.answer.strip().upper()
-            if not re.fullmatch(r"[A-Z]{3,9}", ans) or ans in seen_answers:
+            if not re.fullmatch(r"[A-Z]{3,9}", ans):
+                drops["invalid_format"] += 1
+                continue
+            if ans in seen_answers:
+                drops["duplicate"] += 1
                 continue
             art = art_by_id.get(rc.article_id)
             if art is None or art.published_date != corpus.news_date:
+                drops["bad_article_or_date"] += 1
                 continue
             clue = rc.clue_draft.strip()
             if not clue or clue_leaks_answer(ans, clue):
+                drops["clue_leak_or_empty"] += 1
                 continue
             if not _evidence_in_article(rc.evidence_quote, art):
+                drops["unverified_quote"] += 1
                 continue
             hv = _headline_contains_word(ans, art.title)
             ev = NewsEvidence(
@@ -228,7 +238,7 @@ class CreatorAgent:
                 )
             )
             seen_answers.add(ans)
-        return valid
+        return valid, dict(drops)
 
     def _refine_clues(
         self,
@@ -278,9 +288,23 @@ class CreatorAgent:
         seed_offset: int = 0,
         refine_clues: bool = True,
         max_pool_attempts: int = 3,
+        on_event: Callable[[str, str, dict[str, Any]], None] | None = None,
     ) -> PrivatePuzzle:
         """Create one validated PrivatePuzzle from a day's NewsCorpus using CreatorState."""
+
+        def _emit(stage: str, message: str, detail: dict[str, Any] | None = None) -> None:
+            if on_event is not None:
+                on_event(stage, message, detail or {})
+
+        topic_counts = Counter(a.topic for a in corpus.articles)
+        _emit(
+            "news",
+            f"Loaded {len(corpus.articles)} verified articles for {corpus.news_date}.",
+            {"news_date": corpus.news_date, "total_articles": len(corpus.articles), "topics": dict(topic_counts)},
+        )
+
         last_err: Exception | None = None
+        accumulated: dict[str, WordCandidate] = {}
         for attempt in range(max_pool_attempts):
             prompt = self._build_extraction_prompt(corpus, state)
             if attempt > 0:
@@ -289,15 +313,50 @@ class CreatorAgent:
                     f"connected 9x9, 8-word grid without accidental touching letters. Include more "
                     f"4-to-7-letter common words with lots of vowels and consonants (E, A, T, R, S, N, I, O)."
                 )
-            raw_batch = self._llm.generate_json(
-                system_prompt=self._system_prompt,
-                user_prompt=prompt,
-                response_model=_CandidateBatch,
-                temperature=self._temperature,
-                purpose="creator_extract_candidates",
+            _emit(
+                "candidates",
+                f"Extracting grounded candidates (attempt {attempt + 1}/{max_pool_attempts}, Creator v{state.version})...",
             )
-            valid_cands = self._filter_raw_candidates(raw_batch, corpus)
-            ranked = score_and_rank_candidates(valid_cands, state)
+            try:
+                raw_batch = self._llm.generate_json(
+                    system_prompt=self._system_prompt,
+                    user_prompt=prompt,
+                    response_model=_CandidateBatch,
+                    temperature=self._temperature,
+                    purpose="creator_extract_candidates",
+                )
+            except Exception as exc:
+                last_err = exc
+                _emit("candidates", f"Candidate extraction retry on attempt {attempt + 1}: {str(exc)[:140]}")
+                continue
+            valid_cands, drops = self._filter_raw_candidates(raw_batch, corpus)
+            # Merge across attempts to preserve valid grounded candidates & boost grid feasibility
+            for vc in valid_cands:
+                if vc.answer not in accumulated:
+                    accumulated[vc.answer] = vc
+            ranked = score_and_rank_candidates(list(accumulated.values()), state)
+            dropped_total = sum(drops.values())
+            _emit(
+                "candidates",
+                f"Verified {len(valid_cands)}/{len(raw_batch.candidates)} candidates ({dropped_total} dropped; pool={len(ranked)} unique).",
+                {
+                    "raw_count": len(raw_batch.candidates),
+                    "accepted_count": len(valid_cands),
+                    "pool_size": len(ranked),
+                    "dropped_count": dropped_total,
+                    "drop_reasons": drops,
+                    "top_ranked": [
+                        {
+                            "answer": c.answer,
+                            "topic": c.topic,
+                            "score": c.composite_score,
+                            "specificity": c.news_specificity,
+                            "headline_visible": c.headline_visible,
+                        }
+                        for c in ranked[:12]
+                    ],
+                },
+            )
             if len(ranked) < 8:
                 last_err = RuntimeError(f"Only {len(ranked)} valid grounded candidates extracted.")
                 continue
@@ -307,17 +366,32 @@ class CreatorAgent:
                     topic_quotas=state.topic_quotas,
                     min_crossings=state.min_crossings,
                     seed=self._seed + seed_offset + attempt * 97,
-                    max_restarts=60,
-                    max_seconds=3.0,
+                    max_restarts=60 if attempt == 0 else 120,
+                    max_seconds=3.0 if attempt == 0 else 6.0,
+                )
+                _emit(
+                    "grid",
+                    f"Constructed valid 9x9 grid with {len(words)} connected words and {grid_obj.crossings_count} crossings.",
+                    {"words": [w.answer for w in words], "crossings": grid_obj.crossings_count},
                 )
                 evidences = [c.evidence for c in placed_cands]
                 if refine_clues:
-                    words = self._refine_clues(words, evidences, state)
+                    _emit("clues", "Refining clues against CreatorState style rules and leak checks...")
+                    try:
+                        words = self._refine_clues(words, evidences, state)
+                    except Exception as exc:
+                        # Safe fallback: pre-validated draft clues already passed leak + grounding checks!
+                        _emit("clues", f"Clue refinement failed ({str(exc)[:100]}); using verified draft clues.")
                 craft = compute_craft_metrics(
                     words,
                     evidences,
                     grid_obj.crossings_count,
                     specificity_scores=[c.news_specificity for c in placed_cands],
+                )
+                _emit(
+                    "clues",
+                    f"Finalized 8 grounded clues (specificity={craft.news_specificity_avg:.2f}, generic_warnings={len(craft.generic_answer_warnings)}).",
+                    {"specificity": craft.news_specificity_avg, "generic_warnings": craft.generic_answer_warnings},
                 )
                 return PrivatePuzzle(
                     puzzle_id=puzzle_id,
@@ -330,6 +404,7 @@ class CreatorAgent:
                 )
             except RuntimeError as exc:
                 last_err = exc
+                _emit("grid", f"Grid search retry needed on attempt {attempt + 1}: {str(exc)[:120]}")
                 continue
         raise RuntimeError(
             f"Creator failed to build valid puzzle {puzzle_id} ({corpus.news_date}) after "

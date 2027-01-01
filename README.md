@@ -101,21 +101,29 @@ python main.py report --run-id official-v2
 
 ---
 
-## Interactive Local Dashboard
+## Crossword AI Studio (Interactive Local Dashboard)
 
-Run `python dashboard/server.py` to explore every saved experiment at `$0` API cost, step through all three personas' guesses, inspect Creator `v0 → v5` parameter updates, play any generated crossword yourself, or run an isolated live test under `experiments/dashboard_runs/` (never modifying `submission/`).
+Run `python dashboard/server.py` (single command, zero extra dependencies, auto-opens `http://127.0.0.1:8765`) to launch **Crossword AI Studio** — designed for low-text, visual interactivity powered 100% by real saved experiments and live backend events (`experiments/dashboard_runs/` only — never modifies `submission/`). Includes animated blinking **Creator & Player** mascots, scrubbing **Agent Arena** replay, clickable **Creator Workshop**, target-band **Learning Lab** (`R1–R5` + Round 4 reversal + collapsible rules), **Evidence** (`Verify All 4 Puzzles`), playable newspaper **Crossword**, **Live Studio**, light/dark modes, and a mobile bottom tab bar.
 
-| Performance Dashboard (`V0` vs `V5`, Learning Curve, Official Checker) | Creator Agent Inspector (`9×9` Grid, Clues, Guardian Sources) |
+| Discover — Light Mode & Animated Robots | Discover — Dark Mode |
 | :---: | :---: |
-| ![Performance Dashboard](docs/screenshots/01_overview.png) | ![Creator Agent](docs/screenshots/02_creator.png) |
+| ![Discover Light Mode](docs/screenshots/01_overview.png) | ![Discover Dark Mode](docs/screenshots/01b_overview_dark.png) |
 
-| Player Agent Step-by-Step Replay (Streak Dots & `GAVE UP`) | Self-Improvement Loop (Round 4 Downward Reversal) |
+| Agent Arena (Scrubber, Mascots & `GAVE UP`) | Creator Workshop (Clickable Grid & 8 Entries) |
 | :---: | :---: |
-| ![Player Replay](docs/screenshots/03_player_replay.png) | ![Self-Improvement Loop](docs/screenshots/04_learning_loop.png) |
+| ![Agent Arena](docs/screenshots/02_agent_playground.png) | ![Creator Workshop](docs/screenshots/08_creator_workshop.png) |
 
-| Interactive Crossword (Play It Yourself) | Live Testing (Start / Pause / Resume / Stop) |
+| Learning Lab (`R1–R5`, Round 4 Reversal, `[5–6]` Band) | Evidence (`V0` vs `V5` & Official Validator) |
 | :---: | :---: |
-| ![Play Crossword](docs/screenshots/05_play_crossword.png) | ![Live Testing](docs/screenshots/06_live_testing.png) |
+| ![Learning Lab](docs/screenshots/03_learning_lab.png) | ![Evidence](docs/screenshots/05_analytics.png) |
+
+| Play Crossword (Live Comparison vs AI Personas) | Live Studio & Responsive Mobile (`390×844`) |
+| :---: | :---: |
+| ![Play Crossword](docs/screenshots/04_play_crossword.png) | ![Live Studio](docs/screenshots/06_live_studio.png) ![Mobile View](docs/screenshots/07_mobile.png) |
+
+| Interactive Month Calendar (Future Dates Disabled) |
+| :---: |
+| ![Interactive Calendar](docs/screenshots/09_calendar.png) |
 
 ---
 
@@ -161,3 +169,35 @@ Run `python dashboard/server.py` to explore every saved experiment at `$0` API c
 - **Simulated player ≠ real reader:** LLM pretraining encodes world facts beyond headline-only text, has weaker intuition for cryptic wordplay/pattern spotting, uses fixed single-pass clue ordering (cannot skip and revisit with crossings), and retains minor nondeterminism even at `temperature=0`.
 - **Single news publisher:** Guardian Open Platform skews slightly UK/international, though strong on cricket, football, films, music, politics, business, and technology.
 - **Security:** All API keys load via `.env` (gitignored), transmit via HTTP headers (never query strings), and are redacted from HTTP error strings (`src/config.py:redact_secret`).
+
+---
+
+## Real Daily Website Mode & Deployment
+
+`Crossword AI Studio` runs three **strictly separated modes**:
+1. **Daily mode (`data/daily/YYYY-MM-DD.json`):** Uses the **frozen trained `V5` creator** (`state/runs/official-v2/creator_state_v5.json`) with **single-flight per-date locking** (one cached puzzle per UTC date, preventing duplicate API spend under concurrent visitors). Stores genuine timestamped execution events (news count, candidate extraction & exact drop reasons, grid crossings, clues, 3-persona guesses, `check_puzzle.py` output). Human gameplay scores live separately in `data/daily_human_stats.json` and **never** affect AI training.
+2. **Training mode (`experiments/dashboard_runs/`):** Autonomous 5-round training (`Load 5-round training` preset in Live Studio or `python main.py train --rounds 5`).
+3. **Frozen Evaluation mode (`official-v2`):** Read-only `V0` vs `V5` unseen-date archive + live unmodified `check_puzzle.py` verification.
+
+### Key HTTP Endpoints
+| Endpoint | Purpose |
+| --- | --- |
+| `GET /api/health` | Readiness probe (`utc_date`, key presence booleans, `trained_v5_available`, cache count) |
+| `GET /api/daily/today` | Current UTC date cache status (zero API spend) |
+| `GET /api/daily/archive` | Lists all cached daily puzzles + human aggregate stats |
+| `GET /api/daily/<YYYY-MM-DD>` | Returns cached daily puzzle with real execution events |
+| `POST /api/daily/generate` | Single-flight live generation via Guardian + Gemini (`{ "date": "YYYY-MM-DD" }`) |
+| `GET /api/daily/generation-status/<date>` | Real-time generation event stream while building |
+| `POST /api/daily/<date>/human-score` | Anonymous aggregate visitor score (isolated from AI training) |
+| `POST /api/live/start` / `pause` / `resume` / `stop` | Isolated Live Studio training run controls |
+| `POST /api/validate` | Runs unmodified `crossword-assignment/check_puzzle.py` |
+
+### Single-Command Launch & Deployment
+```bash
+# Local (default 127.0.0.1:8765)
+python dashboard/server.py
+
+# Production / Container host binding
+HOST=0.0.0.0 PORT=8080 python dashboard/server.py --no-open
+```
+Set `GUARDIAN_API_KEY`, `LLM_PROVIDER`, `LLM_MODEL`, and `GEMINI_API_KEY` as environment variables on your host (Render, Railway, Fly.io, or Cloud Run) and mount a persistent volume at `/app/data` and `/app/state`. Never commit `.env` or runtime caches (`data/news/`, `data/daily/`, `data/daily_human_stats.json` are gitignored).

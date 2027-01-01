@@ -28,10 +28,35 @@ def test_dashboard_routes_security_and_validation() -> None:
     t = threading.Thread(target=srv.serve_forever, daemon=True)
     t.start()
     try:
-        # 1. Serves HTML frontend
+        # 1. Serves HTML frontend & static assets
         code, html = _req(base, "/")
         assert code == 200
         assert "News Crossword Engine" in html
+        assert "Crossword AI Studio" in html
+
+        code, css = _req(base, "/styles.css")
+        assert code == 200
+        assert "--accent" in css
+
+        code, js = _req(base, "/app.js")
+        assert code == 200
+        assert "initStudio" in js or "loadRun" in js
+
+        code, fav = _req(base, "/favicon.ico")
+        assert code == 204
+        assert fav == ""
+
+        # 1b. News summary returns headlines/topic counts only (no full article bodies)
+        code, raw_news = _req(base, "/api/news-summary/2026-12-17")
+        assert code == 200
+        news_data = json.loads(raw_news)
+        if news_data["available"]:
+            assert news_data["total_articles"] > 0
+            assert "body_text" not in raw_news
+            assert "headlines" in news_data
+        code, raw_bad = _req(base, "/api/news-summary/../../.env")
+        assert code == 200
+        assert json.loads(raw_bad)["available"] is False
 
         # 2. /api/runs lists real runs and never leaks key values
         code, raw = _req(base, "/api/runs")

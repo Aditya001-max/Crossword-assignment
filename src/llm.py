@@ -225,6 +225,7 @@ class GeminiRestLLMClient(BaseTrackedLLMClient):
                     "thinkingConfig": {"thinkingBudget": 0},
                 },
             }
+            last_block = "transport_error"
             for backoff in (0.0, 4.0, 10.0, 20.0):
                 if backoff:
                     time.sleep(backoff)
@@ -241,6 +242,9 @@ class GeminiRestLLMClient(BaseTrackedLLMClient):
                     payload["generationConfig"].pop("thinkingConfig", None)
                     continue
                 if resp.status_code in (429, 500, 502, 503, 504):
+                    retry_after = resp.headers.get("retry-after")
+                    if retry_after and retry_after.isdigit():
+                        time.sleep(min(float(retry_after), 20.0))
                     continue
                 if resp.status_code >= 400:
                     raise RuntimeError(
@@ -248,17 +252,28 @@ class GeminiRestLLMClient(BaseTrackedLLMClient):
                         f"{redact_secret(resp.text[:300], self._api_key)}"
                     )
                 data = resp.json()
-                parts = data["candidates"][0]["content"]["parts"]
+                candidates = data.get("candidates") or []
+                if not candidates:
+                    block_reason = (data.get("promptFeedback") or {}).get("blockReason", "empty_candidates")
+                    last_block = block_reason
+                    if block_reason in ("OTHER", "empty_candidates"):
+                        continue
+                    raise RuntimeError(f"Gemini returned no candidates ({block_reason}).")
+                content = candidates[0].get("content") or {}
+                parts = content.get("parts") or []
                 text = "".join(
                     p.get("text", "") for p in parts if not p.get("thought")
-                )
+                ).strip()
+                if not text:
+                    last_block = candidates[0].get("finishReason", "empty_text")
+                    continue
                 um = data.get("usageMetadata", {})
                 return (
                     text,
                     int(um.get("promptTokenCount", 0)),
                     int(um.get("candidatesTokenCount", 0)),
                 )
-            raise RuntimeError("Gemini API retries exhausted.")
+            raise RuntimeError(f"Gemini API retries exhausted (last={last_block}).")
 
         parsed, tin, tout, retries = _validate_with_repair(_invoke, user_prompt, response_model)
         self._record(tin, tout, time.perf_counter() - t0, retries=retries)

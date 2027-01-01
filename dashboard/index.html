@@ -1,870 +1,475 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" data-theme="light">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>News Crossword Engine — Local Interactive Dashboard</title>
-<style>
-  :root {
-    --bg: #f4f6f9;
-    --card: #ffffff;
-    --ink: #111827;
-    --muted: #6b7280;
-    --border: #e5e7eb;
-    --accent: #0f766e;
-    --accent-soft: #ccfbf1;
-    --blue: #1d4ed8;
-    --blue-soft: #dbeafe;
-    --amber: #b45309;
-    --amber-soft: #fef3c7;
-    --red: #b91c1c;
-    --red-soft: #fee2e2;
-    --green: #047857;
-    --green-soft: #d1fae5;
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    background: var(--bg);
-    color: var(--ink);
-  }
-  header {
-    background: #0f172a;
-    color: #fff;
-    padding: 14px 24px;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-  }
-  header h1 { margin: 0; font-size: 18px; letter-spacing: -0.01em; }
-  header .sub { font-size: 12px; color: #94a3b8; margin-top: 2px; }
-  .run-bar { display: flex; align-items: center; gap: 10px; }
-  select, input[type="text"], button {
-    font-family: inherit;
-    font-size: 13px;
-    padding: 7px 11px;
-    border-radius: 7px;
-    border: 1px solid var(--border);
-    background: #fff;
-    color: var(--ink);
-  }
-  button {
-    cursor: pointer;
-    font-weight: 600;
-    transition: background 0.15s, opacity 0.15s;
-  }
-  button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
-  button.primary:hover { background: #115e59; }
-  button.secondary { background: #f8fafc; }
-  button.secondary:hover { background: #e2e8f0; }
-  button.danger { background: var(--red); color: #fff; border-color: var(--red); }
-  button:disabled { opacity: 0.45; cursor: not-allowed; }
-  nav {
-    display: flex;
-    gap: 6px;
-    padding: 10px 24px 0;
-    background: #fff;
-    border-bottom: 1px solid var(--border);
-    overflow-x: auto;
-  }
-  nav button {
-    border: none;
-    background: transparent;
-    border-bottom: 3px solid transparent;
-    border-radius: 0;
-    padding: 10px 14px;
-    color: var(--muted);
-    white-space: nowrap;
-  }
-  nav button.active {
-    color: var(--accent);
-    border-bottom-color: var(--accent);
-  }
-  main { max-width: 1240px; margin: 18px auto 40px; padding: 0 20px; }
-  .tab { display: none; }
-  .tab.active { display: block; }
-  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; }
-  .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-bottom: 16px; }
-  .card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 16px 18px;
-    margin-bottom: 16px;
-    box-shadow: 0 1px 2px rgba(0,0,0,0.03);
-  }
-  .card h2 { margin: 0 0 10px; font-size: 15px; }
-  .card h3 { margin: 10px 0 6px; font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
-  .kpi .label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
-  .kpi .val { font-size: 26px; font-weight: 700; margin-top: 4px; }
-  .kpi .hint { font-size: 12px; color: var(--muted); margin-top: 2px; }
-  .table-wrap { width: 100%; overflow-x: auto; }
-  table { width: 100%; border-collapse: collapse; font-size: 13px; table-layout: fixed; }
-  th, td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; overflow-wrap: anywhere; word-break: break-word; }
-  th { font-size: 11px; text-transform: uppercase; color: var(--muted); background: #f8fafc; }
-  .no-upper { text-transform: none; }
-  .badge {
-    display: inline-block;
-    padding: 2px 8px;
-    border-radius: 999px;
-    font-size: 11px;
-    font-weight: 600;
-  }
-  .badge.pass { background: var(--green-soft); color: var(--green); }
-  .badge.miss { background: var(--red-soft); color: var(--red); }
-  .badge.warn { background: var(--amber-soft); color: var(--amber); }
-  .badge.info { background: var(--blue-soft); color: var(--blue); }
-  .cw-wrap { display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start; }
-  .cw-board {
-    display: grid;
-    grid-template-columns: repeat(9, 40px);
-    grid-template-rows: repeat(9, 40px);
-    gap: 2px;
-    background: #1e293b;
-    padding: 4px;
-    border-radius: 8px;
-    flex-shrink: 0;
-  }
-  .cw-cell {
-    position: relative;
-    background: #fff;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: 700;
-    font-size: 16px;
-    user-select: none;
-  }
-  .cw-cell.block { background: #0f172a; }
-  .cw-cell.active-word { background: #e0f2fe; }
-  .cw-cell.ok { background: var(--green-soft); color: var(--green); }
-  .cw-cell.miss { background: var(--red-soft); color: var(--red); }
-  .cw-cell .num {
-    position: absolute;
-    top: 2px;
-    left: 3px;
-    font-size: 9px;
-    font-weight: 600;
-    color: #475569;
-  }
-  .cw-cell input {
-    width: 100%;
-    height: 100%;
-    border: none;
-    background: transparent;
-    text-align: center;
-    font-size: 17px;
-    font-weight: 700;
-    text-transform: uppercase;
-    outline: none;
-    padding: 6px 0 0;
-    color: inherit;
-  }
-  .clues-list { flex: 1; min-width: 280px; max-height: 620px; overflow-y: auto; padding-right: 4px; }
-  .clue-row {
-    padding: 7px 9px;
-    border-radius: 6px;
-    margin-bottom: 4px;
-    cursor: pointer;
-    border: 1px solid transparent;
-    font-size: 13px;
-  }
-  .clue-row:hover { background: #f8fafc; }
-  .clue-row.selected { background: #e0f2fe; border-color: #7dd3fc; }
-  .streak-dots { display: inline-flex; gap: 5px; vertical-align: middle; margin-left: 6px; }
-  .dot { width: 12px; height: 12px; border-radius: 50%; background: #e2e8f0; display: inline-block; }
-  .dot.filled { background: var(--red); }
-  .log-box {
-    background: #0f172a;
-    color: #e2e8f0;
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 12px;
-    padding: 12px;
-    border-radius: 8px;
-    max-height: 300px;
-    overflow-y: auto;
-    line-height: 1.5;
-  }
-  .log-box .ev-creator { color: #5eead4; }
-  .log-box .ev-player { color: #93c5fd; }
-  .log-box .ev-learning { color: #fcd34d; }
-  .log-box .ev-validator { color: #86efac; }
-  .log-box .ev-error { color: #fca5a5; }
-  .pill-dates { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 12px; }
-  .pill-dates label {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    background: #f1f5f9;
-    padding: 5px 9px;
-    border-radius: 6px;
-    font-size: 12px;
-    cursor: pointer;
-  }
-  .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
-  svg text { font-family: inherit; }
-</style>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Crossword AI Studio — News Crossword Engine</title>
+  <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
-<header>
-  <div>
-    <h1>News Crossword Engine — Local Interactive Dashboard</h1>
-    <div class="sub">Replay real saved runs ($0 API) • Play puzzles yourself • Monitor isolated live runs</div>
+<div class="shell">
+  <!-- Forest-Green Editorial Sidebar (Desktop rail -> Tablet icons -> Mobile bottom bar) -->
+  <aside class="sidebar" aria-label="Main navigation">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div>
+        <div class="brand-title">Crossword.</div>
+        <div class="brand-sub">AI Studio</div>
+      </div>
+    </div>
+
+    <div class="nav-label">The experience</div>
+    <button class="nav-button active" data-page="overview" type="button"><span class="nav-icon">◈</span><span class="nav-text">Discover</span></button>
+    <button class="nav-button" data-page="arena" type="button"><span class="nav-icon">◎</span><span class="nav-text">Agent Arena</span></button>
+    <button class="nav-button" data-page="creator" type="button"><span class="nav-icon">▦</span><span class="nav-text">Creator</span></button>
+    <button class="nav-button" data-page="learning" type="button"><span class="nav-icon">↗</span><span class="nav-text">Learning Lab</span></button>
+    <button class="nav-button" data-page="proof" type="button"><span class="nav-icon">▥</span><span class="nav-text">Evidence</span></button>
+    <button class="nav-button" data-page="play" type="button"><span class="nav-icon">▧</span><span class="nav-text">Play</span></button>
+
+    <div class="nav-label">Live</div>
+    <button class="nav-button" data-page="live" type="button"><span class="nav-icon">◉</span><span class="nav-text">Live Studio</span><span class="live-nav-dot" id="liveNavDot"></span></button>
+
+    <div class="sidebar-footer">
+      <strong><span class="dot" id="sideDot"></span><span id="sideMode">Real Guardian data</span></strong>
+      <label class="side-run-label" for="globalRunSelect">Experiment</label>
+      <select class="side-select" id="globalRunSelect"></select>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="crumb">Crossword AI Studio / <b id="crumb">Discover</b></div>
+      <div class="top-actions">
+        <button class="btn" id="globalCalBtn" type="button" aria-haspopup="dialog" title="Pick a crossword date">📅 <span id="globalDateLabel">Loading…</span></button>
+        <span class="pill" id="modeBadge">Frozen V5</span>
+        <span class="pill good" id="dataBadge"><span class="dot"></span> Loading…</span>
+        <button class="btn icon" id="themeToggle" type="button" aria-label="Toggle dark mode" title="Change theme">◐</button>
+        <button class="btn primary" data-go="live" type="button">◉ Live Studio</button>
+      </div>
+    </header>
+
+    <div class="content">
+      <!-- 1. DISCOVER (OVERVIEW) -->
+      <section class="page active" id="page-overview">
+        <div class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow">News meets artificial intelligence</p>
+            <h1>Watch AI learn<br /><em>through play.</em></h1>
+            <p>One AI turns a day of news into a crossword. Another plays it. Every round teaches the creator how to design a better puzzle.</p>
+            <div class="actions">
+              <button class="btn lime" id="watchDemo" type="button">▶ Watch the agents</button>
+              <button class="btn ghost hero-ghost" data-go="play" type="button">Play the crossword →</button>
+            </div>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="orbit">
+              <div class="orbit-card">
+                <div class="orb"><div class="robot"><span class="eye"></span><span class="eye"></span></div></div>
+                <strong>Creator</strong><span>Builds</span>
+              </div>
+              <div class="mini-board" id="heroGrid"></div>
+              <div class="orbit-card">
+                <div class="orb blue"><div class="robot blue"><span class="eye"></span><span class="eye"></span></div></div>
+                <strong>Player</strong><span>Solves</span>
+              </div>
+              <div class="orbit-arrow"><span>gameplay feedback</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="stats" id="overviewStats"></div>
+
+        <!-- Real Daily Puzzle Status & Archive Strip -->
+        <div class="section-title"><h2>Today’s daily puzzle</h2><p id="dailyUtcLabel">UTC · Frozen trained V5</p></div>
+        <div class="panel pad" id="dailyBanner">
+          <div class="daily-strip">
+            <div>
+              <div class="eyebrow" style="margin-bottom:4px" id="dailyKicker">Checking daily cache…</div>
+              <strong style="font:500 20px Georgia,serif;color:var(--ink)" id="dailyHeadline">Loading today’s verified news crossword</strong>
+              <p class="small muted" style="margin:4px 0 0" id="dailySub">One cached puzzle per UTC date · Human play never affects AI training.</p>
+            </div>
+            <div class="actions" id="dailyActions">
+              <button class="btn" id="dailyCalBtn" type="button">📅 Calendar</button>
+              <button class="btn primary" id="dailyPlayBtn" type="button" disabled>Play today →</button>
+              <button class="btn" id="dailyWatchBtn" type="button" disabled>Watch AI solve</button>
+              <button class="btn" id="dailyGenBtn" type="button" style="display:none">Generate now</button>
+            </div>
+          </div>
+          <div class="daily-live-feed" id="dailyGenFeed" style="display:none"></div>
+          <div class="archive-row" id="dailyArchiveRow" style="display:none"></div>
+        </div>
+
+        <div class="section-title"><h2>From headline to learning</h2><p>Click any step to explore</p></div>
+        <div class="panel journey">
+          <button class="journey-step" data-go="creator" type="button"><div class="jicon">▤</div><strong>Collect news</strong><small>Verified same-day articles</small></button>
+          <button class="journey-step" data-go="creator" type="button"><div class="jicon">▦</div><strong>Build a grid</strong><small>8 connected words</small></button>
+          <button class="journey-step" data-go="arena" type="button"><div class="jicon">◎</div><strong>Three readers play</strong><small>Different info access</small></button>
+          <button class="journey-step" data-go="proof" type="button"><div class="jicon">▥</div><strong>Measure results</strong><small>Sweet spot: 5–6 words</small></button>
+          <button class="journey-step" data-go="learning" type="button"><div class="jicon">↻</div><strong>Adapt strategy</strong><small>Only the creator learns</small></button>
+        </div>
+
+        <div class="section-title"><h2>Try it yourself</h2></div>
+        <div class="two">
+          <button class="panel feature-link" data-go="learning" type="button">
+            <span class="glyph">↗</span>
+            <span class="fl-copy"><strong>See learning happen</strong><p>Click rounds 1–5 to watch difficulty move up and down.</p></span>
+            <span class="arrow">→</span>
+          </button>
+          <button class="panel feature-link" data-go="proof" type="button">
+            <span class="glyph">◫</span>
+            <span class="fl-copy"><strong>Check the evidence</strong><p>Compare V0 vs V5 on unseen dates and run the official validator.</p></span>
+            <span class="arrow">→</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 2. AGENT ARENA -->
+      <section class="page" id="page-arena">
+        <div class="page-head">
+          <div>
+            <div class="eyebrow">Agent observatory</div>
+            <h1>Agent Arena</h1>
+            <p>Scrub through real recorded gameplay. Watch the Creator build and the Player guess clue by clue.</p>
+          </div>
+          <div class="actions">
+            <select class="select" id="arenaPuzzleSelect" aria-label="Select crossword"></select>
+            <span class="pill good" id="arenaMode">Real recorded replay</span>
+          </div>
+        </div>
+
+        <div class="arena">
+          <!-- Creator Card -->
+          <div class="panel agent-card">
+            <div class="agent-header">
+              <div class="orb"><div class="robot"><span class="eye"></span><span class="eye"></span></div></div>
+              <div><h3>The Creator</h3><small id="arenaCreatorSub">Adapts its strategy</small></div>
+            </div>
+            <div class="stage-list" id="creatorStages"></div>
+            <div class="agent-data"><b>Current activity</b><span id="creatorActivity"></span></div>
+            <button class="btn" data-go="creator" type="button">Inspect puzzle ↗</button>
+          </div>
+
+          <!-- Center Shared Grid -->
+          <div class="panel board-panel">
+            <div class="board-top">
+              <span class="eyebrow" style="margin:0" id="arenaBoardLabel">Shared crossword</span>
+              <span class="pill">9 × 9 · 8 words</span>
+            </div>
+            <div class="board" id="arenaBoard" aria-label="Replay crossword"></div>
+            <div id="arenaClue" class="active-clue"></div>
+          </div>
+
+          <!-- Player Card -->
+          <div class="panel agent-card">
+            <div class="agent-header">
+              <div class="orb blue"><div class="robot blue"><span class="eye"></span><span class="eye"></span></div></div>
+              <div><h3>The Player</h3><small>Fixed policy · 3 readers</small></div>
+            </div>
+            <div class="persona-selector" id="personaOptions"></div>
+            <div>
+              <div class="big-score" id="arenaScore">0/8</div>
+              <div class="small muted">Words solved</div>
+              <div class="meter" id="scoreMeter" style="margin-top:5px"></div>
+            </div>
+            <div>
+              <div class="small muted" id="streakLabel">Miss streak</div>
+              <div class="meter" id="streakMeter" style="margin-top:5px"></div>
+            </div>
+            <div class="attempt-box" id="attemptBox"></div>
+          </div>
+        </div>
+
+        <!-- Scrubber & Event Timeline -->
+        <div class="panel replay-panel">
+          <div class="toolbar">
+            <div class="actions">
+              <button class="btn icon" id="replayReset" type="button" title="Restart">↺</button>
+              <button class="btn icon" id="replayPrev" type="button" title="Previous event">←</button>
+              <button class="btn primary" id="replayPlay" type="button">▶ Play</button>
+              <button class="btn icon" id="replayNext" type="button" title="Next event">→</button>
+              <select class="select" id="replaySpeed" aria-label="Playback speed">
+                <option value="1500">0.75×</option>
+                <option value="950" selected>1×</option>
+                <option value="480">2×</option>
+                <option value="240">4×</option>
+              </select>
+            </div>
+            <div class="actions">
+              <input type="range" min="0" value="0" class="range" id="replayScrub" aria-label="Replay position" />
+              <span class="small muted" id="replayCount"></span>
+            </div>
+          </div>
+          <div class="progress-line"><span id="replayProgress"></span></div>
+          <div class="event-content">
+            <div class="event-main">
+              <p class="eyebrow" id="eventTag"></p>
+              <h3 id="eventTitle"></h3>
+              <p id="eventDesc"></p>
+            </div>
+            <div class="event-log" id="eventLog"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. CREATOR WORKSHOP -->
+      <section class="page" id="page-creator">
+        <div class="page-head">
+          <div>
+            <div class="eyebrow">Behind the crossword</div>
+            <h1>Creator Workshop</h1>
+            <p>Click any cell or word card to highlight its entry, clue, and real Guardian source.</p>
+          </div>
+          <select class="select" id="creatorPuzzleSelect" aria-label="Choose crossword"></select>
+        </div>
+
+        <div class="split">
+          <div class="panel board-panel">
+            <div class="board-top">
+              <span class="eyebrow" style="margin:0">Solution view</span>
+              <span class="pill" id="creatorDate"></span>
+            </div>
+            <div class="board" id="creatorBoard"></div>
+            <div class="active-clue" id="wordInfo"></div>
+          </div>
+          <div class="panel pad">
+            <div class="section-title" style="margin:0 0 10px"><h2>Eight selected entries</h2></div>
+            <div class="word-list" id="wordList"></div>
+          </div>
+        </div>
+
+        <div class="section-title"><h2>Grid quality checks</h2><p>Instant structural checks</p></div>
+        <div class="two" id="validationList"></div>
+      </section>
+
+      <!-- 4. LEARNING LAB -->
+      <section class="page" id="page-learning">
+        <div class="page-head">
+          <div>
+            <div class="eyebrow">Five rounds of feedback</div>
+            <h1>Learning Lab</h1>
+            <p>Click any round to see why difficulty moved up — or reversed downward.</p>
+          </div>
+          <span class="pill good" id="learningRunPill">official-v2</span>
+        </div>
+
+        <div class="rounds" id="roundsRow"></div>
+
+        <div class="split" style="margin-top:14px">
+          <div class="panel pad">
+            <div class="eyebrow" id="roundLabel"></div>
+            <h2 class="card-h2">Player performance</h2>
+            <div class="small muted">Green band = target 5–6 words out of 8</div>
+            <div id="roundScores"></div>
+            <div class="note" id="roundReason"></div>
+          </div>
+          <div class="panel pad">
+            <div class="eyebrow">Creator strategy</div>
+            <h2 class="card-h2">Difficulty calibration</h2>
+            <div class="delta" id="difficultyDelta"></div>
+            <div class="diff-bar-wrap">
+              <div class="score-bar" style="height:14px"><i id="difficultyFill" class="good"></i></div>
+              <div class="small muted diff-labels"><span>Easier</span><span>Harder</span></div>
+            </div>
+            <div class="note" id="learningNote" style="margin-top:14px"></div>
+          </div>
+        </div>
+
+        <div class="section-title"><h2>The learning trajectory</h2><p>Click any dot to jump to that round</p></div>
+        <div class="panel pad"><div id="learningChart"></div></div>
+
+        <details class="panel pad detail-toggle" style="margin-top:16px">
+          <summary>Inspect strategy rules, topic quotas &amp; parameter shifts</summary>
+          <div class="detail-body" id="learningDeepDive"></div>
+        </details>
+
+        <div class="two" style="margin-top:14px">
+          <div class="panel pad"><strong>Creator changes</strong><p class="muted" style="margin:6px 0 0">Updates its persistent strategy file — never the LLM weights.</p></div>
+          <div class="panel pad"><strong>Player never changes</strong><p class="muted" style="margin:6px 0 0">Fixed persona rules, info firewall, and miss limits across all rounds.</p></div>
+        </div>
+      </section>
+
+      <!-- 5. EVIDENCE (ANALYTICS) -->
+      <section class="page" id="page-proof">
+        <div class="page-head">
+          <div>
+            <div class="eyebrow">Evaluation</div>
+            <h1>Proof, not promises.</h1>
+            <p>Baseline V0 vs. frozen V5 on the exact same unseen news dates.</p>
+          </div>
+          <span class="pill" id="proofCaveat">n=3 unseen dates</span>
+        </div>
+
+        <div class="stats" style="margin-top:0" id="proofStats"></div>
+
+        <div class="section-title"><h2>Baseline vs learned</h2><p>Lower loss = closer to 5–6 solved words</p></div>
+        <div class="split">
+          <div class="panel pad"><div id="proofChart"></div></div>
+          <div class="panel pad"><div id="personaBandChart"></div></div>
+        </div>
+
+        <div class="section-title"><h2>Paired unseen-date results</h2><p>Repeated player passes (μ±σ)</p></div>
+        <div class="panel table-wrap" id="proofTableWrap"></div>
+
+        <div class="section-title">
+          <h2>Official validator</h2>
+          <button class="btn primary" id="validateAllBtn" type="button">Verify All 4 Puzzles</button>
+        </div>
+        <div class="validator-grid" id="validatorGrid"></div>
+      </section>
+
+      <!-- 6. PLAY CROSSWORD -->
+      <section class="page" id="page-play">
+        <div class="page-head">
+          <div>
+            <div class="eyebrow">Human challenge</div>
+            <h1>The daily crossword.</h1>
+            <p>Pick a clue, type your answer, and use crossing letters to solve all eight words.</p>
+          </div>
+          <div class="actions">
+            <select class="select" id="gamePuzzleSelect" aria-label="Choose puzzle"></select>
+            <span class="pill" id="gameClock">00:00</span>
+          </div>
+        </div>
+
+        <div class="game-layout">
+          <div class="panel game-board-panel">
+            <div class="board-top">
+              <span class="eyebrow" style="margin:0" id="gameTitle">Crossword</span>
+              <span class="pill" id="gameProgress">0 / 8 solved</span>
+            </div>
+            <div class="active-clue" id="gameActiveClue"></div>
+            <div class="board" id="gameBoard" aria-label="Interactive crossword"></div>
+            <div class="actions">
+              <button class="btn primary" id="checkGame" type="button">✓ Check puzzle</button>
+              <button class="btn" id="revealLetter" type="button">Reveal letter</button>
+              <button class="btn" id="revealWord" type="button">Reveal word</button>
+              <button class="btn icon" id="resetGame" type="button" title="Clear puzzle">↺</button>
+            </div>
+            <div class="feedback" id="gameFeedback"></div>
+            <div class="small muted"><span class="kbd">Arrows</span> move · <span class="kbd">Space</span> switch direction · <span class="kbd">Backspace</span> erase</div>
+            <input id="mobileInput" type="text" inputmode="text" autocomplete="off" maxlength="1" aria-label="Type a crossword letter" class="sr-input" />
+          </div>
+          <div class="panel game-clues">
+            <div><h3>Across</h3><div id="acrossClues"></div></div>
+            <div><h3>Down</h3><div id="downClues"></div></div>
+            <div class="note" style="margin-top:15px">Answers stay hidden until you reveal or check them.</div>
+          </div>
+        </div>
+
+        <div class="section-title"><h2>Compare your play</h2><p>Against the three AI personas on this exact puzzle</p></div>
+        <div class="panel pad" id="humanComparison"></div>
+      </section>
+
+      <!-- 7. LIVE STUDIO -->
+      <section class="page" id="page-live">
+        <div class="page-head">
+          <div>
+            <div class="eyebrow">Workspace</div>
+            <h1>Live Studio.</h1>
+            <p>Run a fresh isolated experiment and watch both agents execute in real time. Official submissions stay protected.</p>
+          </div>
+          <span class="pill" id="liveStatusPill">Idle</span>
+        </div>
+
+        <div class="split">
+          <div class="panel pad">
+            <div class="live-form-row">
+              <div class="field-col">
+                <label class="field-label" for="liveExpName">Experiment name</label>
+                <input class="input" id="liveExpName" type="text" value="studio-demo-1" />
+              </div>
+              <div class="field-col" style="max-width:130px">
+                <label class="field-label" for="liveRoundsCount">Rounds</label>
+                <select class="select" id="liveRoundsCount" style="width:100%">
+                  <option value="1">1 round</option>
+                  <option value="2" selected>2 rounds</option>
+                  <option value="3">3 rounds</option>
+                  <option value="4">4 rounds</option>
+                  <option value="5">5 rounds</option>
+                </select>
+              </div>
+            </div>
+            <div class="field-label" style="margin-top:14px">Cached Guardian dates (<span id="liveSelectedCount">0</span> selected)</div>
+            <div class="date-chip-grid" id="liveDateChips"></div>
+            <div class="actions" style="margin-top:16px">
+              <button class="btn primary" id="liveStartBtn" type="button">▶ Start run</button>
+              <button class="btn" id="livePreset5Btn" type="button">Load 5-round training</button>
+              <button class="btn" id="livePauseBtn" type="button" disabled>Pause</button>
+              <button class="btn" id="liveResumeBtn" type="button" disabled>Resume</button>
+              <button class="btn danger" id="liveStopBtn" type="button" disabled>Stop</button>
+            </div>
+          </div>
+
+          <div class="panel pad">
+            <div class="board-top" style="margin-bottom:10px">
+              <span class="eyebrow" style="margin:0">Live progress</span>
+              <span class="pill" id="liveElapsed">00:00</span>
+            </div>
+            <div class="live-stages" id="liveStageTrack"></div>
+            <div class="live-tel" id="liveTelemetry"></div>
+            <div class="note" id="liveErrorBox" style="display:none;margin-top:12px;border-color:var(--red);color:var(--red)"></div>
+          </div>
+        </div>
+
+        <div class="section-title"><h2>Live events</h2><p>Actual backend stream</p></div>
+        <div class="panel pad">
+          <div class="event-log" id="liveEventFeed" style="max-height:240px">
+            <div class="empty">Start a run to watch real Creator, Player, Validator, and Learning events appear here.</div>
+          </div>
+        </div>
+
+        <div class="section-title"><h2>Generate any specific date</h2><p>Cached once per UTC date — protects API budget</p></div>
+        <div class="panel pad">
+          <div class="actions">
+            <input class="input" id="customDailyDate" type="date" style="max-width:200px" aria-label="Select news date" />
+            <button class="btn primary" id="customDailyGenBtn" type="button">Load or generate daily puzzle</button>
+            <span class="small muted" id="customDailyMsg"></span>
+          </div>
+        </div>
+
+        <div class="section-title"><h2>Completed rounds</h2></div>
+        <div class="two" id="liveCompletedCards">
+          <div class="panel pad muted">Completed live rounds appear here for instant replay in Agent Arena.</div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<div id="calModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="calMonthLabel">
+  <div class="modal-box cal-modal-box">
+    <div class="cal-head">
+      <button class="btn icon" id="calPrevMonth" type="button" aria-label="Previous month">‹</button>
+      <h2 id="calMonthLabel" style="margin:0;font-size:21px">Month</h2>
+      <div class="actions">
+        <button class="btn icon" id="calNextMonth" type="button" aria-label="Next month">›</button>
+        <button class="btn icon" id="calCloseBtn" type="button" aria-label="Close calendar">×</button>
+      </div>
+    </div>
+    <div class="cal-weekdays"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
+    <div class="cal-grid" id="calGrid"></div>
+    <div class="cal-legend">
+      <span><i class="cal-dot ready"></i> Puzzle ready</span>
+      <span><i class="cal-dot news"></i> News cached</span>
+      <span class="muted">Future dates disabled</span>
+    </div>
+    <div class="actions" style="margin-top:14px;justify-content:space-between">
+      <button class="btn" id="calTodayBtn" type="button">Today (UTC)</button>
+      <button class="btn primary" id="calLatestBtn" type="button">Latest ready puzzle</button>
+    </div>
   </div>
-  <div class="run-bar">
-    <label for="runSelect" style="font-size:12px;color:#cbd5e1;">Run:</label>
-    <select id="runSelect"></select>
-    <span id="envBadge" class="badge info">Replay Ready</span>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<div id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-box">
+    <button class="btn icon close" id="modalClose" type="button" aria-label="Close">×</button>
+    <h2 id="modalTitle"></h2>
+    <p id="modalText"></p>
+    <div class="actions"><button class="btn primary" id="modalOk" type="button">Continue</button></div>
   </div>
-</header>
+</div>
 
-<nav>
-  <button class="active" data-tab="overview">Performance Dashboard</button>
-  <button data-tab="creator">Creator Agent</button>
-  <button data-tab="player">Player Replay</button>
-  <button data-tab="loop">Self-Improvement Loop</button>
-  <button data-tab="play">Play Crossword</button>
-  <button data-tab="live">Live Testing</button>
-</nav>
-
-<main>
-  <!-- TAB 1: PERFORMANCE -->
-  <section id="tab-overview" class="tab active">
-    <div class="grid-4" id="kpiGrid"></div>
-    <div class="grid-2">
-      <div class="card">
-        <h2>5-Round Learning Curve (Actual Run Data)</h2>
-        <div id="learningChart"></div>
-      </div>
-      <div class="card">
-        <h2>V0 Baseline vs. Frozen V5 (Unseen Dates)</h2>
-        <div id="ablationChart"></div>
-      </div>
-    </div>
-    <div class="card">
-      <h2>Ablation Summary &amp; Official Validator Status</h2>
-      <div id="ablationTable"></div>
-      <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-        <button class="secondary" onclick="verifySubmission('final-1')">Check final-1.json</button>
-        <button class="secondary" onclick="verifySubmission('final-2')">Check final-2.json</button>
-        <button class="secondary" onclick="verifySubmission('final-3')">Check final-3.json</button>
-        <button class="secondary" onclick="verifySubmission('supplementary_day_before_2026-12-30')">Check 2026-12-30</button>
-        <span id="valResult" style="font-size:13px;"></span>
-      </div>
-    </div>
-  </section>
-
-  <!-- TAB 2: CREATOR -->
-  <section id="tab-creator" class="tab">
-    <div class="card">
-      <div class="controls">
-        <h2 style="margin:0;margin-right:auto;">Creator Agent Inspector</h2>
-        <label style="font-size:12px;color:var(--muted);">Puzzle:</label>
-        <select id="creatorPuzzleSelect"></select>
-      </div>
-      <div class="cw-wrap">
-        <div id="creatorGrid" class="cw-board"></div>
-        <div id="creatorWords" class="clues-list"></div>
-      </div>
-    </div>
-    <div class="card" id="creatorCraftCard"></div>
-  </section>
-
-  <!-- TAB 3: PLAYER REPLAY -->
-  <section id="tab-player" class="tab">
-    <div class="card">
-      <div class="controls">
-        <h2 style="margin:0;margin-right:auto;">Player Agent Step-by-Step Replay</h2>
-        <select id="playerPuzzleSelect"></select>
-        <select id="playerPersonaSelect">
-          <option value="sports_fan">Sports fan (limit 3)</option>
-          <option value="entertainment_fan">Entertainment fan (limit 4)</option>
-          <option value="current_affairs_fan">Current affairs fan (limit 6)</option>
-        </select>
-        <button class="secondary" id="btnPrevStep">◀ Prev</button>
-        <button class="primary" id="btnPlayPause">▶ Play</button>
-        <button class="secondary" id="btnNextStep">Step ▶</button>
-        <button class="secondary" id="btnResetReplay">Reset</button>
-      </div>
-      <div id="playerStatusBar" style="margin-bottom:12px;font-size:13px;"></div>
-      <div class="cw-wrap">
-        <div id="playerGrid" class="cw-board"></div>
-        <div id="playerAttempts" class="clues-list"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- TAB 4: SELF-IMPROVEMENT LOOP -->
-  <section id="tab-loop" class="tab">
-    <div class="card">
-      <div class="controls">
-        <h2 style="margin:0;margin-right:auto;">Self-Improvement Loop Explorer (Rounds 1–5)</h2>
-        <div id="roundButtons" style="display:flex;gap:6px;"></div>
-      </div>
-      <div id="loopDetail"></div>
-    </div>
-    <div class="card">
-      <h2>Parameter Trajectory Across Creator Versions</h2>
-      <div id="stateTable"></div>
-    </div>
-  </section>
-
-  <!-- TAB 5: PLAY IT YOURSELF -->
-  <section id="tab-play" class="tab">
-    <div class="card">
-      <div class="controls">
-        <h2 style="margin:0;margin-right:auto;">Interactive Crossword — Solve It Yourself</h2>
-        <select id="playPuzzleSelect"></select>
-        <button class="primary" id="btnCheckPlay">Check Answers</button>
-        <button class="secondary" id="btnHintPlay">Reveal 1 Letter</button>
-        <button class="secondary" id="btnSolvePlay">Show Solution</button>
-        <button class="secondary" id="btnClearPlay">Clear</button>
-      </div>
-      <div id="playFeedback" style="margin-bottom:10px;font-size:13px;font-weight:600;"></div>
-      <div class="cw-wrap">
-        <div id="playGrid" class="cw-board"></div>
-        <div id="playClues" class="clues-list"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- TAB 6: LIVE TESTING -->
-  <section id="tab-live" class="tab">
-    <div class="card">
-      <h2>Isolated Live Experiment Runner</h2>
-      <p style="font-size:13px;color:var(--muted);margin-top:0;">
-        Runs the <strong>real</strong> Creator, Player, and Learning loop in an isolated folder (<code>experiments/dashboard_runs/</code>).
-        Official <code>submission/</code> files are <strong>never</strong> modified.
-      </p>
-      <div class="controls">
-        <label style="font-size:12px;">Run ID:</label>
-        <input type="text" id="liveRunId" value="demo-live-1" style="width:160px;" />
-        <button class="primary" id="btnLiveStart">Start Live Run</button>
-        <button class="secondary" id="btnLivePause" disabled>Pause</button>
-        <button class="secondary" id="btnLiveResume" disabled>Resume</button>
-        <button class="danger" id="btnLiveStop" disabled>Stop</button>
-        <span id="liveBadge" class="badge info">idle</span>
-      </div>
-      <div style="font-size:12px;color:var(--muted);">Select 1–5 cached Guardian dates (reused locally, no extra news API calls):</div>
-      <div id="liveDatePills" class="pill-dates"></div>
-      <div id="liveStats" style="font-size:13px;margin-bottom:10px;"></div>
-      <div id="liveLog" class="log-box">No live events yet. Select dates and click Start Live Run.</div>
-    </div>
-  </section>
-</main>
-
-<script>
-const LIMITS = { sports_fan: 3, entertainment_fan: 4, current_affairs_fan: 6 };
-let STATE = {
-  runs: [],
-  cachedDates: [],
-  config: {},
-  currentRun: null,
-  replayIdx: 0,
-  replayTimer: null,
-  playActiveId: null,
-  playInputs: {},
-  livePoll: null,
-};
-
-const $ = (id) => document.getElementById(id);
-const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
-
-// Navigation
-document.querySelectorAll("nav button").forEach((btn) => {
-  btn.addEventListener("click", () => {
-    document.querySelectorAll("nav button").forEach((b) => b.classList.remove("active"));
-    document.querySelectorAll(".tab").forEach((t) => t.classList.remove("active"));
-    btn.classList.add("active");
-    $(`tab-${btn.dataset.tab}`).classList.add("active");
-  });
-});
-
-async function api(url, opts) {
-  const res = await fetch(url, opts);
-  const data = await res.json();
-  if (!res.ok) throw new Error(data.error || data.message || res.statusText);
-  return data;
-}
-
-async function init() {
-  const meta = await api("/api/runs");
-  STATE.runs = meta.runs || [];
-  STATE.cachedDates = meta.cached_dates || [];
-  STATE.config = meta.config || {};
-  $("envBadge").textContent = STATE.config.has_llm_key
-    ? `Live Ready (${STATE.config.llm_model})`
-    : "Replay Mode (No LLM Key)";
-  $("envBadge").className = "badge " + (STATE.config.has_llm_key ? "pass" : "warn");
-
-  const sel = $("runSelect");
-  sel.innerHTML = STATE.runs.map((r) => `<option value="${esc(r.run_id)}">${esc(r.run_id)} (${r.kind})</option>`).join("");
-  const pref = STATE.runs.find((r) => r.run_id === "official-v2") || STATE.runs[0];
-  if (pref) sel.value = pref.run_id;
-  sel.addEventListener("change", () => loadRun(sel.value));
-
-  renderLiveDatePills();
-  $("btnLiveStart").onclick = startLive;
-  $("btnLivePause").onclick = () => controlLive("/api/live/pause");
-  $("btnLiveResume").onclick = () => controlLive("/api/live/resume");
-  $("btnLiveStop").onclick = () => controlLive("/api/live/stop");
-
-  $("creatorPuzzleSelect").onchange = renderCreator;
-  $("playerPuzzleSelect").onchange = () => { STATE.replayIdx = 0; stopReplayTimer(); renderPlayerReplay(); };
-  $("playerPersonaSelect").onchange = () => { STATE.replayIdx = 0; stopReplayTimer(); renderPlayerReplay(); };
-  $("btnPrevStep").onclick = () => { stopReplayTimer(); STATE.replayIdx = Math.max(0, STATE.replayIdx - 1); renderPlayerReplay(); };
-  $("btnNextStep").onclick = () => { stopReplayTimer(); stepReplay(1); };
-  $("btnResetReplay").onclick = () => { stopReplayTimer(); STATE.replayIdx = 0; renderPlayerReplay(); };
-  $("btnPlayPause").onclick = toggleReplayPlay;
-
-  $("playPuzzleSelect").onchange = initPlayPuzzle;
-  $("btnCheckPlay").onclick = checkPlayAnswers;
-  $("btnHintPlay").onclick = revealHint;
-  $("btnSolvePlay").onclick = solvePlayPuzzle;
-  $("btnClearPlay").onclick = () => { STATE.playInputs = {}; $("playFeedback").textContent = ""; renderPlayBoard(); };
-
-  if (pref) await loadRun(pref.run_id);
-  pollLiveStatus();
-}
-
-async function loadRun(runId) {
-  const data = await api(`/api/run/${encodeURIComponent(runId)}`);
-  STATE.currentRun = data;
-
-  const playable = (data.puzzles || []).filter((p) => p.submission);
-  const allP = data.puzzles || [];
-  $("creatorPuzzleSelect").innerHTML = allP.map((p, i) => `<option value="${i}">${esc(p.label)} (${esc((p.submission || p.private).news_date)})</option>`).join("");
-  $("playerPuzzleSelect").innerHTML = playable.map((p, i) => `<option value="${i}">${esc(p.label)} (${esc(p.submission.news_date)})</option>`).join("");
-  $("playPuzzleSelect").innerHTML = allP.map((p, i) => `<option value="${i}">${esc(p.label)} (${esc((p.submission || p.private).news_date)})</option>`).join("");
-
-  renderOverview();
-  renderCreator();
-  STATE.replayIdx = 0;
-  stopReplayTimer();
-  renderPlayerReplay();
-  renderLoop();
-  initPlayPuzzle();
-}
-
-// ---------- TAB 1: OVERVIEW ----------
-function renderOverview() {
-  const run = STATE.currentRun;
-  const log = run.improvement_log || [];
-  const ab = run.ablation;
-  const kpis = [];
-  if (ab) {
-    const pct = ab.pct_loss_improvement != null ? `${ab.pct_loss_improvement > 0 ? "+" : ""}${ab.pct_loss_improvement.toFixed(1)}%` : "N/A";
-    kpis.push({ label: "Mean Loss (V0 → V5)", val: `${ab.mean_loss_v0.toFixed(2)} → ${ab.mean_loss_v5.toFixed(2)}`, hint: `Delta ${ab.absolute_loss_improvement >= 0 ? "+" : ""}${ab.absolute_loss_improvement.toFixed(2)} (${pct})` });
-    kpis.push({ label: "Target Band [5, 6]", val: `${ab.in_band_v0} → ${ab.in_band_v5} / ${ab.total_persona_slots}`, hint: `Day record: ${ab.win_tie_loss_days || "N/A"}` });
-    kpis.push({ label: "Generic Filler Nouns", val: `${ab.v5_generic_warnings_total ?? 0}`, hint: `Specificity avg: ${(ab.v5_specificity_avg ?? 0).toFixed(3)}` });
-  } else {
-    kpis.push({ label: "Rounds Logged", val: `${log.length}`, hint: run.run_id });
-  }
-  const latestDiff = run.states && run.states.length ? run.states[run.states.length - 1].clue_difficulty_target : null;
-  kpis.push({ label: "Creator Difficulty", val: latestDiff != null ? latestDiff.toFixed(3) : "—", hint: `States saved: ${(run.states || []).length}` });
-  $("kpiGrid").innerHTML = kpis.map((k) => `<div class="card kpi"><div class="label">${esc(k.label)}</div><div class="val">${esc(k.val)}</div><div class="hint">${esc(k.hint)}</div></div>`).join("");
-
-  // SVG Learning Curve
-  if (!log.length) {
-    $("learningChart").innerHTML = "<p style='color:var(--muted)'>No training rounds recorded.</p>";
-  } else {
-    const W = 460, H = 200, pad = 34;
-    const maxLoss = Math.max(6, ...log.map((r) => r.total_loss));
-    const xs = (i) => pad + (log.length === 1 ? (W - 2*pad)/2 : i * (W - 2*pad) / (log.length - 1));
-    const yLoss = (v) => H - pad - (v / maxLoss) * (H - 2*pad);
-    const yDiff = (v) => H - pad - v * (H - 2*pad);
-    const lossPts = log.map((r, i) => `${xs(i)},${yLoss(r.total_loss)}`).join(" ");
-    const diffPts = log.map((r, i) => `${xs(i)},${yDiff(r.creator_state_after.clue_difficulty_target)}`).join(" ");
-    $("learningChart").innerHTML = `
-      <svg viewBox="0 0 ${W} ${H}" width="100%">
-        <line x1="${pad}" y1="${H-pad}" x2="${W-pad}" y2="${H-pad}" stroke="#cbd5e1"/>
-        <line x1="${pad}" y1="${pad}" x2="${pad}" y2="${H-pad}" stroke="#cbd5e1"/>
-        <text x="${pad-6}" y="${pad+4}" font-size="9" text-anchor="end" fill="#64748b">${maxLoss}</text>
-        <text x="${pad-6}" y="${H-pad+3}" font-size="9" text-anchor="end" fill="#64748b">0</text>
-        <polyline fill="none" stroke="#0f766e" stroke-width="2.5" points="${lossPts}"/>
-        <polyline fill="none" stroke="#1d4ed8" stroke-width="2" stroke-dasharray="5,3" points="${diffPts}"/>
-        ${log.map((r, i) => `<circle cx="${xs(i)}" cy="${yLoss(r.total_loss)}" r="4" fill="#0f766e"/><text x="${xs(i)}" y="${H-14}" font-size="11" text-anchor="middle" fill="#475569">R${r.round_num}</text><text x="${xs(i)}" y="${Math.max(26, yLoss(r.total_loss)-11)}" font-size="10" text-anchor="middle" fill="#0f766e">${r.total_loss}</text>`).join("")}
-        ${log.map((r, i) => `<circle cx="${xs(i)}" cy="${yDiff(r.creator_state_after.clue_difficulty_target)}" r="3.5" fill="#1d4ed8"/>`).join("")}
-        <text x="${pad}" y="16" font-size="11" fill="#0f766e">● Total Loss (0–${maxLoss})</text>
-        <text x="${pad+145}" y="16" font-size="11" fill="#1d4ed8">● - - Creator Difficulty (0–1)</text>
-      </svg>`;
-  }
-
-  // SVG V0 vs V5 Comparison Bar Chart
-  if (!ab || !ab.paired) {
-    $("ablationChart").innerHTML = "<p style='color:var(--muted)'>No held-out ablation data for this run.</p>";
-    $("ablationTable").innerHTML = "<p style='color:var(--muted)'>Run <code>main.py evaluate</code> to generate V0 vs V5 ablation.</p>";
-  } else {
-    const W = 460, H = 200, pad = 34;
-    const rows = ab.paired;
-    const maxV = Math.max(6, ...rows.map((p) => Math.max(p.v0_mean_loss ?? p.v0_total_loss, p.v5_mean_loss ?? p.v5_total_loss)));
-    const bw = 34, gap = 110;
-    let bars = "";
-    rows.forEach((p, i) => {
-      const cx = pad + 55 + i * gap;
-      const v0 = p.v0_mean_loss ?? p.v0_total_loss;
-      const v5 = p.v5_mean_loss ?? p.v5_total_loss;
-      const h0 = (v0 / maxV) * (H - 2*pad);
-      const h5 = (v5 / maxV) * (H - 2*pad);
-      bars += `<rect x="${cx-bw-2}" y="${H-pad-h0}" width="${bw}" height="${h0}" fill="#94a3b8" rx="4"/>
-               <text x="${cx-bw/2-2}" y="${H-pad-h0-5}" font-size="10" text-anchor="middle" fill="#475569">${v0.toFixed(1)}</text>
-               <rect x="${cx+2}" y="${H-pad-h5}" width="${bw}" height="${h5}" fill="#0f766e" rx="4"/>
-               <text x="${cx+bw/2+2}" y="${H-pad-h5-5}" font-size="10" text-anchor="middle" fill="#0f766e">${v5.toFixed(1)}</text>
-               <text x="${cx}" y="${H-14}" font-size="10" text-anchor="middle" fill="#475569">${esc(p.puzzle_id)}</text>`;
-    });
-    $("ablationChart").innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="100%">
-      <line x1="${pad}" y1="${H-pad}" x2="${W-pad}" y2="${H-pad}" stroke="#cbd5e1"/>
-      ${bars}
-      <text x="${pad}" y="16" font-size="11" fill="#64748b">■ Baseline V0 Loss</text>
-      <text x="${pad+125}" y="16" font-size="11" fill="#0f766e">■ Frozen V5 Loss (lower = better)</text>
-    </svg>`;
-
-    $("ablationTable").innerHTML = `<div class="table-wrap"><table><thead><tr>
-      <th>Date</th><th>Puzzle</th><th>V0 (S/E/CA)</th><th>V0 Loss (<span class="no-upper">μ±σ</span>)</th><th>V5 (S/E/CA)</th><th>V5 Loss (<span class="no-upper">μ±σ</span>)</th><th>Generic</th>
-    </tr></thead><tbody>` + rows.map((p) => `<tr>
-      <td>${esc(p.news_date)}</td><td><code>${esc(p.puzzle_id)}</code></td>
-      <td>${p.v0_scores.sports_fan}/${p.v0_scores.entertainment_fan}/${p.v0_scores.current_affairs_fan}</td>
-      <td>${(p.v0_mean_loss ?? p.v0_total_loss).toFixed(2)}±${(p.v0_std_loss ?? 0).toFixed(2)}</td>
-      <td><strong>${p.v5_scores.sports_fan}/${p.v5_scores.entertainment_fan}/${p.v5_scores.current_affairs_fan}</strong></td>
-      <td><strong>${(p.v5_mean_loss ?? p.v5_total_loss).toFixed(2)}±${(p.v5_std_loss ?? 0).toFixed(2)}</strong></td>
-      <td>${p.v0_generic_warnings ?? 0} → ${p.v5_generic_warnings ?? 0}</td>
-    </tr>`).join("") + `</tbody></table></div>`;
-  }
-}
-
-async function verifySubmission(name) {
-  $("valResult").textContent = "Checking...";
-  try {
-    const res = await api("/api/validate", { method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify({ submission_name: name }) });
-    $("valResult").innerHTML = `<span class="badge ${res.ok ? 'pass' : 'miss'}">${res.ok ? 'PASS' : 'FAIL'}</span> <code>${esc(res.output)}</code>`;
-  } catch (e) {
-    $("valResult").innerHTML = `<span class="badge miss">ERROR</span> ${esc(e.message)}`;
-  }
-}
-
-// ---------- SHARED GRID HELPER ----------
-function getWordCells(w) {
-  const dr = w.direction === "across" ? 0 : 1;
-  const dc = w.direction === "across" ? 1 : 0;
-  const cells = [];
-  for (let i = 0; i < w.answer.length; i++) cells.push([w.row - 1 + dr * i, w.col - 1 + dc * i]);
-  return cells;
-}
-
-function buildNumberMap(words) {
-  const m = {};
-  words.forEach((w) => {
-    const key = `${w.row-1},${w.col-1}`;
-    const num = w.id.replace(/[AD]/i, "");
-    m[key] = num;
-  });
-  return m;
-}
-
-// ---------- TAB 2: CREATOR ----------
-function renderCreator() {
-  const idx = parseInt($("creatorPuzzleSelect").value || "0", 10);
-  const entry = (STATE.currentRun.puzzles || [])[idx];
-  if (!entry) return;
-  const p = entry.submission || entry.private;
-  const rows = p.grid.rows || p.grid;
-  const nums = buildNumberMap(p.words);
-  $("creatorGrid").innerHTML = rows.flatMap((r, ri) => [...r].map((ch, ci) => {
-    if (ch === "#") return `<div class="cw-cell block"></div>`;
-    const n = nums[`${ri},${ci}`];
-    return `<div class="cw-cell">${n ? `<span class="num">${n}</span>` : ""}${ch}</div>`;
-  })).join("");
-
-  $("creatorWords").innerHTML = p.words.map((w) => `
-    <div class="clue-row" style="cursor:default;border-bottom:1px solid var(--border);border-radius:0;">
-      <strong>${esc(w.id)}</strong> <span class="badge info">${esc(w.topic)}</span>
-      <strong>${esc(w.answer)}</strong><br/>
-      <span>${esc(w.clue)}</span><br/>
-      <small style="color:var(--muted);">Source (${esc(w.source.published_date)}): <a href="${esc(w.source.url)}" target="_blank" rel="noopener">${esc(w.source.title)}</a></small>
-    </div>`).join("");
-
-  const cm = entry.private ? entry.private.craft_metrics : null;
-  $("creatorCraftCard").innerHTML = cm ? `
-    <h2>Crossword Construction &amp; Craft Metrics</h2>
-    <div style="display:flex;gap:18px;flex-wrap:wrap;font-size:13px;">
-      <span><strong>Crossings:</strong> ${cm.crossings_count}</span>
-      <span><strong>Avg clue words:</strong> ${cm.avg_clue_words}</span>
-      <span><strong>Unique sources:</strong> ${cm.unique_sources}</span>
-      <span><strong>News specificity:</strong> ${(cm.news_specificity_avg ?? 0).toFixed(3)}</span>
-      <span><strong>Generic filler warnings:</strong> ${(cm.generic_answer_warnings || []).length}</span>
-      <span><strong>Creator version:</strong> v${entry.private.creator_version}</span>
-    </div>` : `<p style="color:var(--muted);margin:0;">Craft metadata not stored for this puzzle entry.</p>`;
-}
-
-// ---------- TAB 3: PLAYER REPLAY ----------
-function stopReplayTimer() {
-  if (STATE.replayTimer) { clearInterval(STATE.replayTimer); STATE.replayTimer = null; }
-  $("btnPlayPause").textContent = "▶ Play";
-}
-
-function getPlayableEntry() {
-  const playable = (STATE.currentRun.puzzles || []).filter((p) => p.submission);
-  const idx = parseInt($("playerPuzzleSelect").value || "0", 10);
-  return playable[idx] || null;
-}
-
-function stepReplay(delta) {
-  const entry = getPlayableEntry();
-  if (!entry) return;
-  const pid = $("playerPersonaSelect").value;
-  const play = entry.submission.plays.find((x) => x.persona === pid);
-  if (!play) return;
-  STATE.replayIdx = Math.max(0, Math.min(play.attempts.length, STATE.replayIdx + delta));
-  renderPlayerReplay();
-  if (STATE.replayIdx >= play.attempts.length) stopReplayTimer();
-}
-
-function toggleReplayPlay() {
-  if (STATE.replayTimer) { stopReplayTimer(); return; }
-  $("btnPlayPause").textContent = "⏸ Pause";
-  STATE.replayTimer = setInterval(() => stepReplay(1), 900);
-}
-
-function renderPlayerReplay() {
-  const entry = getPlayableEntry();
-  if (!entry) { $("playerGrid").innerHTML = ""; $("playerAttempts").innerHTML = "No submission plays available."; return; }
-  const sub = entry.submission;
-  const pid = $("playerPersonaSelect").value;
-  const play = sub.plays.find((x) => x.persona === pid);
-  const wordById = Object.fromEntries(sub.words.map((w) => [w.id, w]));
-  const limit = LIMITS[pid];
-
-  const revealed = {};
-  let streak = 0, solved = 0;
-  const shown = play.attempts.slice(0, STATE.replayIdx);
-  let activeCells = new Set();
-  shown.forEach((a, i) => {
-    const w = wordById[a.word];
-    const ok = a.guess === w.answer;
-    if (ok) {
-      solved++; streak = 0;
-      getWordCells(w).forEach(([r, c]) => { revealed[`${r},${c}`] = { ch: sub.grid[r][c], cls: "ok" }; });
-    } else {
-      streak++;
-    }
-    if (i === shown.length - 1) activeCells = new Set(getWordCells(w).map(([r, c]) => `${r},${c}`));
-  });
-
-  const nums = buildNumberMap(sub.words);
-  $("playerGrid").innerHTML = sub.grid.flatMap((r, ri) => [...r].map((ch, ci) => {
-    if (ch === "#") return `<div class="cw-cell block"></div>`;
-    const key = `${ri},${ci}`;
-    const rev = revealed[key];
-    const cls = rev ? rev.cls : (activeCells.has(key) ? "miss" : "");
-    return `<div class="cw-cell ${cls}">${nums[key] ? `<span class="num">${nums[key]}</span>` : ""}${rev ? rev.ch : ""}</div>`;
-  })).join("");
-
-  const dots = Array.from({ length: limit }, (_, i) => `<span class="dot ${i < streak ? 'filled' : ''}"></span>`).join("");
-  const gaveUpNow = streak >= limit;
-  $("playerStatusBar").innerHTML = `Step <strong>${STATE.replayIdx}/${play.attempts.length}</strong> • Solved: <strong>${solved}/8</strong> • Miss streak: <strong>${streak}/${limit}</strong><span class="streak-dots">${dots}</span> ${gaveUpNow ? '<span class="badge miss">GAVE UP</span>' : (STATE.replayIdx === play.attempts.length ? '<span class="badge pass">FINISHED</span>' : '')}`;
-
-  $("playerAttempts").innerHTML = play.attempts.map((a, i) => {
-    const w = wordById[a.word];
-    const ok = a.guess === w.answer;
-    const isShown = i < STATE.replayIdx;
-    return `<div class="clue-row ${i === STATE.replayIdx - 1 ? 'selected' : ''}" style="opacity:${isShown ? 1 : 0.45};">
-      <strong>#${i+1} ${esc(a.word)}</strong> <span class="badge info">${esc(w.topic)}</span>
-      ${isShown ? `<span class="badge ${ok ? 'pass' : 'miss'}">${ok ? 'SOLVED' : 'MISS'}</span>` : ''}
-      <br/><small>${esc(w.clue)}</small><br/>
-      ${isShown ? `<small>Guess: <code>${esc(a.guess || "<empty>")}</code> ${ok ? '' : `| Actual: <code>${esc(w.answer)}</code>`}</small>` : ''}
-    </div>`;
-  }).join("");
-}
-
-// ---------- TAB 4: SELF-IMPROVEMENT LOOP ----------
-function renderLoop(selectedIdx = 0) {
-  const log = STATE.currentRun.improvement_log || [];
-  if (!log.length) {
-    $("roundButtons").innerHTML = "";
-    $("loopDetail").innerHTML = "<p style='color:var(--muted)'>No improvement log entries in this run.</p>";
-    $("stateTable").innerHTML = "";
-    return;
-  }
-  const idx = Math.min(selectedIdx, log.length - 1);
-  $("roundButtons").innerHTML = log.map((r, i) => `<button class="${i === idx ? 'primary' : 'secondary'}" onclick="renderLoop(${i})">Round ${r.round_num}</button>`).join("");
-  const r = log[idx];
-  const upd = r.strategy_update;
-  const playsHtml = r.plays.map((p) => `<span class="badge ${p.persona_loss === 0 ? 'pass' : 'warn'}" style="margin-right:6px;">${esc(p.persona)}: ${p.words_solved}/8${p.gave_up ? ' (GU)' : ''}</span>`).join("");
-  const deltasHtml = (upd.applied_changes || []).map((c) => `<tr><td><code>${esc(c.field)}</code></td><td><code>${esc(JSON.stringify(c.before))}</code></td><td><code>${esc(JSON.stringify(c.after))}</code></td><td>${esc(c.rationale)}</td></tr>`).join("");
-  $("loopDetail").innerHTML = `
-    <div style="margin-bottom:10px;"><strong>Round ${r.round_num} (${esc(r.news_date)})</strong> • v${r.creator_version_before} → v${r.creator_version_after} • Total Loss: <strong>${r.total_loss}</strong> • ${playsHtml}</div>
-    <p style="font-size:13px;"><strong>Gameplay Evidence:</strong> ${esc(upd.evidence_summary)}</p>
-    <p style="font-size:13px;"><strong>Expected Effect:</strong> ${esc(upd.expected_effect || "—")} &nbsp;|&nbsp; <strong>Uncertainty:</strong> ${esc(upd.uncertainty_note || "—")}</p>
-    ${upd.rejection_reason ? `<p style="font-size:13px;color:var(--amber);"><strong>Guardrail rejections:</strong> ${esc(upd.rejection_reason)}</p>` : ""}
-    <div class="table-wrap"><table><colgroup><col style="width:18%"/><col style="width:26%"/><col style="width:26%"/><col style="width:30%"/></colgroup><thead><tr><th>Parameter</th><th>Before</th><th>After</th><th>Rationale</th></tr></thead><tbody>${deltasHtml || '<tr><td colspan="4">No parameter changes applied.</td></tr>'}</tbody></table></div>`;
-
-  const states = STATE.currentRun.states || [];
-  $("stateTable").innerHTML = states.length ? `<div class="table-wrap"><table><colgroup><col style="width:8%"/><col style="width:11%"/><col style="width:12%"/><col style="width:11%"/><col style="width:40%"/><col style="width:18%"/></colgroup><thead><tr><th>Ver</th><th>Diff</th><th>HV Ratio</th><th>Fam.</th><th>Topic Quotas</th><th>Rules</th></tr></thead><tbody>` +
-    states.map((s) => `<tr><td><strong>v${s.version}</strong></td><td>${s.clue_difficulty_target.toFixed(3)}</td><td>${s.headline_solvable_ratio.toFixed(3)}</td><td>${s.familiarity_bias.toFixed(3)}</td><td><code>${esc(JSON.stringify(s.topic_quotas))}</code></td><td>${(s.clue_style_rules || []).length} rules / ${(s.avoid_patterns || []).length} avoids</td></tr>`).join("") +
-    `</tbody></table></div>` : "";
-}
-
-// ---------- TAB 5: PLAY IT YOURSELF ----------
-function getPlayPuzzleObj() {
-  const idx = parseInt($("playPuzzleSelect").value || "0", 10);
-  const entry = (STATE.currentRun.puzzles || [])[idx];
-  return entry ? (entry.submission || entry.private) : null;
-}
-
-function initPlayPuzzle() {
-  STATE.playInputs = {};
-  STATE.playActiveId = null;
-  $("playFeedback").textContent = "";
-  const p = getPlayPuzzleObj();
-  if (p && p.words.length) STATE.playActiveId = p.words[0].id;
-  renderPlayBoard();
-}
-
-function renderPlayBoard(statuses = {}) {
-  const p = getPlayPuzzleObj();
-  if (!p) return;
-  const rows = p.grid.rows || p.grid;
-  const nums = buildNumberMap(p.words);
-  const activeWord = p.words.find((w) => w.id === STATE.playActiveId);
-  const activeCells = new Set(activeWord ? getWordCells(activeWord).map(([r, c]) => `${r},${c}`) : []);
-
-  $("playGrid").innerHTML = rows.flatMap((r, ri) => [...r].map((ch, ci) => {
-    if (ch === "#") return `<div class="cw-cell block"></div>`;
-    const key = `${ri},${ci}`;
-    const cls = statuses[key] || (activeCells.has(key) ? "active-word" : "");
-    const val = STATE.playInputs[key] || "";
-    return `<div class="cw-cell ${cls}">${nums[key] ? `<span class="num">${nums[key]}</span>` : ""}<input id="cw-${ri}-${ci}" name="cw-${ri}-${ci}" aria-label="Row ${ri+1} Column ${ci+1}" maxlength="1" data-rc="${key}" value="${esc(val)}" /></div>`;
-  })).join("");
-
-  $("playGrid").querySelectorAll("input").forEach((inp) => {
-    inp.oninput = (e) => {
-      const ch = e.target.value.toUpperCase().replace(/[^A-Z]/g, "");
-      e.target.value = ch;
-      STATE.playInputs[inp.dataset.rc] = ch;
-      if (ch && activeWord) {
-        const cells = getWordCells(activeWord).map(([r, c]) => `${r},${c}`);
-        const pos = cells.indexOf(inp.dataset.rc);
-        if (pos >= 0 && pos < cells.length - 1) {
-          const nxt = $("playGrid").querySelector(`input[data-rc="${cells[pos+1]}"]`);
-          if (nxt) nxt.focus();
-        }
-      }
-    };
-    inp.onfocus = () => {
-      const [ri, ci] = inp.dataset.rc.split(",").map(Number);
-      const hit = p.words.find((w) => getWordCells(w).some(([r, c]) => r === ri && c === ci));
-      if (hit && hit.id !== STATE.playActiveId) { STATE.playActiveId = hit.id; renderPlayClues(p); }
-    };
-  });
-  renderPlayClues(p);
-}
-
-function renderPlayClues(p) {
-  $("playClues").innerHTML = p.words.map((w) => `
-    <div class="clue-row ${w.id === STATE.playActiveId ? 'selected' : ''}" onclick="STATE.playActiveId='${w.id}';renderPlayBoard();">
-      <strong>${esc(w.id)}</strong> <span class="badge info">${esc(w.topic)}</span> (${w.answer.length})<br/>
-      ${esc(w.clue)}
-    </div>`).join("");
-}
-
-function checkPlayAnswers() {
-  const p = getPlayPuzzleObj();
-  if (!p) return;
-  const rows = p.grid.rows || p.grid;
-  const statuses = {};
-  let solvedWords = 0;
-  p.words.forEach((w) => {
-    let allRight = true;
-    getWordCells(w).forEach(([r, c]) => {
-      const key = `${r},${c}`;
-      const ok = (STATE.playInputs[key] || "") === rows[r][c];
-      statuses[key] = ok ? "ok" : "miss";
-      if (!ok) allRight = false;
-    });
-    if (allRight) solvedWords++;
-  });
-  $("playFeedback").textContent = `You solved ${solvedWords} / ${p.words.length} words!`;
-  renderPlayBoard(statuses);
-}
-
-function revealHint() {
-  const p = getPlayPuzzleObj();
-  if (!p) return;
-  const rows = p.grid.rows || p.grid;
-  const w = p.words.find((x) => x.id === STATE.playActiveId) || p.words[0];
-  for (const [r, c] of getWordCells(w)) {
-    const key = `${r},${c}`;
-    if (STATE.playInputs[key] !== rows[r][c]) {
-      STATE.playInputs[key] = rows[r][c];
-      renderPlayBoard();
-      return;
-    }
-  }
-}
-
-function solvePlayPuzzle() {
-  const p = getPlayPuzzleObj();
-  if (!p) return;
-  const rows = p.grid.rows || p.grid;
-  const statuses = {};
-  rows.forEach((r, ri) => [...r].forEach((ch, ci) => {
-    if (ch !== "#") { STATE.playInputs[`${ri},${ci}`] = ch; statuses[`${ri},${ci}`] = "ok"; }
-  }));
-  $("playFeedback").textContent = "Showing official solution.";
-  renderPlayBoard(statuses);
-}
-
-// ---------- TAB 6: LIVE TESTING ----------
-function renderLiveDatePills() {
-  const box = $("liveDatePills");
-  box.innerHTML = STATE.cachedDates.map((d, i) => `
-    <label><input type="checkbox" value="${esc(d)}" ${i >= STATE.cachedDates.length - 2 ? 'checked' : ''} /> ${esc(d)}</label>`).join("");
-}
-
-async function startLive() {
-  const run_id = $("liveRunId").value.trim();
-  const dates = [...document.querySelectorAll("#liveDatePills input:checked")].map((c) => c.value);
-  try {
-    await api("/api/live/start", { method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify({ run_id, dates }) });
-    pollLiveStatus();
-  } catch (e) { alert(e.message); }
-}
-
-async function controlLive(endpoint) {
-  try { await api(endpoint, { method: "POST" }); pollLiveStatus(); } catch (e) { alert(e.message); }
-}
-
-async function pollLiveStatus() {
-  try {
-    const st = await api("/api/live/status");
-    const active = st.status === "running" || st.status === "paused" || st.status === "stopping";
-    $("liveBadge").textContent = st.status;
-    $("liveBadge").className = "badge " + (st.status === "completed" ? "pass" : st.status === "error" ? "miss" : st.status === "paused" ? "warn" : "info");
-    $("btnLiveStart").disabled = active;
-    $("btnLivePause").disabled = st.status !== "running";
-    $("btnLiveResume").disabled = st.status !== "paused";
-    $("btnLiveStop").disabled = !(st.status === "running" || st.status === "paused");
-    $("liveStats").innerHTML = st.run_id
-      ? `Run: <code>${esc(st.run_id)}</code> • Round <strong>${st.current_round}/${st.total_rounds}</strong> (${esc(st.current_date || "—")}) • Stage: <code>${esc(st.current_stage)}</code> • LLM calls: ${st.usage.calls} (${st.usage.input_tokens.toLocaleString()} in / ${st.usage.output_tokens.toLocaleString()} out)`
-      : "";
-    if ((st.events || []).length) {
-      $("liveLog").innerHTML = st.events.map((ev) => `<div class="ev-${esc(ev.kind)}">[${esc(ev.ts)}] [${esc(ev.kind)}] ${esc(ev.message)}</div>`).join("");
-      $("liveLog").scrollTop = $("liveLog").scrollHeight;
-    }
-    if (st.status === "completed" && !STATE.runs.some((r) => r.run_id === st.run_id)) {
-      const meta = await api("/api/runs");
-      STATE.runs = meta.runs || [];
-      $("runSelect").innerHTML = STATE.runs.map((r) => `<option value="${esc(r.run_id)}">${esc(r.run_id)} (${r.kind})</option>`).join("");
-    }
-    clearTimeout(STATE.livePoll);
-    if (active) STATE.livePoll = setTimeout(pollLiveStatus, 1500);
-  } catch { /* ignore transient */ }
-}
-
-init().catch((e) => { alert("Dashboard failed to initialize: " + e.message); });
-</script>
+<script src="/app.js"></script>
 </body>
 </html>
