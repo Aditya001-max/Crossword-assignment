@@ -852,14 +852,14 @@
       { label: "Random greedy", pct: 86.7, ok: "26/30", ms: "241ms", chosen: false },
       { label: "Joint DFS (free/edge)", pct: 96.7, ok: "29/30", ms: "158ms", chosen: true },
     ];
-    let svg = `<svg viewBox="0 0 680 230" class="chart" role="img" aria-label="Crossword solver feasibility benchmark">`;
+    let svg = `<svg viewBox="0 0 740 230" class="chart" role="img" aria-label="Crossword solver feasibility benchmark">`;
     benches.forEach((b, i) => {
       const y = 20 + i * 40;
-      const w = Math.max(4, (b.pct / 100) * 355);
-      svg += `<text x="175" y="${y + 18}" text-anchor="end" font-size="12.5" font-weight="${b.chosen ? "700" : "500"}" fill="var(--ink)">${b.label}</text>
-              <rect x="190" y="${y + 4}" width="355" height="22" rx="6" fill="var(--surface2)"/>
-              <rect x="190" y="${y + 4}" width="${w}" height="22" rx="6" fill="${b.chosen ? "#225840" : "#9bb0a2"}"/>
-              <text x="556" y="${y + 19}" font-size="12" font-weight="${b.chosen ? "700" : "500"}" fill="${b.chosen ? "var(--green)" : "var(--muted)"}">${b.ok} (${b.pct.toFixed(1)}%) · p50 ${b.ms}</text>`;
+      const w = Math.max(4, (b.pct / 100) * 320);
+      svg += `<text x="165" y="${y + 18}" text-anchor="end" font-size="12.5" font-weight="${b.chosen ? "700" : "500"}" fill="var(--ink)">${b.label}</text>
+              <rect x="180" y="${y + 4}" width="320" height="22" rx="6" fill="var(--surface2)"/>
+              <rect x="180" y="${y + 4}" width="${w}" height="22" rx="6" fill="${b.chosen ? "#225840" : "#9bb0a2"}"/>
+              <text x="512" y="${y + 19}" font-size="12" font-weight="${b.chosen ? "700" : "500"}" fill="${b.chosen ? "var(--green)" : "var(--muted)"}">${b.ok} (${b.pct.toFixed(1)}%) · p50 ${b.ms}</text>`;
     });
     svg += `</svg>`;
     $("#gridBenchChart").innerHTML = svg;
