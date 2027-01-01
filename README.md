@@ -232,24 +232,6 @@ python crossword-assignment/check_puzzle.py submission/final-1.json submission/f
 | `/api/validate` | `POST` | Runs unmodified `crossword-assignment/check_puzzle.py` |
 | `/api/live/{start,pause,resume,stop,status}` | `POST`/`GET` | Isolated multi-round Live Studio runner (local/container mode) |
 
----
-
-## Deployment
-
-### Vercel (Live Now — Configured via `vercel.json` + `api/index.py`)
-1. Import `Aditya001-max/Crossword-assignment` (`main`) at [vercel.com/new](https://vercel.com/new).
-2. Add environment variables: `GUARDIAN_API_KEY`, `LLM_PROVIDER=gemini`, `LLM_MODEL=gemini-3.5-flash`, `GEMINI_API_KEY`, `REQUEST_TIMEOUT_S=90`.
-3. Deploy — Fluid Compute (`maxDuration: 300s`) runs live daily generation and `check_puzzle.py` natively; `pyproject.toml` declares all runtime dependencies cleanly.
-
-### Render / Railway (Persistent Disk + Multi-Round Live Studio)
-```bash
-# Build: pip install -r requirements.txt
-# Start: python dashboard/server.py --host 0.0.0.0 --port $PORT --no-open
-# Health check: /api/health
-```
-Mount a persistent volume at `/app/data` and `/app/state` so cached daily puzzles and live runs persist across restarts.
-
----
 
 ## Repository Structure
 
@@ -276,31 +258,6 @@ Mount a persistent volume at `/app/data` and `/app/state` so cached daily puzzle
 └── LICENSE                      # MIT License
 ```
 
----
-
-## Submission Deliverables (`submission/`)
-
-- `final-1.json`, `final-2.json`, `final-3.json` — primary unbiased `official-v2` unseen-date puzzles (**`check_puzzle.py`: PASS × 3**)
-- `supplementary_day_before_2026-12-30.json` — frozen `V5` puzzle for `2026-12-30` (**`PASS`**)
-- `improvement_log.json` & `improvement_log.md` — auto-generated 5-round autonomous training log
-- `technical_report.pdf` — 1-page technical summary report
-- `validation_report.md` — verbatim official validator output
-- `submission_checklist.md` & `draft_email.txt` *(not sent automatically)*
-
----
-
-## Security, Privacy & Known Limitations
-
-- **Secret hygiene:** All API keys load via `.env` (gitignored), transmit strictly via HTTP headers (`api-key`, `x-goog-api-key`), and are redacted from error messages (`src/config.py:redact_secret`).
-- **Untrusted news isolation:** Article text is wrapped inside explicit data delimiters and never treated as instructions.
-- **No copyrighted caches in Git:** `data/news/`, `data/daily/`, and `data/daily_human_stats.json` are excluded via `.gitignore` and `.vercelignore`.
-- **Honest limitations:**
-  - `n=3` unseen evaluation dates (`18` repeated persona-slots/creator) show strong calibration signal, not formal statistical significance.
-  - LLM players retain pretrained world knowledge beyond headline-only text, use fixed single-pass clue ordering, and exhibit minor nondeterminism even at `temperature=0`.
-  - Guardian Open Platform skews slightly UK/international.
-  - On Vercel Serverless, `/tmp` storage is ephemeral across cold starts and multi-round background training is intentionally disabled (available locally via `python dashboard/server.py`).
-
----
 
 ## License
 
